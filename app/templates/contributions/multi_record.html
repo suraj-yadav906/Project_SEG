@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Multi-Member Payment') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Multi-Member Contribution Payment') }}</h1>
+    <p class="text-muted mb-0">
+      {{ _('Record one combined payment made on behalf of multiple members (for example ₹150 for 3 members = ₹50 each).') }}
+    </p>
+  </div>
+  <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">{{ _('Back') }}</a>
+</div>
+
+<div class="card card-seg p-4">
+  <form id="multiPayForm" method="post" data-base-amount="{{ settings.monthly_contribution }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <h2 class="h6 fw-bold text-seg-primary mb-3">{{ _('1. Payer & Payment Details') }}</h2>
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">{{ _('Payer Member (Optional)') }}</label>
+        <select name="payer_member_id" id="payer_member_id" class="form-select">
+          <option value="">{{ _('-- External / Non-Member Payer --') }}</option>
+          {% for m in members %}
+            <option value="{{ m.member_id }}" data-name="{{ m.full_name }}" {{ 'selected' if form_data.payer_member_id|string == m.member_id|string }}>
+              {{ m.member_code }} — {{ m.full_name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">{{ _('Payer Name') }} *</label>
+        <input type="text" name="payer_name" id="payer_name" class="form-control" value="{{ form_data.payer_name }}" required maxlength="100">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">{{ _('Payer Mobile (Optional)') }}</label>
+        <input type="text" name="payer_phone" class="form-control" value="{{ form_data.payer_phone }}" maxlength="15">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">{{ _('Default Month') }} *</label>
+        <input type="month" name="common_month" id="common_month" class="form-control" value="{{ form_data.common_month }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">{{ _('Payment Date') }} *</label>
+        <input type="date" name="payment_date" class="form-control" value="{{ form_data.payment_date }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">{{ _('Method') }} *</label>
+        <select name="payment_method" id="payment_method" class="form-select" required>
+          <option value="CASH" {{ 'selected' if form_data.payment_method == 'CASH' }}>CASH</option>
+          <option value="UPI" {{ 'selected' if form_data.payment_method == 'UPI' }}>UPI</option>
+          <option value="BANK_TRANSFER" {{ 'selected' if form_data.payment_method == 'BANK_TRANSFER' }}>BANK_TRANSFER</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">{{ _('Reference / UTR ID') }}</label>
+        <input type="text" name="reference_id" class="form-control" value="{{ form_data.reference_id }}" maxlength="60">
+      </div>
+      <div class="col-12">
+        <div class="border rounded p-3 bg-light">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="is_historical" name="is_historical" value="1" {{ 'checked' if form_data.is_historical }}>
+            <label class="form-check-label fw-semibold" for="is_historical">
+              {{ _('Verified Historical Batch Entry (2022 onwards with supporting record)') }}
+            </label>
+          </div>
+          <div class="row g-2 mt-2">
+            <div class="col-md-6">
+              <input type="text" name="historical_source" class="form-control" value="{{ form_data.historical_source }}" maxlength="150" placeholder="{{ _('Supporting Register / Receipt Source (required if historical)') }}">
+            </div>
+            <div class="col-md-6">
+              <input type="text" name="notes" class="form-control" value="{{ form_data.notes }}" maxlength="255" placeholder="{{ _('Remarks (optional)') }}">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h6 fw-bold text-seg-primary mb-0">{{ _('2. Member-wise Allocation (₹%(amt)s per member)', amt=settings.monthly_contribution) }}</h2>
+      <button type="button" id="addAllocRowBtn" class="btn btn-sm btn-outline-seg">
+        <i class="bi bi-plus-circle me-1"></i>{{ _('Add Member Row') }}
+      </button>
+    </div>
+
+    <div id="allocRowsContainer" class="d-grid gap-2 mb-3">
+      {% set rows_to_render = selected_rows if selected_rows else [{'member_id': '', 'for_month': form_data.common_month}, {'member_id': '', 'for_month': form_data.common_month}] %}
+      {% for row in rows_to_render %}
+        <div class="row g-2 align-items-center alloc-row">
+          <div class="col-md-6">
+            <select name="alloc_member_id" class="form-select alloc-member-select">
+              <option value="">{{ _('-- Select Member --') }}</option>
+              {% for m in members %}
+                <option value="{{ m.member_id }}" {{ 'selected' if row.member_id|string == m.member_id|string }}>
+                  {{ m.member_code }} — {{ m.full_name }}{% if m.area_or_ward %} ({{ m.area_or_ward }}){% endif %}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <input type="month" name="alloc_for_month" class="form-control" value="{{ row.for_month }}">
+          </div>
+          <div class="col-md-2">
+            <button type="button" class="btn btn-outline-danger w-100 remove-alloc-row">{{ _('Remove') }}</button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="alert alert-success d-flex justify-content-between align-items-center">
+      <span>{{ _('Estimated Base Total (late fines auto-calculated on save):') }}</span>
+      <strong id="multiTotalPreview" class="fs-5">₹0.00</strong>
+    </div>
+
+    <button type="submit" class="btn btn-seg px-4">
+      <i class="bi bi-check2-all me-1"></i>{{ _('Save Multi-Member Payment') }}
+    </button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/multi_pay.js') }}"></script>
+{% endblock %}

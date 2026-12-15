@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Verify & Complete Profile') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card card-seg p-4 p-md-5">
+      <div class="mb-3">
+        <span class="badge badge-saffron mb-2">{{ member.member_code }}</span>
+        <h1 class="h3 fw-bold mb-1">
+          {{ _('Complete & Verify Your Profile') if forced else _('My Member Profile') }}
+        </h1>
+        <p class="text-muted mb-0">
+          {{ _('Please confirm your personal details and mobile number so your contribution receipts and records stay accurate.') }}
+        </p>
+      </div>
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Full Name') }} *</label>
+            <input type="text" name="full_name" class="form-control" value="{{ form_data.full_name }}" required maxlength="100">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _("Father's Name") }} *</label>
+            <input type="text" name="fathers_name" class="form-control" value="{{ form_data.fathers_name }}" required maxlength="100">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('10-Digit Mobile Number') }} *</label>
+            <input type="text" name="phone" class="form-control" value="{{ form_data.phone }}" required maxlength="15">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Ward / Area') }}</label>
+            <input type="text" name="area_or_ward" class="form-control" value="{{ form_data.area_or_ward }}" maxlength="50">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">{{ _('Full Address') }}</label>
+            <input type="text" name="address" class="form-control" value="{{ form_data.address }}" maxlength="255">
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-seg px-4">
+            <i class="bi bi-check2-circle me-1"></i>{{ _('Verify & Save Profile') }}
+          </button>
+          {% if not forced %}
+            <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-secondary">{{ _('Back to Dashboard') }}</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

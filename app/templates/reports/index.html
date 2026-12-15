@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Reports') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3 no-print">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Financial & Community Reports') }}</h1>
+    <p class="text-muted mb-0">
+      {{ _('Available Balance:') }} <strong class="text-success">{{ summary.available_balance|inr }}</strong>
+    </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a
+      href="{{ url_for('reports.export_csv', report_type=tab, year=year or '', member_id=target_member_id, category_id=category_id or '', status=exp_status) }}"
+      class="btn btn-outline-seg"
+    >
+      <i class="bi bi-file-earmark-spreadsheet me-1"></i>{{ _('Export CSV') }}
+    </a>
+    <a
+      href="{{ url_for('reports.export_excel', report_type=tab, year=year or '', member_id=target_member_id, category_id=category_id or '', status=exp_status) }}"
+      class="btn btn-outline-seg"
+    >
+      <i class="bi bi-file-earmark-excel me-1"></i>{{ _('Export Excel') }}
+    </a>
+    <a
+      href="{{ url_for('reports.export_pdf', report_type=tab, year=year or '', member_id=target_member_id, category_id=category_id or '', status=exp_status) }}"
+      class="btn btn-outline-seg"
+    >
+      <i class="bi bi-file-earmark-pdf me-1"></i>{{ _('Download PDF') }}
+    </a>
+    <button type="button" class="btn btn-seg" data-print-btn="true">
+      <i class="bi bi-printer-fill me-1"></i>{{ _('Print') }}
+    </button>
+  </div>
+</div>
+
+<!-- Print Header (visible on PDF/Print) -->
+<div class="d-none d-print-block mb-3 border-bottom pb-2">
+  <h2 class="h4 fw-bold mb-0">{{ app_settings.group_name }} — {{ app_settings.group_location }}</h2>
+  <div class="small text-muted">
+    {{ _('Balance:') }} {{ summary.available_balance|inr }} |
+    {{ _('Contributions:') }} {{ summary.total_contributions|inr }} |
+    {{ _('Fines:') }} {{ summary.total_fines|inr }} |
+    {{ _('Expenses:') }} {{ summary.total_expenses|inr }}
+  </div>
+</div>
+
+<!-- Report Tabs -->
+<ul class="nav nav-pills mb-3 no-print gap-1">
+  <li class="nav-item">
+    <a class="nav-link {{ 'active bg-success' if tab == 'monthly' else 'text-dark bg-white border' }}" href="{{ url_for('reports.index', tab='monthly') }}">{{ _('Monthly Summary') }}</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {{ 'active bg-success' if tab == 'yearly' else 'text-dark bg-white border' }}" href="{{ url_for('reports.index', tab='yearly') }}">{{ _('Yearly Summary') }}</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {{ 'active bg-success' if tab == 'member' else 'text-dark bg-white border' }}" href="{{ url_for('reports.index', tab='member') }}">{{ _('Member Statement') }}</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {{ 'active bg-success' if tab == 'expenses' else 'text-dark bg-white border' }}" href="{{ url_for('reports.index', tab='expenses') }}">{{ _('Expense Register') }}</a>
+  </li>
+  {% if is_admin %}
+    <li class="nav-item">
+      <a class="nav-link {{ 'active bg-success' if tab == 'donations' else 'text-dark bg-white border' }}" href="{{ url_for('reports.index', tab='donations') }}">{{ _('External Donations') }}</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link {{ 'active bg-success' if tab == 'income' else 'text-dark bg-white border' }}" href="{{ url_for('reports.index', tab='income') }}">{{ _('Other Income') }}</a>
+    </li>
+  {% endif %}
+  <li class="nav-item">
+    <a class="nav-link {{ 'active bg-success' if tab == 'dues' else 'text-dark bg-white border' }}" href="{{ url_for('reports.index', tab='dues') }}">{{ _('Pending Dues') }}</a>
+  </li>
+</ul>
+
+{% if tab == 'monthly' %}
+  <form method="get" class="card card-seg p-3 mb-3 no-print">
+    <input type="hidden" name="tab" value="monthly">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">{{ _('Filter by Year') }}</label>
+        <select name="year" class="form-select">
+          <option value="">{{ _('All Years') }}</option>
+          {% for y in years %}
+            <option value="{{ y }}" {{ 'selected' if year == y }}>{{ y }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-seg w-100">{{ _('Apply') }}</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="card card-seg overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ _('Month') }}</th>
+            <th>{{ _('Members Paid') }}</th>
+            <th>{{ _('Contributions') }}</th>
+            <th>{{ _('Fines') }}</th>
+            <th>{{ _('Ext Donations') }}</th>
+            <th>{{ _('Other Income') }}</th>
+            <th>{{ _('Expenses') }}</th>
+            <th>{{ _('Net Flow') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in monthly_rows %}
+            <tr>
+              <td class="fw-semibold">{{ r.month_date|month_label }}</td>
+              <td>{{ r.members_paid }}</td>
+              <td>{{ r.contributions|inr }}</td>
+              <td>{{ r.fines|inr }}</td>
+              <td>{{ r.external_donations|inr }}</td>
+              <td>{{ r.other_income|inr }}</td>
+              <td class="text-danger">{{ r.expenses|inr }}</td>
+              <td class="fw-bold {{ 'text-success' if r.net_flow >= 0 else 'text-danger' }}">{{ r.net_flow|inr }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="8" class="text-center text-muted py-4">{{ _('No monthly records yet.') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% elif tab == 'yearly' %}
+  <div class="card card-seg overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ _('Year') }}</th>
+            <th>{{ _('Contributions') }}</th>
+            <th>{{ _('Fines') }}</th>
+            <th>{{ _('Ext Donations') }}</th>
+            <th>{{ _('Other Income') }}</th>
+            <th>{{ _('Expenses') }}</th>
+            <th>{{ _('Net Surplus') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in yearly_rows %}
+            <tr>
+              <td class="fw-bold">{{ r.year }}</td>
+              <td>{{ r.contributions|inr }}</td>
+              <td>{{ r.fines|inr }}</td>
+              <td>{{ r.external_donations|inr }}</td>
+              <td>{{ r.other_income|inr }}</td>
+              <td class="text-danger">{{ r.expenses|inr }}</td>
+              <td class="fw-bold {{ 'text-success' if r.net_flow >= 0 else 'text-danger' }}">{{ r.net_flow|inr }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" class="text-center text-muted py-4">{{ _('No yearly records yet.') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% elif tab == 'member' %}
+  {% if is_admin %}
+    <form method="get" class="card card-seg p-3 mb-3 no-print">
+      <input type="hidden" name="tab" value="member">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">{{ _('Select Member') }}</label>
+          <select name="member_id" class="form-select">
+            {% for m in members_list %}
+              <option value="{{ m.member_id }}" {{ 'selected' if target_member_id == m.member_id }}>
+                {{ m.member_code }} — {{ m.full_name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-seg w-100">{{ _('View') }}</button>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+
+  {% if statement %}
+    <div class="card card-seg p-3 p-md-4 mb-3">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <h2 class="h5 fw-bold mb-1">{{ statement.member.full_name }} ({{ statement.member.member_code }})</h2>
+          <div class="small text-muted">
+            {{ _('Ward:') }} {{ statement.member.area_or_ward or '—' }} &middot;
+            {{ _('Joined:') }} {{ statement.member.registration_date|dmy }}
+          </div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div>{{ _('Total Contributions Paid:') }} <strong>{{ statement.total_paid|inr }}</strong></div>
+          <div>{{ _('Total Fines Paid:') }} <strong>{{ statement.total_fines|inr }}</strong></div>
+          <div class="{{ 'text-danger fw-bold' if statement.dues.pending_count > 0 else 'text-success fw-bold' }}">
+            {{ _('Pending Dues:') }} {{ statement.dues.pending_amount|inr }} ({{ statement.dues.pending_count }} {{ _('months') }})
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-seg overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>{{ _('Month') }}</th>
+              <th>{{ _('Contribution') }}</th>
+              <th>{{ _('Fine') }}</th>
+              <th>{{ _('Payment Date') }}</th>
+              <th>{{ _('Method / Ref') }}</th>
+              <th>{{ _('Status') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for h in statement.history %}
+              <tr>
+                <td class="fw-semibold">{{ h.for_month|month_label }}</td>
+                <td>{{ h.amount|inr }}</td>
+                <td>{{ h.fine_amount|inr if h.fine_amount > 0 else '—' }}</td>
+                <td>{{ h.payment_date|dmy }}</td>
+                <td>{{ h.payment_method }}{% if h.reference_id %} ({{ h.reference_id }}){% endif %}</td>
+                <td><span class="badge {{ 'bg-success' if h.status == 'PAID' else 'bg-danger' }}">{{ h.status }}</span></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="6" class="text-center text-muted py-4">{{ _('No payments recorded for this member.') }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+
+{% elif tab == 'expenses' %}
+  <form method="get" class="card card-seg p-3 mb-3 no-print">
+    <input type="hidden" name="tab" value="expenses">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold">{{ _('Year') }}</label>
+        <select name="year" class="form-select">
+          <option value="">{{ _('All Years') }}</option>
+          {% for y in years %}
+            <option value="{{ y }}" {{ 'selected' if year == y }}>{{ y }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">{{ _('Category') }}</label>
+        <select name="category_id" class="form-select">
+          <option value="">{{ _('All Categories') }}</option>
+          {% for cat in categories %}
+            <option value="{{ cat.category_id }}" {{ 'selected' if category_id == cat.category_id }}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold">{{ _('Status') }}</label>
+        <select name="status" class="form-select">
+          <option value="ACTIVE" {{ 'selected' if exp_status == 'ACTIVE' }}>ACTIVE</option>
+          <option value="REVERSED" {{ 'selected' if exp_status == 'REVERSED' }}>REVERSED</option>
+          <option value="" {{ 'selected' if exp_status == '' }}>{{ _('All') }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-seg w-100">{{ _('Filter') }}</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="card card-seg overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ _('Serial No.') }}</th>
+            <th>{{ _('Date') }}</th>
+            <th>{{ _('Category') }}</th>
+            <th>{{ _('Description') }}</th>
+            <th>{{ _('Amount') }}</th>
+            <th>{{ _('Approved By') }}</th>
+            <th>{{ _('Status') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in expense_rows %}
+            <tr>
+              <td class="fw-semibold">{{ e.serial_no }}</td>
+              <td>{{ e.expense_date|dmy }}</td>
+              <td>{{ e.category_name }}</td>
+              <td>{{ e.description }}</td>
+              <td class="fw-bold">{{ e.amount|inr }}</td>
+              <td>{{ e.approved_by_name or '—' }}</td>
+              <td><span class="badge {{ 'bg-success' if e.status == 'ACTIVE' else 'bg-danger' }}">{{ e.status }}</span></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" class="text-center text-muted py-4">{{ _('No matching expenses found.') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% elif tab == 'donations' %}
+  <div class="card card-seg overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ _('Receipt') }}</th>
+            <th>{{ _('Date') }}</th>
+            <th>{{ _('Donor') }}</th>
+            <th>{{ _('Purpose') }}</th>
+            <th>{{ _('Amount') }}</th>
+            <th>{{ _('Status') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in donation_rows %}
+            <tr>
+              <td class="fw-semibold">{{ d.receipt_no }}</td>
+              <td>{{ d.donation_date|dmy }}</td>
+              <td>{{ d.donor_name }} ({{ d.donor_type }})</td>
+              <td>{{ d.purpose }}</td>
+              <td class="fw-bold">{{ d.amount|inr }}</td>
+              <td><span class="badge {{ 'bg-success' if d.status == 'VERIFIED' else 'bg-secondary' }}">{{ d.status }}</span></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-4">{{ _('No external donations found.') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% elif tab == 'income' %}
+  <div class="card card-seg overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ _('Tx No') }}</th>
+            <th>{{ _('Date') }}</th>
+            <th>{{ _('Category') }}</th>
+            <th>{{ _('Contributor') }}</th>
+            <th>{{ _('Amount') }}</th>
+            <th>{{ _('Status') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in income_rows %}
+            <tr>
+              <td class="fw-semibold">{{ r.tx_no }}</td>
+              <td>{{ r.payment_date|dmy }}</td>
+              <td>{{ r.category }}</td>
+              <td>{{ r.contributor_name }}</td>
+              <td class="fw-bold">{{ r.amount|inr }}</td>
+              <td><span class="badge {{ 'bg-success' if r.status == 'ACTIVE' else 'bg-danger' }}">{{ r.status }}</span></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-4">{{ _('No other income records found.') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% elif tab == 'dues' %}
+  <div class="card card-seg p-3 mb-3">
+    <strong>{{ _('Total Pending:') }}</strong>
+    {{ dues_total_months }} {{ _('month(s)') }} &middot;
+    <strong class="text-danger">{{ dues_total_amt|inr }}</strong>
+  </div>
+  <div class="card card-seg overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ _('Member ID') }}</th>
+            <th>{{ _('Name') }}</th>
+            <th>{{ _('Ward') }}</th>
+            <th>{{ _('Pending Months') }}</th>
+            <th>{{ _('Amount Due') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in dues_rows %}
+            <tr>
+              <td class="fw-semibold">{{ r.member_code }}</td>
+              <td>{{ r.full_name }}</td>
+              <td>{{ r.area_or_ward or '—' }}</td>
+              <td>
+                {% for mth in r.pending_months %}
+                  <span class="badge badge-saffron">{{ mth|month_label }}</span>
+                {% endfor %}
+              </td>
+              <td class="fw-bold text-danger">{{ r.pending_amount|inr }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" class="text-center text-success py-4 fw-semibold">{{ _('No pending dues!') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

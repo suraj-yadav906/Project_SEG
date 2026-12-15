@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ _('SQL Backup & OneDrive Sync') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Automated SQL Backup & OneDrive Sync') }}</h1>
+    <p class="text-muted mb-0">{{ _('Back up the MySQL database (triggers, views, data) and uploaded receipts directly to your OneDrive synced folder.') }}</p>
+  </div>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-seg px-4">
+      <i class="bi bi-cloud-arrow-up-fill me-1"></i>{{ _('Run Backup to OneDrive Now') }}
+    </button>
+  </form>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card card-seg p-3 stat-card h-100">
+      <div class="small text-muted">{{ _('OneDrive Synced Backup Folder') }}</div>
+      <code class="d-block mt-1">{{ onedrive_dir }}</code>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card card-seg p-3 stat-card-accent h-100">
+      <div class="small text-muted">{{ _('Local Backup Folder') }}</div>
+      <code class="d-block mt-1">{{ local_dir }}</code>
+    </div>
+  </div>
+</div>
+
+<div class="card card-seg p-4 mb-4">
+  <h2 class="h6 fw-bold text-seg-primary mb-2">{{ _('Daily Windows Automatic Schedule') }}</h2>
+  <p class="small text-muted mb-2">
+    {{ _('To schedule automatic daily 2:00 AM backups to your OneDrive folder on Windows, run this command once in PowerShell:') }}
+  </p>
+  <pre class="bg-light border rounded p-2 mb-0 small"><code>powershell -ExecutionPolicy Bypass -File .\deploy\setup_windows_backup_task.ps1</code></pre>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-seg overflow-hidden">
+      <div class="card-header bg-white fw-bold">{{ _('OneDrive Backup Files') }} ({{ onedrive_files|length }})</div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead class="table-light">
+            <tr><th>{{ _('Filename') }}</th><th>{{ _('Size') }}</th><th>{{ _('Created') }}</th></tr>
+          </thead>
+          <tbody>
+            {% for f in onedrive_files %}
+              <tr>
+                <td><code>{{ f.filename }}</code></td>
+                <td>{{ f.size_kb }} KB</td>
+                <td class="small text-muted">{{ f.modified_at.strftime('%d-%m-%Y %H:%M') }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="3" class="text-center text-muted py-4">{{ _('No backups in OneDrive folder yet.') }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card card-seg overflow-hidden">
+      <div class="card-header bg-white fw-bold">{{ _('Local Server Backups (Downloadable)') }} ({{ local_files|length }})</div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead class="table-light">
+            <tr><th>{{ _('Filename') }}</th><th>{{ _('Size') }}</th><th class="text-end">{{ _('Download') }}</th></tr>
+          </thead>
+          <tbody>
+            {% for f in local_files %}
+              <tr>
+                <td><code>{{ f.filename }}</code></td>
+                <td>{{ f.size_kb }} KB</td>
+                <td class="text-end">
+                  <a href="{{ url_for('admin.download_backup', filename=f.filename) }}" class="btn btn-sm btn-outline-seg">
+                    <i class="bi bi-download"></i>
+                  </a>
+                </td>
+              </tr>
+            {% else %}
+              <tr><td colspan="3" class="text-center text-muted py-4">{{ _('No local backups yet.') }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+<div class="modal fade" id="reverseModal" tabindex="-1" aria-labelledby="reverseModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="reverseModalLabel">{{ _('Reverse Expense Entry') }}</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">
+            {{ _('Target:') }} <strong data-reverse-target-label></strong>
+          </p>
+          <div class="alert alert-warning small">
+            {{ _('Expenses cannot be deleted or edited. Reversing marks this expense REVERSED, restores its amount to the community balance, and records your written reason permanently.') }}
+          </div>
+          <div class="mb-2">
+            <label for="reverseExpenseReason" class="form-label fw-semibold">{{ _('Written Reason for Reversal') }} *</label>
+            <textarea id="reverseExpenseReason" name="reason" class="form-control" rows="3" minlength="5" required placeholder="{{ _('e.g., Duplicate entry or wrong bill amount') }}"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+          <button type="submit" class="btn btn-danger">{{ _('Confirm Reversal') }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

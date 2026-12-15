@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Dashboard') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">
+      {{ _('Admin Dashboard') if is_admin else _('Member Dashboard') }}
+    </h1>
+    <p class="text-muted mb-0">
+      {{ _('Welcome, %(name)s (%(code)s)', name=session.get('full_name'), code=session.get('member_code')) }}
+    </p>
+  </div>
+  {% if is_admin %}
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('contributions.claims_queue') }}" class="btn btn-outline-seg">
+        <i class="bi bi-qr-code-scan me-1"></i>{{ _('Verify UPI Claims') }}
+        {% if pending_claims_count > 0 %}
+          <span class="badge bg-warning text-dark ms-1">{{ pending_claims_count }}</span>
+        {% endif %}
+      </a>
+      <a href="{{ url_for('contributions.record_payment') }}" class="btn btn-seg">
+        <i class="bi bi-cash-coin me-1"></i>{{ _('Record Contribution') }}
+      </a>
+      <a href="{{ url_for('expenses.record_view') }}" class="btn btn-outline-seg">
+        <i class="bi bi-receipt me-1"></i>{{ _('Record Expense') }}
+      </a>
+    </div>
+  {% else %}
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('contributions.pay_upi') }}" class="btn btn-seg">
+        <i class="bi bi-qr-code me-1"></i>{{ _('Pay Monthly Contribution (UPI)') }}
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% if not is_admin and my_dues is not none %}
+  <div class="card card-seg p-3 mb-4 {{ 'stat-card-accent' if my_dues.pending_count > 0 else 'stat-card' }}">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <div>
+        <div class="fw-bold">{{ _('Your Personal Dues Status') }}</div>
+        {% if my_dues.pending_count > 0 %}
+          <span class="text-danger fw-semibold">
+            {{ _('%(cnt)s pending month(s) — %(amt)s', cnt=my_dues.pending_count, amt=my_dues.pending_amount|inr) }}
+          </span>
+        {% else %}
+          <span class="text-success fw-semibold">
+            <i class="bi bi-check-circle-fill me-1"></i>{{ _('Your contributions are completely up to date!') }}
+          </span>
+        {% endif %}
+      </div>
+      <a href="{{ url_for('contributions.index') }}" class="btn btn-sm btn-outline-seg">
+        {{ _('View My History') }}
+      </a>
+    </div>
+  </div>
+{% endif %}
+
+<!-- KPI Summary Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card card-seg p-3 h-100 stat-card">
+      <div class="text-muted small">{{ _('Available Balance') }}</div>
+      <div class="fs-4 fw-bold text-success">{{ summary.available_balance|inr }}</div>
+      <div class="small text-muted">{{ _('Total Income - Total Expenses') }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-seg p-3 h-100 stat-card">
+      <div class="text-muted small">{{ _('Member Contributions') }}</div>
+      <div class="fs-4 fw-bold">{{ summary.total_contributions|inr }}</div>
+      <div class="small text-muted">{{ _('Monthly Rate:') }} {{ monthly_rate|inr }} | {{ _('Fines:') }} {{ summary.total_fines|inr }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-seg p-3 h-100 stat-card-accent">
+      <div class="text-muted small">{{ _('External & Other Income') }}</div>
+      <div class="fs-4 fw-bold">{{ (summary.total_external_donations + summary.total_other_income)|inr }}</div>
+      <div class="small text-muted">{{ _('External:') }} {{ summary.total_external_donations|inr }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-seg p-3 h-100 stat-card-danger">
+      <div class="text-muted small">{{ _('Total Expenses') }}</div>
+      <div class="fs-4 fw-bold text-danger">{{ summary.total_expenses|inr }}</div>
+      <div class="small text-muted">{{ _('Approved community spending') }}</div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-4">
+    <div class="card card-seg p-3 h-100">
+      <div class="text-muted small">{{ _('Total Members') }}</div>
+      <div class="fs-4 fw-bold">{{ counts.total_members }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4">
+    <div class="card card-seg p-3 h-100">
+      <div class="text-muted small">{{ _('Active Members') }}</div>
+      <div class="fs-4 fw-bold text-success">{{ counts.active_members }}</div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card card-seg p-3 h-100 stat-card-accent">
+      <div class="text-muted small">{{ _('Community Pending Dues') }}</div>
+      <div class="fs-4 fw-bold text-warning-emphasis">{{ community_pending_amount|inr }}</div>
+      <div class="small text-muted">{{ _('%(cnt)s member-month(s) unpaid', cnt=community_pending_months) }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Chart.js Charts -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="card card-seg p-3 p-md-4 h-100">
+      <h2 class="h6 fw-bold mb-3">{{ _('Monthly Collections & Fines') }}</h2>
+      {% if charts.month_labels %}
+        <div style="height: 260px;">
+          <canvas
+            id="monthlyCollectionChart"
+            data-contrib-label="{{ _('Contributions') }}"
+            data-fine-label="{{ _('Late Fines') }}"
+          ></canvas>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">{{ _('No monthly collection data yet.') }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card card-seg p-3 p-md-4 h-100">
+      <h2 class="h6 fw-bold mb-3">{{ _('Fund Balance Trend') }}</h2>
+      {% if charts.month_labels %}
+        <div style="height: 260px;">
+          <canvas
+            id="balanceTrendChart"
+            data-balance-label="{{ _('Available Balance') }}"
+          ></canvas>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">{{ _('No trend data available yet.') }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card card-seg p-3 p-md-4 h-100">
+      <h2 class="h6 fw-bold mb-3">{{ _('Expenses by Category') }}</h2>
+      {% if charts.category_labels %}
+        <div style="height: 260px;">
+          <canvas id="expenseCategoryChart"></canvas>
+        </div>
+      {% else %}
+        <div class="text-muted small py-5 text-center">
+          {{ _('No active expenses recorded yet.') }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card card-seg p-3 p-md-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold mb-0">{{ _('Latest Announcements') }}</h2>
+        {% if has_endpoint('announcements.index') %}
+          <a href="{{ url_for('announcements.index') }}" class="small text-decoration-none">{{ _('View All') }}</a>
+        {% endif %}
+      </div>
+      {% for a in announcements %}
+        <div class="border-bottom pb-2 mb-2">
+          <div class="fw-semibold">{{ a.title }}</div>
+          <div class="small text-muted mb-1">{{ a.created_at.strftime('%d-%m-%Y') }}</div>
+          <div class="small">{{ a.body }}</div>
+        </div>
+      {% else %}
+        <p class="text-muted small mb-0">{{ _('No announcements posted yet.') }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Recent Transactions & Expenses -->
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card card-seg overflow-hidden h-100">
+      <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+        <span>{{ _('Recent Contributions') if is_admin else _('My Recent Contributions') }}</span>
+        <a href="{{ url_for('contributions.index') }}" class="small text-decoration-none">{{ _('See All') }}</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              {% if is_admin %}<th>{{ _('Member') }}</th>{% endif %}
+              <th>{{ _('Month') }}</th>
+              <th>{{ _('Total') }}</th>
+              <th>{{ _('Status') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for tx in recent_transactions %}
+              <tr>
+                {% if is_admin %}
+                  <td>
+                    <span class="fw-semibold">{{ tx.member_code }}</span>
+                    <div class="small text-muted">{{ tx.full_name }}</div>
+                  </td>
+                {% endif %}
+                <td>{{ tx.for_month|month_label }}</td>
+                <td>{{ (tx.amount + tx.fine_amount)|inr }}</td>
+                <td>
+                  <span class="badge {{ 'bg-success' if tx.status == 'PAID' else 'bg-danger' }}">{{ tx.status }}</span>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="{{ 4 if is_admin else 3 }}" class="text-center text-muted py-3">{{ _('No transactions yet.') }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card card-seg overflow-hidden h-100">
+      <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+        <span>{{ _('Recent Community Expenses') }}</span>
+        <a href="{{ url_for('expenses.index') }}" class="small text-decoration-none">{{ _('See All') }}</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>{{ _('Serial') }}</th>
+              <th>{{ _('Purpose') }}</th>
+              <th>{{ _('Amount') }}</th>
+              <th>{{ _('Status') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ex in recent_expenses %}
+              <tr>
+                <td class="fw-semibold">{{ ex.serial_no }}</td>
+                <td>
+                  <div>{{ ex.description }}</div>
+                  <div class="small text-muted">{{ ex.category_name }} &middot; {{ ex.expense_date|dmy }}</div>
+                </td>
+                <td>{{ ex.amount|inr }}</td>
+                <td>
+                  <span class="badge {{ 'bg-success' if ex.status == 'ACTIVE' else 'bg-danger' }}">{{ ex.status }}</span>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="4" class="text-center text-muted py-3">{{ _('No expenses recorded yet.') }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="dashboardChartData" type="application/json">{{ charts|tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

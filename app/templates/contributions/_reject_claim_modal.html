@@ -1,0 +1,24 @@
+<div class="modal fade" id="rejectClaimModal" tabindex="-1" aria-labelledby="rejectClaimModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="rejectClaimModalLabel">{{ _('Reject Payment Claim') }}</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">{{ _('Target:') }} <strong data-reverse-target-label></strong></p>
+          <div class="mb-2">
+            <label for="rejectReason" class="form-label fw-semibold">{{ _('Reason for Rejection') }} *</label>
+            <textarea id="rejectReason" name="reason" class="form-control" rows="3" minlength="5" required placeholder="{{ _('e.g., UTR not matched in bank statement; please re-check and resubmit') }}"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+          <button type="submit" class="btn btn-danger">{{ _('Reject Claim') }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

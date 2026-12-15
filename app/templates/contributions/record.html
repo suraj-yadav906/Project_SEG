@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Record Contribution') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 fw-bold mb-0">{{ _('Record Monthly Contribution') }}</h1>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('contributions.multi_record') }}" class="btn btn-outline-seg">
+          <i class="bi bi-people-fill me-1"></i>{{ _('Multi-Member Payment') }}
+        </a>
+        <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i>{{ _('Back') }}
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-seg p-4">
+      <form
+        id="contributionForm"
+        method="post"
+        data-base-amount="{{ settings.monthly_contribution }}"
+        data-fine-amount="{{ settings.late_fine_amount }}"
+        data-after-day="{{ settings.late_fine_after_day }}"
+      >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="member_id" class="form-label fw-semibold">{{ _('Member') }} *</label>
+            <select id="member_id" name="member_id" class="form-select" required>
+              <option value="">{{ _('-- Select Active Member --') }}</option>
+              {% for m in members %}
+                <option value="{{ m.member_id }}" {{ 'selected' if form_data.member_id|string == m.member_id|string }}>
+                  {{ m.member_code }} — {{ m.full_name }}{% if m.area_or_ward %} ({{ m.area_or_ward }}){% endif %}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label for="for_month" class="form-label fw-semibold">{{ _('For Month (Advance Allowed)') }} *</label>
+            <input type="month" id="for_month" name="for_month" class="form-control" value="{{ form_data.for_month }}" required>
+            <div class="form-text">{{ _('Base monthly contribution:') }} ₹{{ settings.monthly_contribution }}</div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="payment_date" class="form-label fw-semibold">{{ _('Payment Date') }} *</label>
+            <input type="date" id="payment_date" name="payment_date" class="form-control" value="{{ form_data.payment_date }}" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="payment_method" class="form-label fw-semibold">{{ _('Payment Method') }} *</label>
+            <select id="payment_method" name="payment_method" class="form-select" required>
+              <option value="CASH" {{ 'selected' if form_data.payment_method == 'CASH' }}>CASH</option>
+              <option value="UPI" {{ 'selected' if form_data.payment_method == 'UPI' }}>UPI</option>
+              <option value="BANK_TRANSFER" {{ 'selected' if form_data.payment_method == 'BANK_TRANSFER' }}>BANK_TRANSFER</option>
+            </select>
+          </div>
+
+          <div class="col-md-6" id="referenceGroup">
+            <label for="reference_id" class="form-label fw-semibold">{{ _('Reference / Transaction ID') }}</label>
+            <input type="text" id="reference_id" name="reference_id" class="form-control" value="{{ form_data.reference_id }}" maxlength="60" placeholder="{{ _('Required for UPI / Bank') }}">
+            <div class="form-text">{{ _('Must be unique; left empty for Cash.') }}</div>
+          </div>
+
+          <div class="col-12">
+            <div class="border rounded p-3 bg-light">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="is_historical" name="is_historical" value="1" {{ 'checked' if form_data.is_historical }}>
+                <label class="form-check-label fw-semibold" for="is_historical">
+                  {{ _('Verified Historical Record (2022 onwards backlog with supporting proof)') }}
+                </label>
+              </div>
+              <div class="row g-2 mt-2">
+                <div class="col-md-6">
+                  <input type="text" name="historical_source" class="form-control" value="{{ form_data.historical_source }}" maxlength="150" placeholder="{{ _('Supporting Register / Receipt Source (required if historical)') }}">
+                </div>
+                <div class="col-md-6">
+                  <input type="text" name="remarks" class="form-control" value="{{ form_data.remarks }}" maxlength="255" placeholder="{{ _('Remarks (optional)') }}">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="finePreviewBox" class="alert alert-success mt-4 mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span data-fine-status>{{ _('Calculating fine rule...') }}</span>
+            <strong class="fs-5" data-total-payable>₹{{ settings.monthly_contribution }}</strong>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-seg px-4">
+            <i class="bi bi-check2-circle me-1"></i>{{ _('Save Payment & Print Receipt') }}
+          </button>
+          <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">{{ _('Cancel') }}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/contributions.js') }}"></script>
+{% endblock %}

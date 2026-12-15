@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Members') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Members Directory') }}</h1>
+    <p class="text-muted mb-0">{{ _('Total matching members:') }} <strong>{{ total }}</strong></p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('members.import_members_view') }}" class="btn btn-outline-seg">
+      <i class="bi bi-file-earmark-arrow-up me-1"></i>{{ _('Import CSV') }}
+    </a>
+    <a href="{{ url_for('members.create_member_view') }}" class="btn btn-seg">
+      <i class="bi bi-person-plus-fill me-1"></i>{{ _('Register Member') }}
+    </a>
+  </div>
+</div>
+
+{% if new_member_creds %}
+  <div class="alert alert-warning border-2">
+    <div class="fw-bold mb-1">
+      <i class="bi bi-key-fill me-1"></i>
+      {{ _('New Member Login Created: %(name)s (%(code)s)', name=new_member_creds.full_name, code=new_member_creds.member_code) }}
+    </div>
+    <div>
+      {{ _('Temporary Password:') }}
+      <code class="fs-5 bg-white px-2 py-1 rounded border">{{ new_member_creds.temp_password }}</code>
+    </div>
+    <small class="text-muted d-block mt-1">
+      {{ _('Share this Member ID and temporary password privately. The member must change it on first login.') }}
+    </small>
+  </div>
+{% endif %}
+
+<form method="get" action="{{ url_for('members.list_members') }}" class="card card-seg p-3 mb-3">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label small fw-semibold">{{ _('Search') }}</label>
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="{{ _('Name, Father name, SEG ID, phone...') }}">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold">{{ _('Status') }}</label>
+      <select name="status" class="form-select">
+        <option value="">{{ _('All') }}</option>
+        <option value="ACTIVE" {{ 'selected' if status == 'ACTIVE' }}>{{ _('Active') }}</option>
+        <option value="INACTIVE" {{ 'selected' if status == 'INACTIVE' }}>{{ _('Inactive') }}</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold">{{ _('Ward / Area') }}</label>
+      <select name="ward" class="form-select">
+        <option value="">{{ _('All Wards') }}</option>
+        {% for w in wards %}
+          <option value="{{ w }}" {{ 'selected' if ward == w }}>{{ w }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold">{{ _('Sort By') }}</label>
+      <select name="sort" class="form-select">
+        <option value="code_asc" {{ 'selected' if sort == 'code_asc' }}>{{ _('ID (A-Z)') }}</option>
+        <option value="code_desc" {{ 'selected' if sort == 'code_desc' }}>{{ _('ID (Z-A)') }}</option>
+        <option value="name_asc" {{ 'selected' if sort == 'name_asc' }}>{{ _('Name (A-Z)') }}</option>
+        <option value="name_desc" {{ 'selected' if sort == 'name_desc' }}>{{ _('Name (Z-A)') }}</option>
+        <option value="reg_desc" {{ 'selected' if sort == 'reg_desc' }}>{{ _('Newest Joined') }}</option>
+        <option value="reg_asc" {{ 'selected' if sort == 'reg_asc' }}>{{ _('Oldest Joined') }}</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2 d-flex gap-1">
+      <button type="submit" class="btn btn-seg w-100">{{ _('Filter') }}</button>
+      <a href="{{ url_for('members.list_members') }}" class="btn btn-outline-secondary" title="{{ _('Reset') }}">
+        <i class="bi bi-arrow-counterclockwise"></i>
+      </a>
+    </div>
+  </div>
+</form>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Member ID') }}</th>
+          <th>{{ _('Full Name') }}</th>
+          <th>{{ _("Father's Name") }}</th>
+          <th>{{ _('Phone') }}</th>
+          <th>{{ _('Ward') }}</th>
+          <th>{{ _('Joined') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in members %}
+          <tr>
+            <td class="fw-semibold">{{ m.member_code }}</td>
+            <td>
+              {{ m.full_name }}
+              {% if m.role == 'ADMIN' %}
+                <span class="badge bg-success-subtle text-success border border-success-subtle ms-1">ADMIN</span>
+              {% endif %}
+            </td>
+            <td>{{ m.fathers_name }}</td>
+            <td>{{ m.phone or '—' }}</td>
+            <td>{{ m.area_or_ward or '—' }}</td>
+            <td>{{ m.registration_date|dmy }}</td>
+            <td>
+              {% if m.status == 'ACTIVE' %}
+                <span class="badge bg-success">{{ _('ACTIVE') }}</span>
+              {% else %}
+                <span class="badge bg-secondary">{{ _('INACTIVE') }}</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-1">
+                {% if has_endpoint('contributions.member_history') %}
+                  <a href="{{ url_for('contributions.member_history', member_id=m.member_id) }}" class="btn btn-sm btn-outline-success" title="{{ _('Contribution History') }}">
+                    <i class="bi bi-cash-coin"></i>
+                  </a>
+                {% endif %}
+                <a href="{{ url_for('members.edit_member_view', member_id=m.member_id) }}" class="btn btn-sm btn-outline-primary">
+                  {{ _('Edit') }}
+                </a>
+                <form method="post" action="{{ url_for('members.toggle_status_view', member_id=m.member_id) }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm {{ 'btn-outline-danger' if m.status == 'ACTIVE' else 'btn-outline-success' }}" data-confirm="{{ _('Mark %(code)s as INACTIVE? Their history will remain safe.', code=m.member_code) if m.status == 'ACTIVE' else _('Reactivate %(code)s?', code=m.member_code) }}">
+                    {{ _('Mark Inactive') if m.status == 'ACTIVE' else _('Activate') }}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="8" class="text-center text-muted py-4">
+              {{ _('No members matched your search or filter.') }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if total_pages > 1 %}
+  <nav class="mt-3" aria-label="{{ _('Member pagination') }}">
+    <ul class="pagination justify-content-center mb-0">
+      <li class="page-item {{ 'disabled' if page <= 1 }}">
+        <a class="page-link" href="{{ url_for('members.list_members', q=q, status=status, ward=ward, sort=sort, page=page-1) }}">{{ _('Previous') }}</a>
+      </li>
+      {% for p in range(1, total_pages + 1) %}
+        <li class="page-item {{ 'active' if p == page }}">
+          <a class="page-link" href="{{ url_for('members.list_members', q=q, status=status, ward=ward, sort=sort, page=p) }}">{{ p }}</a>
+        </li>
+      {% endfor %}
+      <li class="page-item {{ 'disabled' if page >= total_pages }}">
+        <a class="page-link" href="{{ url_for('members.list_members', q=q, status=status, ward=ward, sort=sort, page=page+1) }}">{{ _('Next') }}</a>
+      </li>
+    </ul>
+  </nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Manage Our Team') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Leadership & Committee Team Management') }}</h1>
+    <p class="text-muted mb-0">{{ _('Add, edit, or hide Founder, President, Vice President, Secretary, Treasurer, and committee profiles.') }}</p>
+  </div>
+  <a href="{{ url_for('public.team') }}" target="_blank" class="btn btn-outline-seg">{{ _('View Public Team Page') }}</a>
+</div>
+
+<div class="card card-seg p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">{{ _('Edit Profile') if editing else _('Add Leadership Profile') }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if editing %}
+      <input type="hidden" name="leader_id" value="{{ editing.leader_id }}">
+    {% endif %}
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">{{ _('Full Name') }} *</label>
+        <input type="text" name="full_name" class="form-control" value="{{ editing.full_name if editing else '' }}" required maxlength="100">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">{{ _('Designation') }} *</label>
+        <input type="text" name="designation" list="designationOptions" class="form-control" value="{{ editing.designation if editing else '' }}" required maxlength="80" placeholder="President / Sachiv / Founder">
+        <datalist id="designationOptions">
+          {% for d in designations %}<option value="{{ d }}">{% endfor %}
+        </datalist>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label fw-semibold">{{ _('Display Order') }}</label>
+        <input type="number" name="display_order" class="form-control" value="{{ editing.display_order if editing else 0 }}">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label fw-semibold">{{ _('Photo') }}</label>
+        <input type="file" name="photo_file" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">{{ _('Short Introduction (Optional)') }}</label>
+        <input type="text" name="short_intro" class="form-control" value="{{ editing.short_intro or '' if editing else '' }}" maxlength="300">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">{{ _('Optional Contact Info') }}</label>
+        <input type="text" name="contact_info" class="form-control" value="{{ editing.contact_info or '' if editing else '' }}" maxlength="120">
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold">{{ _('Responsibilities (Optional)') }}</label>
+        <textarea name="responsibilities" class="form-control" rows="2">{{ editing.responsibilities or '' if editing else '' }}</textarea>
+      </div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <button type="submit" class="btn btn-seg px-4">{{ _('Save Profile') }}</button>
+      {% if editing %}
+        <a href="{{ url_for('admin.manage_team') }}" class="btn btn-outline-secondary">{{ _('Cancel Edit') }}</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Order') }}</th>
+          <th>{{ _('Name & Designation') }}</th>
+          <th>{{ _('Intro / Responsibilities') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in leaders %}
+          <tr>
+            <td>{{ l.display_order }}</td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                {% if l.photo_file %}
+                  <img src="{{ url_for('public.media_file', kind='leader', filename=l.photo_file) }}" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
+                {% endif %}
+                <div>
+                  <div class="fw-bold">{{ l.full_name }}</div>
+                  <span class="badge badge-saffron">{{ l.designation }}</span>
+                </div>
+              </div>
+            </td>
+            <td class="small">
+              {{ l.short_intro or '' }}
+              {% if l.responsibilities %}<div class="text-muted">{{ l.responsibilities }}</div>{% endif %}
+            </td>
+            <td><span class="badge {{ 'bg-success' if l.is_active else 'bg-secondary' }}">{{ _('Visible') if l.is_active else _('Hidden') }}</span></td>
+            <td class="text-end">
+              <a href="{{ url_for('admin.manage_team', edit_id=l.leader_id) }}" class="btn btn-sm btn-outline-seg">{{ _('Edit') }}</a>
+              <form method="post" action="{{ url_for('admin.toggle_team_member', leader_id=l.leader_id) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm btn-outline-secondary">{{ _('Hide') if l.is_active else _('Show') }}</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-4">{{ _('No leadership profiles added yet.') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

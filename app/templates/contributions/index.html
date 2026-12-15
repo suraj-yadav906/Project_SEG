@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Contributions') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">
+      {{ _('Contributions Ledger') if is_admin else _('My Contributions & Dues') }}
+    </h1>
+    <p class="text-muted mb-0">
+      {{ _('Community Balance:') }} <strong>{{ summary.available_balance|inr }}</strong>
+      ({{ _('Collected:') }} {{ summary.total_contributions|inr }} + {{ _('Fines:') }} {{ summary.total_fines|inr }})
+    </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('contributions.pay_upi') }}" class="btn btn-outline-seg">
+      <i class="bi bi-qr-code me-1"></i>{{ _('Pay Online (UPI)') }}
+    </a>
+    <a href="{{ url_for('contributions.pending_dues') }}" class="btn btn-outline-seg">
+      <i class="bi bi-calendar-exclamation me-1"></i>{{ _('Pending Dues') }}
+    </a>
+    {% if is_admin %}
+      <a href="{{ url_for('contributions.claims_queue') }}" class="btn btn-outline-seg">
+        <i class="bi bi-check2-square me-1"></i>{{ _('Claims') }}
+        {% if pending_claims_count > 0 %}
+          <span class="badge bg-warning text-dark ms-1">{{ pending_claims_count }}</span>
+        {% endif %}
+      </a>
+      <a href="{{ url_for('contributions.multi_record') }}" class="btn btn-outline-seg">
+        <i class="bi bi-people-fill me-1"></i>{{ _('Multi-Member Pay') }}
+      </a>
+      <a href="{{ url_for('contributions.record_payment') }}" class="btn btn-seg">
+        <i class="bi bi-plus-circle me-1"></i>{{ _('Record Payment') }}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% if not is_admin and my_dues is not none %}
+  <div class="card card-seg p-3 p-md-4 mb-3 {{ 'stat-card-accent' if my_dues.pending_count > 0 else 'stat-card' }}">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <div>
+        <h2 class="h5 fw-bold mb-1">{{ _('Your Pending Dues') }}</h2>
+        {% if my_dues.pending_count > 0 %}
+          <p class="mb-1 text-danger fw-semibold">
+            {{ _('%(cnt)s month(s) pending — Total %(amt)s', cnt=my_dues.pending_count, amt=my_dues.pending_amount|inr) }}
+          </p>
+          <div class="d-flex flex-wrap gap-1">
+            {% for mth in my_dues.pending_months %}
+              <span class="badge badge-saffron">{{ mth|month_label }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="mb-0 text-success fw-semibold">
+            <i class="bi bi-check-circle-fill me-1"></i>{{ _('All monthly contributions are up to date!') }}
+          </p>
+        {% endif %}
+      </div>
+      <a href="{{ url_for('contributions.member_history', member_id=session.get('member_id')) }}" class="btn btn-outline-seg btn-sm">
+        {{ _('Full Statement') }}
+      </a>
+    </div>
+  </div>
+{% endif %}
+
+{% if is_admin %}
+  <form method="get" action="{{ url_for('contributions.index') }}" class="card card-seg p-3 mb-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold">{{ _('Search Member / Reference') }}</label>
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="{{ _('SEG ID, name, ref, TXN...') }}">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label small fw-semibold">{{ _('For Month') }}</label>
+        <input type="month" name="month" value="{{ month_str }}" class="form-control">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label small fw-semibold">{{ _('Status') }}</label>
+        <select name="status" class="form-select">
+          <option value="">{{ _('All') }}</option>
+          <option value="PAID" {{ 'selected' if status == 'PAID' }}>PAID</option>
+          <option value="REVERSED" {{ 'selected' if status == 'REVERSED' }}>REVERSED</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label small fw-semibold">{{ _('Record Type') }}</label>
+        <select name="historical" class="form-select">
+          <option value="">{{ _('All Records') }}</option>
+          <option value="0" {{ 'selected' if historical == '0' }}>{{ _('Live Digital Records') }}</option>
+          <option value="1" {{ 'selected' if historical == '1' }}>{{ _('Verified Historical (2022+)') }}</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-flex gap-1">
+        <button type="submit" class="btn btn-seg w-100">{{ _('Filter') }}</button>
+        <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary" title="{{ _('Reset') }}">
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </a>
+      </div>
+    </div>
+  </form>
+{% endif %}
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          {% if is_admin %}
+            <th>{{ _('Member') }}</th>
+          {% endif %}
+          <th>{{ _('Month') }}</th>
+          <th>{{ _('Contribution') }}</th>
+          <th>{{ _('Fine') }}</th>
+          <th>{{ _('Paid On') }}</th>
+          <th>{{ _('Method / Ref') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in contributions %}
+          <tr class="{{ 'table-secondary opacity-75' if c.status == 'REVERSED' }}">
+            {% if is_admin %}
+              <td>
+                <a href="{{ url_for('contributions.member_history', member_id=c.member_id) }}" class="fw-semibold text-decoration-none">
+                  {{ c.member_code }}
+                </a>
+                <div class="small text-muted">{{ c.full_name }}</div>
+              </td>
+            {% endif %}
+            <td class="fw-semibold">{{ c.for_month|month_label }}</td>
+            <td>{{ c.amount|inr }}</td>
+            <td>
+              {% if c.fine_amount > 0 %}
+                <span class="{{ 'text-decoration-line-through text-muted' if c.status == 'REVERSED' else 'text-danger fw-semibold' }}">
+                  {{ c.fine_amount|inr }}
+                </span>
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td>{{ c.payment_date|dmy }}</td>
+            <td>
+              <span class="badge bg-light text-dark border">{{ c.payment_method }}</span>
+              {% if c.tx_code %}
+                <span class="badge badge-saffron">{{ c.tx_code }}</span>
+              {% endif %}
+              {% if c.is_historical %}
+                <span class="badge bg-info text-dark">{{ _('Historical') }}</span>
+              {% endif %}
+              {% if c.reference_id %}
+                <div class="small text-muted">{{ c.reference_id }}</div>
+              {% endif %}
+            </td>
+            <td>
+              {% if c.status == 'PAID' %}
+                <span class="badge bg-success">PAID</span>
+              {% else %}
+                <span class="badge bg-danger">REVERSED</span>
+                {% if c.reversal_reason %}
+                  <div class="small text-muted">{{ c.reversal_reason }}</div>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-1">
+                <a href="{{ url_for('contributions.receipt', contribution_id=c.contribution_id) }}" class="btn btn-sm btn-outline-seg">
+                  <i class="bi bi-printer me-1"></i>{{ _('Receipt') }}
+                </a>
+                {% if is_admin and c.status == 'PAID' %}
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#reverseModal"
+                    data-reverse-url="{{ url_for('contributions.reverse_view', contribution_id=c.contribution_id) }}"
+                    data-reverse-label="{{ c.member_code }} ({{ c.full_name }}) — {{ c.for_month|month_label }}"
+                  >
+                    {{ _('Reverse') }}
+                  </button>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="{{ 8 if is_admin else 7 }}" class="text-center text-muted py-4">
+              {{ _('No contribution records found yet.') }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if is_admin %}
+  {% include "contributions/_reverse_modal.html" %}
+{% endif %}
+{% endblock %}

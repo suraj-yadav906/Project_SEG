@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Audit Trail') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Immutable Audit Trail') }}</h1>
+    <p class="text-muted mb-0">{{ _('Write-once log of actions across the portal. Total matching entries:') }} <strong>{{ total }}</strong></p>
+  </div>
+</div>
+
+<form method="get" action="{{ url_for('admin.audit_log') }}" class="card card-seg p-3 mb-3">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small fw-semibold">{{ _('User') }}</label>
+      <select name="user_id" class="form-select">
+        <option value="">{{ _('All Users') }}</option>
+        {% for u in users_list %}
+          <option value="{{ u.user_id }}" {{ 'selected' if user_id == u.user_id|string }}>
+            {{ u.member_code }} — {{ u.full_name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small fw-semibold">{{ _('Table') }}</label>
+      <select name="table_name" class="form-select">
+        <option value="">{{ _('All Tables') }}</option>
+        {% for t in tables %}
+          <option value="{{ t }}" {{ 'selected' if table_name == t }}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold">{{ _('From Date') }}</label>
+      <input type="date" name="date_from" value="{{ date_from }}" class="form-control">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold">{{ _('To Date') }}</label>
+      <input type="date" name="date_to" value="{{ date_to }}" class="form-control">
+    </div>
+    <div class="col-md-2 d-flex gap-1">
+      <button type="submit" class="btn btn-seg w-100">{{ _('Filter') }}</button>
+      <a href="{{ url_for('admin.audit_log') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-counterclockwise"></i>
+      </a>
+    </div>
+  </div>
+</form>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-sm table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('When') }}</th>
+          <th>{{ _('Who') }}</th>
+          <th>{{ _('Action') }}</th>
+          <th>{{ _('Table / ID') }}</th>
+          <th>{{ _('Old Value') }}</th>
+          <th>{{ _('New Value') }}</th>
+          <th>{{ _('IP') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in logs %}
+          <tr>
+            <td class="small text-nowrap">{{ row.created_at.strftime('%d-%m-%Y %H:%M:%S') }}</td>
+            <td class="small">
+              {% if row.member_code %}
+                <strong>{{ row.member_code }}</strong><br>{{ row.full_name }}
+              {% else %}
+                System
+              {% endif %}
+            </td>
+            <td><span class="badge bg-light text-dark border">{{ row.action }}</span></td>
+            <td class="small"><code>{{ row.table_name }}</code>{% if row.record_id %} #{{ row.record_id }}{% endif %}</td>
+            <td class="small"><code class="text-break">{{ row.old_value or '—' }}</code></td>
+            <td class="small"><code class="text-break">{{ row.new_value or '—' }}</code></td>
+            <td class="small text-muted">{{ row.ip_address or '—' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted py-4">{{ _('No audit log entries matched your filter.') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if total_pages > 1 %}
+  <nav class="mt-3" aria-label="{{ _('Audit pagination') }}">
+    <ul class="pagination justify-content-center mb-0">
+      <li class="page-item {{ 'disabled' if page <= 1 }}">
+        <a class="page-link" href="{{ url_for('admin.audit_log', user_id=user_id, table_name=table_name, date_from=date_from, date_to=date_to, page=page-1) }}">{{ _('Previous') }}</a>
+      </li>
+      {% for p in range(1, total_pages + 1) %}
+        <li class="page-item {{ 'active' if p == page }}">
+          <a class="page-link" href="{{ url_for('admin.audit_log', user_id=user_id, table_name=table_name, date_from=date_from, date_to=date_to, page=p) }}">{{ p }}</a>
+        </li>
+      {% endfor %}
+      <li class="page-item {{ 'disabled' if page >= total_pages }}">
+        <a class="page-link" href="{{ url_for('admin.audit_log', user_id=user_id, table_name=table_name, date_from=date_from, date_to=date_to, page=page+1) }}">{{ _('Next') }}</a>
+      </li>
+    </ul>
+  </nav>
+{% endif %}
+{% endblock %}

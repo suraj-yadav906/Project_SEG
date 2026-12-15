@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Manage About Us & Login Guide') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Society History, Aim, Vision & Member Guide') }}</h1>
+    <p class="text-muted mb-0">{{ _('Edit all About Us sections and the First-Time Member Login Guide directly without changing code.') }}</p>
+  </div>
+  <a href="{{ url_for('public.about') }}" target="_blank" class="btn btn-outline-seg">{{ _('View Public About Us') }}</a>
+</div>
+
+<form method="post" class="d-grid gap-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for sec in sections %}
+    <div class="card card-seg p-4">
+      <div class="mb-2">
+        <label class="form-label fw-bold text-seg-primary">{{ _('Section Heading') }} ({{ sec.section_key }})</label>
+        <input type="text" name="title_{{ sec.section_key }}" class="form-control" value="{{ sec.title }}" required maxlength="150">
+      </div>
+      <div>
+        <label class="form-label small fw-semibold">{{ _('Content') }}</label>
+        <textarea name="body_{{ sec.section_key }}" class="form-control" rows="3" required>{{ sec.body }}</textarea>
+      </div>
+    </div>
+  {% endfor %}
+  <div>
+    <button type="submit" class="btn btn-seg btn-lg px-4">{{ _('Save All Content Sections') }}</button>
+  </div>
+</form>
+{% endblock %}

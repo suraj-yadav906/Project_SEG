@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Payment Claims') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('UPI & Bank Payment Claims') }}</h1>
+    <p class="text-muted mb-0">{{ _('Verify member UTR reference numbers against your bank statement and approve with 1 click.') }}</p>
+  </div>
+  <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i>{{ _('Back to Contributions') }}
+  </a>
+</div>
+
+<ul class="nav nav-pills mb-3 gap-1">
+  {% for st in ['PENDING', 'APPROVED', 'REJECTED', 'ALL'] %}
+    <li class="nav-item">
+      <a class="nav-link {{ 'active bg-success' if status == st else 'text-dark bg-white border' }}" href="{{ url_for('contributions.claims_queue', status=st) }}">
+        {{ st }}
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Member') }}</th>
+          <th>{{ _('Month') }}</th>
+          <th>{{ _('Contribution + Fine') }}</th>
+          <th>{{ _('Paid On') }}</th>
+          <th>{{ _('Method / UTR Ref') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Action') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cl in claims %}
+          <tr>
+            <td>
+              <span class="fw-semibold">{{ cl.member_code }}</span>
+              <div class="small text-muted">{{ cl.full_name }}</div>
+              {% if cl.is_batch and cl.batch_items %}
+                <span class="badge badge-saffron mt-1">{{ _('Batch:') }} {{ cl.batch_items|length }} {{ _('members') }}</span>
+                <div class="small text-muted">
+                  {% for it in cl.batch_items %}{{ it.member_code }}{% if not loop.last %}, {% endif %}{% endfor %}
+                </div>
+              {% endif %}
+            </td>
+            <td class="fw-semibold">{{ cl.for_month|month_label }}</td>
+            <td>
+              <strong>{{ (cl.claimed_amount + cl.expected_fine)|inr }}</strong>
+              {% if cl.expected_fine > 0 %}
+                <div class="small text-danger">{{ _('Incl. ₹%(f)s fine', f=cl.expected_fine) }}</div>
+              {% endif %}
+            </td>
+            <td>{{ cl.payment_date|dmy }}</td>
+            <td>
+              <span class="badge bg-light text-dark border">{{ cl.payment_method }}</span>
+              <div><code>{{ cl.reference_id }}</code></div>
+              {% if cl.notes %}
+                <div class="small text-muted">{{ cl.notes }}</div>
+              {% endif %}
+            </td>
+            <td>
+              {% if cl.status == 'PENDING' %}
+                <span class="badge badge-saffron">PENDING</span>
+              {% elif cl.status == 'APPROVED' %}
+                <span class="badge bg-success">APPROVED</span>
+                {% if cl.reviewed_by_name %}
+                  <div class="small text-muted">{{ cl.reviewed_by_name }}</div>
+                {% endif %}
+              {% else %}
+                <span class="badge bg-danger">REJECTED</span>
+                {% if cl.review_note %}
+                  <div class="small text-danger">{{ cl.review_note }}</div>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td class="text-end">
+              {% if cl.status == 'PENDING' %}
+                <div class="d-inline-flex gap-1">
+                  <form method="post" action="{{ url_for('contributions.approve_claim_view', claim_id=cl.claim_id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-seg">
+                      <i class="bi bi-check2-circle me-1"></i>{{ _('Approve') }}
+                    </button>
+                  </form>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#rejectClaimModal"
+                    data-reverse-url="{{ url_for('contributions.reject_claim_view', claim_id=cl.claim_id) }}"
+                    data-reverse-label="{{ cl.member_code }} ({{ cl.full_name }}) — {{ cl.for_month|month_label }} | {{ cl.reference_id }}"
+                  >
+                    {{ _('Reject') }}
+                  </button>
+                </div>
+              {% elif cl.status == 'APPROVED' and cl.contribution_id %}
+                <a href="{{ url_for('contributions.receipt', contribution_id=cl.contribution_id) }}" class="btn btn-sm btn-outline-seg">
+                  {{ _('Receipt') }}
+                </a>
+              {% else %}
+                <span class="text-muted small">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="text-center text-muted py-4">
+              {{ _('No payment claims in this status.') }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% include "contributions/_reject_claim_modal.html" %}
+{% endblock %}

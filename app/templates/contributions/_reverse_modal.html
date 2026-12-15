@@ -1,0 +1,29 @@
+<div class="modal fade" id="reverseModal" tabindex="-1" aria-labelledby="reverseModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="reverseModalLabel">{{ _('Reverse Contribution Entry') }}</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">
+            {{ _('Target:') }} <strong data-reverse-target-label></strong>
+          </p>
+          <div class="alert alert-warning small">
+            {{ _('Financial records are never deleted. Reversing marks this entry (and any attached late fine) as REVERSED and logs your reason permanently.') }}
+          </div>
+          <div class="mb-2">
+            <label for="reverseReason" class="form-label fw-semibold">{{ _('Written Reason for Reversal') }} *</label>
+            <textarea id="reverseReason" name="reason" class="form-control" rows="3" minlength="5" required placeholder="{{ _('e.g., Entered for wrong member or wrong UPI reference ID') }}"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+          <button type="submit" class="btn btn-danger">{{ _('Confirm Reversal') }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

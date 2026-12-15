@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Pending Dues') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Pending Contributions') }}</h1>
+    <p class="text-muted mb-0">
+      {{ _('Calculated live from registration / start month:') }}
+      <strong>{{ total_pending_months }}</strong> {{ _('month(s)') }} &middot;
+      <strong class="text-danger">{{ total_pending_amount|inr }}</strong>
+    </p>
+  </div>
+  <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i>{{ _('Back to Contributions') }}
+  </a>
+</div>
+
+{% if is_admin %}
+  <form method="get" action="{{ url_for('contributions.pending_dues') }}" class="card card-seg p-3 mb-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label small fw-semibold">{{ _('Search Member') }}</label>
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="{{ _('SEG ID or name...') }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">{{ _('Ward / Area') }}</label>
+        <input type="text" name="ward" value="{{ ward }}" class="form-control" placeholder="{{ _('e.g. Ward 1') }}">
+      </div>
+      <div class="col-md-3 d-flex gap-1">
+        <button type="submit" class="btn btn-seg w-100">{{ _('Filter') }}</button>
+        <a href="{{ url_for('contributions.pending_dues') }}" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </a>
+      </div>
+    </div>
+  </form>
+
+  <div class="card card-seg overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ _('Member ID') }}</th>
+            <th>{{ _('Name') }}</th>
+            <th>{{ _('Ward') }}</th>
+            <th>{{ _('Pending Months') }}</th>
+            <th>{{ _('Amount Due') }}</th>
+            <th class="text-end">{{ _('Action') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in dues_rows %}
+            <tr>
+              <td class="fw-semibold">{{ row.member_code }}</td>
+              <td>{{ row.full_name }}</td>
+              <td>{{ row.area_or_ward or '—' }}</td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  {% for mth in row.pending_months %}
+                    <span class="badge badge-saffron">{{ mth|month_label }}</span>
+                  {% endfor %}
+                </div>
+              </td>
+              <td class="fw-bold text-danger">{{ row.pending_amount|inr }}</td>
+              <td class="text-end">
+                <a
+                  href="{{ url_for('contributions.record_payment', member_id=row.member_id, month=row.pending_months[0].strftime('%Y-%m')) }}"
+                  class="btn btn-sm btn-seg"
+                >
+                  {{ _('Collect Oldest') }}
+                </a>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center text-success py-4 fw-semibold">
+                <i class="bi bi-check-circle-fill me-1"></i>{{ _('No pending dues! Every active member is up to date.') }}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <div class="card card-seg p-4">
+    {% if my_dues.pending_count > 0 %}
+      <h2 class="h5 fw-bold text-danger mb-2">
+        {{ _('You have %(cnt)s pending month(s): %(amt)s', cnt=my_dues.pending_count, amt=my_dues.pending_amount|inr) }}
+      </h2>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        {% for mth in my_dues.pending_months %}
+          <span class="badge badge-saffron fs-6 px-3 py-2">{{ mth|month_label }}</span>
+        {% endfor %}
+      </div>
+      <p class="text-muted mb-3">
+        {{ _('Pay online via UPI QR or transfer, then submit your Reference ID for quick Admin approval.') }}
+      </p>
+      <a href="{{ url_for('contributions.pay_upi', month=my_dues.pending_months[0].strftime('%Y-%m')) }}" class="btn btn-seg">
+        <i class="bi bi-qr-code me-1"></i>{{ _('Pay Now via UPI') }}
+      </a>
+    {% else %}
+      <p class="text-success fw-semibold mb-0">
+        <i class="bi bi-check-circle-fill me-1"></i>{{ _('You have zero pending dues. Thank you for supporting SEG Gorhand!') }}
+      </p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}{{ app_settings.group_name }} — {{ app_settings.group_location }}{% endblock %}
+
+{% block content %}
+<section class="hero-seg p-4 p-md-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        {% if app_settings.logo_filename %}
+          <img src="{{ url_for('public.media_file', kind='logo', filename=app_settings.logo_filename) }}" alt="SEG Logo" class="rounded bg-white p-1" style="height:64px;width:64px;object-fit:contain;">
+        {% endif %}
+        <span class="badge badge-saffron px-3 py-2">
+          {{ _('Founded') }} {{ app_settings.founded_info }} &middot; {{ app_settings.group_location }}
+        </span>
+      </div>
+      <h1 class="display-6 fw-bold mb-3">
+        {{ app_settings.group_name }} (SEG)
+      </h1>
+      <p class="lead mb-4 opacity-90">
+        {{ content_map.history.body if content_map.get('history') else _('Started with one shared promise: bringing people together through small monthly contributions to support families in urgent need.') }}
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-warning btn-lg fw-semibold px-4">
+          <i class="bi bi-box-arrow-in-right me-2"></i>{{ _('Member Login') }}
+        </a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg fw-semibold px-4">
+          <i class="bi bi-person-plus me-2"></i>{{ _('Join SEG') }}
+        </a>
+        <a href="{{ url_for('public.donations') }}" class="btn btn-outline-light btn-lg px-4">
+          <i class="bi bi-heart-fill me-2"></i>{{ _('Donate / Support') }}
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card card-seg text-dark p-4">
+        <h2 class="h5 fw-bold text-seg-primary mb-3">
+          <i class="bi bi-shield-check me-2"></i>{{ _('Our Core Promise') }}
+        </h2>
+        <ul class="list-unstyled mb-3 d-grid gap-2">
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('₹%(amt)s monthly contribution per member', amt=app_settings.monthly_contribution) }}</li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('100%% transparent digital ledger') }}</li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('Separate tracking for external donors') }}</li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('Urgent help for families in need') }}</li>
+        </ul>
+        <a href="{{ url_for('public.transparency') }}" class="btn btn-outline-seg btn-sm w-100">
+          {{ _('View Public Financial Summary') }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card card-seg p-3 stat-card h-100">
+      <div class="small text-muted">{{ _('Member Contributions') }}</div>
+      <div class="h5 fw-bold mb-0">{{ summary.total_contributions|inr }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-seg p-3 stat-card-accent h-100">
+      <div class="small text-muted">{{ _('External Donations') }}</div>
+      <div class="h5 fw-bold mb-0">{{ summary.total_external_donations|inr }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-seg p-3 stat-card-danger h-100">
+      <div class="small text-muted">{{ _('Total Social Expenses') }}</div>
+      <div class="h5 fw-bold mb-0">{{ summary.total_expenses|inr }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-seg p-3 stat-card h-100">
+      <div class="small text-muted">{{ _('Available Fund Balance') }}</div>
+      <div class="h5 fw-bold text-success mb-0">{{ summary.available_balance|inr }}</div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card card-seg h-100 p-4 stat-card">
+      <h3 class="h5 fw-bold mb-2">
+        <i class="bi bi-heart-pulse text-seg-primary me-2"></i>{{ _('Emergency Family Support') }}
+      </h3>
+      <p class="text-muted mb-0">
+        {{ _('Supporting medical emergencies, orphans, girls’ marriages, education, and families facing sudden hardship.') }}
+      </p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-seg h-100 p-4 stat-card-accent">
+      <h3 class="h5 fw-bold mb-2">
+        <i class="bi bi-journal-check text-warning me-2"></i>{{ _('Verified & Auditable Trust') }}
+      </h3>
+      <p class="text-muted mb-0">
+        {{ _('Every contribution, external donation, and expense is logged with receipts and audit trails—never silently deleted.') }}
+      </p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-seg h-100 p-4 stat-card">
+      <h3 class="h5 fw-bold mb-2">
+        <i class="bi bi-person-plus text-seg-primary me-2"></i>{{ _('First-Time Member?') }}
+      </h3>
+      <p class="text-muted mb-2">
+        {{ _('Received an initial Member ID and temporary password, or want to register as a new member?') }}
+      </p>
+      <a href="{{ url_for('auth.first_login_guide') }}" class="small fw-semibold text-decoration-none">
+        {{ _('Read First-Login Guide') }} &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+{% if activities %}
+<section class="mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 fw-bold mb-0">{{ _('Recent Social Welfare Activities') }}</h2>
+    <a href="{{ url_for('public.activities') }}" class="btn btn-sm btn-outline-seg">{{ _('View All Activities') }}</a>
+  </div>
+  <div class="row g-3">
+    {% for act in activities %}
+      <div class="col-md-4">
+        <div class="card card-seg h-100 overflow-hidden">
+          {% if act.photos %}
+            <img src="{{ url_for('public.media_file', kind='activity', filename=act.photos[0].photo_file) }}" class="card-img-top" alt="{{ act.title }}" style="height:190px;object-fit:cover;">
+          {% endif %}
+          <div class="card-body">
+            <span class="badge badge-saffron mb-2">{{ act.assistance_type }}</span>
+            <h3 class="h6 fw-bold">{{ act.title }}</h3>
+            <p class="small text-muted mb-2">{{ act.description[:130] }}{% if act.description|length > 130 %}...{% endif %}</p>
+            <div class="small text-muted">{{ act.activity_date|dmy }}</div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if leaders %}
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 fw-bold mb-0">{{ _('Our Leadership Team') }}</h2>
+    <a href="{{ url_for('public.team') }}" class="btn btn-sm btn-outline-seg">{{ _('Meet Full Team') }}</a>
+  </div>
+  <div class="row g-3">
+    {% for l in leaders %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card card-seg h-100 p-3 text-center">
+          {% if l.photo_file %}
+            <img src="{{ url_for('public.media_file', kind='leader', filename=l.photo_file) }}" alt="{{ l.full_name }}" class="rounded-circle mx-auto mb-2" style="width:84px;height:84px;object-fit:cover;">
+          {% else %}
+            <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-2" style="width:84px;height:84px;">
+              <i class="bi bi-person-fill fs-2 text-muted"></i>
+            </div>
+          {% endif %}
+          <h3 class="h6 fw-bold mb-0">{{ l.full_name }}</h3>
+          <div class="small text-seg-primary fw-semibold mb-1">{{ l.designation }}</div>
+          {% if l.short_intro %}
+            <p class="small text-muted mb-0">{{ l.short_intro }}</p>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

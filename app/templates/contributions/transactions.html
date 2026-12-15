@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Batch Payment Transactions') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Multi-Member Payment Transactions') }}</h1>
+    <p class="text-muted mb-0">{{ _('Combined payments allocated across individual society members.') }}</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('contributions.multi_record') }}" class="btn btn-seg">{{ _('New Multi-Member Payment') }}</a>
+    <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">{{ _('Back') }}</a>
+  </div>
+</div>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Tx Code') }}</th>
+          <th>{{ _('Payer') }}</th>
+          <th>{{ _('Members') }}</th>
+          <th>{{ _('Total Paid') }}</th>
+          <th>{{ _('Date & Method') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Details') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transactions %}
+          <tr>
+            <td class="fw-bold">{{ t.tx_code }}</td>
+            <td>
+              {{ t.payer_name }}
+              {% if t.payer_member_code %}<span class="badge bg-light text-dark border">{{ t.payer_member_code }}</span>{% endif %}
+            </td>
+            <td><span class="badge badge-saffron">{{ t.member_count }} {{ _('member(s)') }}</span></td>
+            <td class="fw-semibold">{{ t.total_amount|inr }}</td>
+            <td class="small">
+              {{ t.payment_date|dmy }} &middot; {{ t.payment_method }}
+              {% if t.reference_id %}<div><code>{{ t.reference_id }}</code></div>{% endif %}
+            </td>
+            <td>
+              <span class="badge {{ 'bg-success' if t.status == 'COMPLETED' else 'bg-danger' }}">{{ t.status }}</span>
+              {% if t.is_historical %}<span class="badge bg-info text-dark">{{ _('Historical') }}</span>{% endif %}
+            </td>
+            <td class="text-end">
+              <a href="{{ url_for('contributions.transaction_detail', transaction_id=t.transaction_id) }}" class="btn btn-sm btn-outline-seg">
+                {{ _('View Allocation') }}
+              </a>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted py-4">{{ _('No multi-member transactions recorded yet.') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

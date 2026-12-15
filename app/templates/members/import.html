@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Import Members from CSV') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 fw-bold mb-0">{{ _('Import Members from CSV') }}</h1>
+      <a href="{{ url_for('members.list_members') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>{{ _('Back to Members') }}
+      </a>
+    </div>
+
+    <div class="card card-seg p-4 mb-4">
+      <h2 class="h5 fw-bold mb-2">{{ _('Instructions') }}</h2>
+      <ul class="mb-3">
+        <li>{{ _('Save your spreadsheet as a UTF-8 CSV file (Excel: "CSV UTF-8 (Comma delimited)").') }}</li>
+        <li>{{ _('Required columns:') }} <code>full_name</code>, <code>fathers_name</code>, <code>registration_date</code> (YYYY-MM-DD).</li>
+        <li>{{ _('Optional columns:') }} <code>phone</code> (10 digits), <code>area_or_ward</code>, <code>role</code> (MEMBER or ADMIN).</li>
+        <li>{{ _('If any row has a mistake, nothing is imported until you fix the CSV.') }}</li>
+      </ul>
+      <div class="mb-3">
+        <a href="{{ url_for('members.import_template') }}" class="btn btn-outline-seg btn-sm">
+          <i class="bi bi-download me-1"></i>{{ _('Download Sample CSV Template') }}
+        </a>
+      </div>
+
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label for="csv_file" class="form-label fw-semibold">{{ _('Choose CSV File') }}</label>
+          <input type="file" class="form-control" id="csv_file" name="csv_file" accept=".csv" required>
+        </div>
+        <button type="submit" class="btn btn-seg">
+          <i class="bi bi-upload me-1"></i>{{ _('Validate & Import Members') }}
+        </button>
+      </form>
+    </div>
+
+    {% if created_list %}
+      <div class="card card-seg p-4">
+        <h2 class="h5 fw-bold text-success mb-2">{{ _('Imported Members & Temporary Passwords') }}</h2>
+        <p class="text-muted small">{{ _('Print or copy these temporary passwords now — they cannot be viewed again.') }}</p>
+        <div class="table-responsive">
+          <table class="table table-bordered mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>{{ _('Member ID') }}</th>
+                <th>{{ _('Full Name') }}</th>
+                <th>{{ _('Role') }}</th>
+                <th>{{ _('Temporary Password') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in created_list %}
+                <tr>
+                  <td class="fw-semibold">{{ row.member_code }}</td>
+                  <td>{{ row.full_name }}</td>
+                  <td>{{ row.role }}</td>
+                  <td><code>{{ row.temp_password }}</code></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,2614 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-14 23:14+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: app/__init__.py:130 app/services/auth_service.py:179
+msgid "Your account is inactive. Please contact an SEG Admin."
+msgstr ""
+
+#: app/__init__.py:139
+msgid "Please change your temporary password before continuing."
+msgstr ""
+
+#: app/__init__.py:153
+msgid "Bad Request"
+msgstr ""
+
+#: app/__init__.py:154
+msgid "The submitted request could not be processed. Please try again."
+msgstr ""
+
+#: app/__init__.py:165
+msgid "Access Denied"
+msgstr ""
+
+#: app/__init__.py:166
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: app/__init__.py:177
+msgid "Page Not Found"
+msgstr ""
+
+#: app/__init__.py:178
+msgid "The page you requested does not exist."
+msgstr ""
+
+#: app/__init__.py:189
+msgid "File Too Large"
+msgstr ""
+
+#: app/__init__.py:190
+msgid "Uploaded file exceeds the 5 MB size limit."
+msgstr ""
+
+#: app/__init__.py:201
+msgid "Too Many Attempts"
+msgstr ""
+
+#: app/__init__.py:202
+msgid ""
+"Too many requests in a short time. Please wait a few minutes and try "
+"again."
+msgstr ""
+
+#: app/__init__.py:214
+msgid "Something Went Wrong"
+msgstr ""
+
+#: app/__init__.py:215
+msgid ""
+"An unexpected error occurred. Please contact an SEG admin if this "
+"continues."
+msgstr ""
+
+#: app/routes/admin.py:47
+#, python-format
+msgid ""
+"Password reset for %(code)s. Share the temporary password shown below "
+"securely."
+msgstr ""
+
+#: app/routes/admin.py:61
+msgid "User role updated."
+msgstr ""
+
+#: app/routes/admin.py:73
+msgid "User login access updated."
+msgstr ""
+
+#: app/routes/admin.py:85
+msgid "User account unlocked."
+msgstr ""
+
+#: app/routes/admin.py:102
+msgid "Monthly contribution must be greater than 0."
+msgstr ""
+
+#: app/routes/admin.py:106
+msgid "Invalid monthly contribution amount."
+msgstr ""
+
+#: app/routes/admin.py:111
+msgid "Late fine amount cannot be negative."
+msgstr ""
+
+#: app/routes/admin.py:115
+msgid "Invalid late fine amount."
+msgstr ""
+
+#: app/routes/admin.py:120
+msgid "Late fine cut-off day must be between 1 and 28."
+msgstr ""
+
+#: app/routes/admin.py:124
+msgid "Invalid late fine cut-off day."
+msgstr ""
+
+#: app/routes/admin.py:128
+msgid "Please choose a valid Dues Start Month."
+msgstr ""
+
+#: app/routes/admin.py:135
+msgid "Large expense warning threshold must be greater than 0."
+msgstr ""
+
+#: app/routes/admin.py:139
+msgid "Invalid large expense threshold."
+msgstr ""
+
+#: app/routes/admin.py:144
+msgid "Max failed login attempts must be between 3 and 20."
+msgstr ""
+
+#: app/routes/admin.py:148
+msgid "Invalid max failed login attempts."
+msgstr ""
+
+#: app/routes/admin.py:153
+msgid "Lockout minutes must be between 1 and 120."
+msgstr ""
+
+#: app/routes/admin.py:157
+msgid "Invalid lockout minutes."
+msgstr ""
+
+#: app/routes/admin.py:161
+msgid "Default language must be English or Hindi."
+msgstr ""
+
+#: app/routes/admin.py:169
+msgid "Group name must be 3 to 100 characters."
+msgstr ""
+
+#: app/routes/admin.py:173
+msgid "Group location must be 2 to 100 characters."
+msgstr ""
+
+#: app/routes/admin.py:177
+msgid "Founded info must be 2 to 100 characters."
+msgstr ""
+
+#: app/routes/admin.py:184
+msgid "UPI ID must look like name@bank (for example, seggorhand@sbi)."
+msgstr ""
+
+#: app/routes/admin.py:189
+msgid "UPI payee name must be 2 to 80 characters."
+msgstr ""
+
+#: app/routes/admin.py:198
+msgid "Settings updated and recorded in the audit log."
+msgstr ""
+
+#: app/routes/admin.py:309
+#, python-format
+msgid ""
+"SEG Gorhand Portal is live! Open this link on your phone to check your "
+"dues or pay via UPI: %(url)s"
+msgstr ""
+
+#: app/routes/announcements.py:25
+msgid "Announcement title must be between 3 and 150 characters."
+msgstr ""
+
+#: app/routes/announcements.py:27
+msgid "Announcement message must be at least 5 characters."
+msgstr ""
+
+#: app/routes/announcements.py:41
+msgid "Announcement posted."
+msgstr ""
+
+#: app/routes/announcements.py:78
+msgid "Announcement not found."
+msgstr ""
+
+#: app/routes/announcements.py:96
+msgid "Announcement visibility updated."
+msgstr ""
+
+#: app/routes/auth.py:46
+msgid "Please enter both Member ID and password."
+msgstr ""
+
+#: app/routes/auth.py:72
+msgid ""
+"Welcome! For security, please change your temporary password before "
+"continuing."
+msgstr ""
+
+#: app/routes/auth.py:77
+#, python-format
+msgid "Welcome back, %(name)s!"
+msgstr ""
+
+#: app/routes/auth.py:100
+msgid "You have been logged out."
+msgstr ""
+
+#: app/routes/auth.py:120
+msgid "Your password has been updated successfully."
+msgstr ""
+
+#: app/routes/contributions.py:105
+#, python-format
+msgid "Recorded ₹%(amt)s + ₹%(fine)s late fine for %(name)s (%(month)s)."
+msgstr ""
+
+#: app/routes/contributions.py:116
+#, python-format
+msgid "Recorded ₹%(amt)s contribution for %(name)s (%(month)s)."
+msgstr ""
+
+#: app/routes/contributions.py:180 app/routes/members.py:101
+#: app/services/member_service.py:205 app/services/member_service.py:261
+msgid "Member not found."
+msgstr ""
+
+#: app/routes/contributions.py:202
+msgid "Contribution reversed. You may now enter the corrected payment if needed."
+msgstr ""
+
+#: app/routes/contributions.py:222
+msgid "Receipt not found."
+msgstr ""
+
+#: app/routes/contributions.py:271
+#, python-format
+msgid ""
+"Payment proof submitted for %(month)s. An SEG Admin will verify and "
+"approve it soon."
+msgstr ""
+
+#: app/routes/contributions.py:325
+#, python-format
+msgid "Approved claim for %(name)s (%(code)s) — %(month)s recorded cleanly."
+msgstr ""
+
+#: app/routes/contributions.py:344
+msgid "Payment claim rejected with note."
+msgstr ""
+
+#: app/routes/expenses.py:122
+#, python-format
+msgid ""
+"Warning: Expenses of ₹%(thr)s or more require a second Admin's approval "
+"unless you acknowledge self-approval below."
+msgstr ""
+
+#: app/routes/expenses.py:132
+#, python-format
+msgid "Expense %(serial)s (₹%(amt)s) recorded successfully."
+msgstr ""
+
+#: app/routes/expenses.py:158
+msgid "Expense reversed successfully."
+msgstr ""
+
+#: app/routes/expenses.py:191
+msgid "Expense category added."
+msgstr ""
+
+#: app/routes/expenses.py:206
+msgid "Category status updated."
+msgstr ""
+
+#: app/routes/members.py:81
+#, python-format
+msgid "Member %(code)s registered successfully."
+msgstr ""
+
+#: app/routes/members.py:127
+#, python-format
+msgid "Member %(code)s updated."
+msgstr ""
+
+#: app/routes/members.py:147
+#, python-format
+msgid "Member status changed to %(status)s."
+msgstr ""
+
+#: app/routes/members.py:159
+msgid "Please choose a CSV file to upload."
+msgstr ""
+
+#: app/routes/members.py:163
+msgid "Only .csv files are accepted."
+msgstr ""
+
+#: app/routes/members.py:172
+#, python-format
+msgid "And %(extra)s more validation error(s). Please fix the CSV and re-upload."
+msgstr ""
+
+#: app/routes/members.py:175
+#, python-format
+msgid "Imported %(count)s member(s) successfully."
+msgstr ""
+
+#: app/services/auth_service.py:28
+msgid "Password must be at least 8 characters long."
+msgstr ""
+
+#: app/services/auth_service.py:30
+msgid "Password must contain at least one letter."
+msgstr ""
+
+#: app/services/auth_service.py:32
+msgid "Password must contain at least one number."
+msgstr ""
+
+#: app/services/auth_service.py:58 app/services/auth_service.py:72
+msgid "Please log in to continue."
+msgstr ""
+
+#: app/services/auth_service.py:121
+msgid "Invalid Member ID or password."
+msgstr ""
+
+#: app/services/auth_service.py:125
+msgid ""
+"This account is temporarily locked due to repeated failed login attempts."
+" Please wait or ask an SEG Admin to unlock it."
+msgstr ""
+
+#: app/services/auth_service.py:155
+#, python-format
+msgid "Account locked for %(mins)s minutes after %(max)s failed login attempts."
+msgstr ""
+
+#: app/services/auth_service.py:173
+#, python-format
+msgid ""
+"Invalid Member ID or password. %(rem)s attempt(s) remaining before "
+"temporary lock."
+msgstr ""
+
+#: app/services/auth_service.py:211
+msgid "User account not found."
+msgstr ""
+
+#: app/services/auth_service.py:214
+msgid "Current password is incorrect."
+msgstr ""
+
+#: app/services/auth_service.py:217
+msgid "New password and confirmation do not match."
+msgstr ""
+
+#: app/services/auth_service.py:220
+msgid "New password must be different from your current password."
+msgstr ""
+
+#: app/services/auth_service.py:283 app/services/auth_service.py:336
+#: app/services/auth_service.py:366 app/services/auth_service.py:393
+msgid "User not found."
+msgstr ""
+
+#: app/services/auth_service.py:341
+msgid "Cannot demote the last active Admin."
+msgstr ""
+
+#: app/services/auth_service.py:371
+msgid "Cannot deactivate the last active Admin."
+msgstr ""
+
+#: app/services/claim_service.py:88
+msgid "Only active members can submit payment claims."
+msgstr ""
+
+#: app/services/claim_service.py:92
+msgid "Please choose a valid month (YYYY-MM)."
+msgstr ""
+
+#: app/services/claim_service.py:97
+msgid "Month must be between Jan 2022 and 24 months ahead."
+msgstr ""
+
+#: app/services/claim_service.py:104 app/services/finance_service.py:243
+msgid "Please enter a valid payment date."
+msgstr ""
+
+#: app/services/claim_service.py:106 app/services/finance_service.py:246
+msgid "Payment date cannot be in the future or before 2022."
+msgstr ""
+
+#: app/services/claim_service.py:110
+msgid "Payment method for claims must be UPI or BANK_TRANSFER."
+msgstr ""
+
+#: app/services/claim_service.py:114
+msgid ""
+"Please enter a valid UPI UTR / Transaction Reference ID (4 to 60 "
+"characters)."
+msgstr ""
+
+#: app/services/claim_service.py:118
+msgid "Note must be 255 characters or less."
+msgstr ""
+
+#: app/services/claim_service.py:129
+#, python-format
+msgid "This month (%(month)s) is already marked PAID."
+msgstr ""
+
+#: app/services/claim_service.py:137
+#, python-format
+msgid "You already have a pending claim awaiting verification for %(month)s."
+msgstr ""
+
+#: app/services/claim_service.py:145
+#, python-format
+msgid "Reference ID '%(ref)s' is already recorded in an approved payment."
+msgstr ""
+
+#: app/services/claim_service.py:152
+#, python-format
+msgid "Reference ID '%(ref)s' has already been submitted in another claim."
+msgstr ""
+
+#: app/services/claim_service.py:192
+msgid "Duplicate pending claim or Reference ID already exists."
+msgstr ""
+
+#: app/services/claim_service.py:221 app/services/claim_service.py:325
+msgid "Payment claim not found."
+msgstr ""
+
+#: app/services/claim_service.py:223
+msgid "Only PENDING claims can be approved."
+msgstr ""
+
+#: app/services/claim_service.py:231
+#, python-format
+msgid "%(name)s already has a PAID contribution for %(month)s."
+msgstr ""
+
+#: app/services/claim_service.py:242
+#, python-format
+msgid "Reference ID '%(ref)s' is already used by an active contribution."
+msgstr ""
+
+#: app/services/claim_service.py:298
+msgid "Could not approve claim due to a duplicate month or reference ID."
+msgstr ""
+
+#: app/services/claim_service.py:315
+msgid ""
+"Please enter a clear reason (at least 5 characters) for rejecting this "
+"claim."
+msgstr ""
+
+#: app/services/claim_service.py:327
+msgid "Only PENDING claims can be rejected."
+msgstr ""
+
+#: app/services/expense_service.py:37
+msgid "Category name must be between 2 and 80 characters."
+msgstr ""
+
+#: app/services/expense_service.py:44
+msgid "A category with that name already exists."
+msgstr ""
+
+#: app/services/expense_service.py:68
+msgid "Category not found."
+msgstr ""
+
+#: app/services/expense_service.py:153
+msgid "Uploaded receipt must have a valid extension (.jpg, .jpeg, .png, or .pdf)."
+msgstr ""
+
+#: app/services/expense_service.py:157
+msgid "Only JPG, PNG, and PDF files are allowed for receipts."
+msgstr ""
+
+#: app/services/expense_service.py:161
+msgid "Uploaded receipt file is empty."
+msgstr ""
+
+#: app/services/expense_service.py:163
+msgid "Uploaded receipt exceeds the 5 MB limit."
+msgstr ""
+
+#: app/services/expense_service.py:167
+#, python-format
+msgid "The uploaded file contents do not match a valid %(ext)s file."
+msgstr ""
+
+#: app/services/expense_service.py:192
+msgid "Description must be between 3 and 255 characters."
+msgstr ""
+
+#: app/services/expense_service.py:194
+msgid "Receipt reference must be 100 characters or less."
+msgstr ""
+
+#: app/services/expense_service.py:201
+msgid "Amount must be greater than zero."
+msgstr ""
+
+#: app/services/expense_service.py:203
+msgid "Amount is unrealistically large."
+msgstr ""
+
+#: app/services/expense_service.py:210
+msgid "Please enter a valid expense date."
+msgstr ""
+
+#: app/services/expense_service.py:212
+msgid "Expense date must be between 2022-01-01 and today."
+msgstr ""
+
+#: app/services/expense_service.py:223
+msgid "Please choose a valid active expense category."
+msgstr ""
+
+#: app/services/expense_service.py:239
+msgid "Please choose an active Admin as the approver."
+msgstr ""
+
+#: app/services/expense_service.py:299
+msgid ""
+"Please provide a clear written reason (at least 5 characters) for "
+"reversing this expense."
+msgstr ""
+
+#: app/services/expense_service.py:306
+msgid "Expense record not found."
+msgstr ""
+
+#: app/services/expense_service.py:308
+msgid "This expense has already been reversed."
+msgstr ""
+
+#: app/services/finance_service.py:68
+#, python-format
+msgid "Payment received after day %(day)s of %(month)s"
+msgstr ""
+
+#: app/services/finance_service.py:227
+msgid "Please select a valid member."
+msgstr ""
+
+#: app/services/finance_service.py:231
+msgid "Please choose a valid contribution month (YYYY-MM)."
+msgstr ""
+
+#: app/services/finance_service.py:236
+msgid "Contribution month must be between Jan 2022 and 24 months ahead."
+msgstr ""
+
+#: app/services/finance_service.py:250
+msgid "Invalid payment method selected."
+msgstr ""
+
+#: app/services/finance_service.py:256
+msgid "Reference / Transaction ID is required for UPI and Bank Transfer payments."
+msgstr ""
+
+#: app/services/finance_service.py:258
+msgid "Reference ID must be 60 characters or less."
+msgstr ""
+
+#: app/services/finance_service.py:275
+#, python-format
+msgid ""
+"%(name)s (%(code)s) has already paid for %(month)s. Reverse the earlier "
+"entry first if it was a mistake."
+msgstr ""
+
+#: app/services/finance_service.py:293 app/services/finance_service.py:340
+#, python-format
+msgid "Reference ID '%(ref)s' is already used by another active payment."
+msgstr ""
+
+#: app/services/finance_service.py:332
+#, python-format
+msgid "%(name)s (%(code)s) has already paid for %(month)s."
+msgstr ""
+
+#: app/services/finance_service.py:342
+msgid "Payment could not be saved due to a database rule violation."
+msgstr ""
+
+#: app/services/finance_service.py:361
+msgid ""
+"Please enter a clear written reason (at least 5 characters) for reversing"
+" this payment."
+msgstr ""
+
+#: app/services/finance_service.py:368
+msgid "Contribution record not found."
+msgstr ""
+
+#: app/services/finance_service.py:370
+msgid "This contribution has already been reversed."
+msgstr ""
+
+#: app/services/member_service.py:36
+msgid "Phone number must be a valid 10-digit mobile number."
+msgstr ""
+
+#: app/services/member_service.py:44
+msgid "Registration date is required."
+msgstr ""
+
+#: app/services/member_service.py:48
+msgid "Registration date must be in YYYY-MM-DD format."
+msgstr ""
+
+#: app/services/member_service.py:50
+msgid "Registration date must be between 2020-01-01 and today."
+msgstr ""
+
+#: app/services/member_service.py:63
+msgid "Full name must be between 2 and 100 characters."
+msgstr ""
+
+#: app/services/member_service.py:65
+msgid "Father's name must be between 2 and 100 characters."
+msgstr ""
+
+#: app/services/member_service.py:67
+msgid "Ward / area must be 50 characters or less."
+msgstr ""
+
+#: app/services/member_service.py:78
+msgid "Role must be MEMBER or ADMIN."
+msgstr ""
+
+#: app/services/member_service.py:280
+msgid "Cannot mark the last active Admin as INACTIVE."
+msgstr ""
+
+#: app/services/member_service.py:389
+msgid ""
+"CSV file must be saved in UTF-8 encoding (so Hindi and English text read "
+"cleanly)."
+msgstr ""
+
+#: app/services/member_service.py:393
+msgid "CSV file is empty or missing a header row."
+msgstr ""
+
+#: app/services/member_service.py:400
+#, python-format
+msgid "Missing required CSV columns: %(cols)s"
+msgstr ""
+
+#: app/services/member_service.py:408
+msgid "CSV import is limited to 500 rows per upload."
+msgstr ""
+
+#: app/services/member_service.py:426
+#, python-format
+msgid "Row %(num)s: %(msg)s"
+msgstr ""
+
+#: app/services/member_service.py:433
+msgid "No valid member rows were found in the CSV file."
+msgstr ""
+
+#: app/templates/base.html:20
+msgid "Toggle navigation"
+msgstr ""
+
+#: app/templates/base.html:29 app/templates/dashboard/index.html:2
+msgid "Dashboard"
+msgstr ""
+
+#: app/templates/base.html:34 app/templates/members/list.html:2
+msgid "Members"
+msgstr ""
+
+#: app/templates/base.html:39 app/templates/contributions/index.html:2
+#: app/templates/dashboard/index.html:121 app/templates/reports/index.html:81
+#: app/templates/reports/index.html:112
+msgid "Contributions"
+msgstr ""
+
+#: app/templates/base.html:44
+msgid "Pay UPI"
+msgstr ""
+
+#: app/templates/base.html:50 app/templates/contributions/index.html:24
+msgid "Claims"
+msgstr ""
+
+#: app/templates/base.html:59 app/templates/expenses/index.html:2
+#: app/templates/reports/index.html:83 app/templates/reports/index.html:114
+msgid "Expenses"
+msgstr ""
+
+#: app/templates/base.html:64 app/templates/reports/index.html:2
+msgid "Reports"
+msgstr ""
+
+#: app/templates/announcements/index.html:2 app/templates/base.html:69
+msgid "Announcements"
+msgstr ""
+
+#: app/templates/base.html:75
+msgid "Admin"
+msgstr ""
+
+#: app/templates/admin/settings.html:2 app/templates/base.html:79
+msgid "Settings"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:2 app/templates/base.html:82
+msgid "Audit Trail"
+msgstr ""
+
+#: app/templates/admin/users.html:2 app/templates/base.html:85
+msgid "User Access"
+msgstr ""
+
+#: app/templates/base.html:88
+msgid "Phone Access"
+msgstr ""
+
+#: app/templates/base.html:95
+msgid "Home"
+msgstr ""
+
+#: app/templates/base.html:102
+msgid "Language switch"
+msgstr ""
+
+#: app/templates/auth/login.html:35 app/templates/base.html:118
+msgid "Password"
+msgstr ""
+
+#: app/templates/base.html:123
+msgid "Logout"
+msgstr ""
+
+#: app/templates/auth/login.html:2 app/templates/base.html:128
+msgid "Member Login"
+msgstr ""
+
+#: app/templates/base.html:143
+#: app/templates/contributions/_reject_claim_modal.html:8
+#: app/templates/contributions/_reverse_modal.html:8
+#: app/templates/expenses/_reverse_modal.html:8
+msgid "Close"
+msgstr ""
+
+#: app/templates/base.html:158 app/templates/contributions/receipt.html:20
+#: app/templates/public/home.html:9
+msgid "Founded"
+msgstr ""
+
+#: app/templates/base.html:158
+msgid "Transparent Village Community Fund"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:7
+msgid "Immutable Audit Trail"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:8
+msgid "Write-once log of actions across the portal. Total matching entries:"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:15
+msgid "User"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:17
+msgid "All Users"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:26
+msgid "Table"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:28
+msgid "All Tables"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:35
+msgid "From Date"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:39
+msgid "To Date"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:43
+#: app/templates/contributions/index.html:83
+#: app/templates/contributions/pending_dues.html:31
+#: app/templates/expenses/index.html:53 app/templates/members/list.html:71
+#: app/templates/reports/index.html:240
+msgid "Filter"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:56
+msgid "When"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:57
+msgid "Who"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:58
+#: app/templates/contributions/claims.html:36
+#: app/templates/contributions/pending_dues.html:49
+#: app/templates/expenses/categories.html:35
+#: app/templates/expenses/index.html:74
+msgid "Action"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:59
+msgid "Table / ID"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:60
+msgid "Old Value"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:61
+msgid "New Value"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:62
+msgid "IP"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:83
+msgid "No audit log entries matched your filter."
+msgstr ""
+
+#: app/templates/admin/audit_log.html:91
+msgid "Audit pagination"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:94 app/templates/members/list.html:150
+msgid "Previous"
+msgstr ""
+
+#: app/templates/admin/audit_log.html:102 app/templates/members/list.html:158
+msgid "Next"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:2
+#: app/templates/admin/phone_access.html:8
+msgid "Phone Display & Mobile Access"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:9
+msgid ""
+"Share SEG with members anywhere in Gorhand on mobile data (Cloudflare "
+"Quick Tunnel) or on local Wi-Fi."
+msgstr ""
+
+#: app/templates/admin/phone_access.html:17
+msgid "Method 1: Any Phone on Mobile Data"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:18
+msgid "HTTPS"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:21
+msgid ""
+"Recommended for 1st–10th collection days so members anywhere in Gorhand "
+"can open the portal and pay via UPI."
+msgstr ""
+
+#: app/templates/admin/phone_access.html:39
+#: app/templates/admin/phone_access.html:88
+#: app/templates/contributions/pay_upi.html:52
+msgid "Copied!"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:41
+msgid "Copy Link"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:49
+msgid "Share on WhatsApp"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:55
+msgid "One-command startup (PowerShell):"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:58
+msgid "Or run in 2 PowerShell windows:"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:64
+msgid "First-time install:"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:74
+msgid "Method 2: Same Wi-Fi / Hotspot"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:75
+msgid "LAN"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:94
+msgid "Start server with"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:94
+msgid "for same Wi-Fi access."
+msgstr ""
+
+#: app/templates/admin/phone_access.html:101
+msgid "Safety Rules for Public Tunnel Links"
+msgstr ""
+
+#: app/templates/admin/phone_access.html:103
+msgid ""
+"Always use wsgi_local:app or python serve_tunnel.py (never run:app with "
+"DEBUG=True on a public link)."
+msgstr ""
+
+#: app/templates/admin/phone_access.html:104
+msgid ""
+"Keep your PowerShell window open only while members need access; press "
+"Ctrl+C to shut down the tunnel anytime."
+msgstr ""
+
+#: app/templates/admin/phone_access.html:105
+msgid ""
+"Remember: every payment claim still requires Admin 1-click verification "
+"against your bank/UPI app."
+msgstr ""
+
+#: app/templates/admin/settings.html:8
+msgid "SEG Portal Settings"
+msgstr ""
+
+#: app/templates/admin/settings.html:9
+msgid ""
+"Changes apply to future transactions only and every change is logged in "
+"the audit trail."
+msgstr ""
+
+#: app/templates/admin/settings.html:16
+msgid "Contribution & Fine Rules"
+msgstr ""
+
+#: app/templates/admin/settings.html:19
+msgid "Monthly Contribution (₹)"
+msgstr ""
+
+#: app/templates/admin/settings.html:23
+msgid "Late Fine Amount (₹)"
+msgstr ""
+
+#: app/templates/admin/settings.html:27
+msgid "Fine Cut-off Day (1–28)"
+msgstr ""
+
+#: app/templates/admin/settings.html:31
+msgid "Digital Dues Start Month"
+msgstr ""
+
+#: app/templates/admin/settings.html:33
+msgid ""
+"Pending dues track from this month or member registration month, "
+"whichever is later."
+msgstr ""
+
+#: app/templates/admin/settings.html:36
+msgid "Large Expense Warning Threshold (₹)"
+msgstr ""
+
+#: app/templates/admin/settings.html:41
+msgid "Security & Group Profile"
+msgstr ""
+
+#: app/templates/admin/settings.html:44
+msgid "Max Failed Logins"
+msgstr ""
+
+#: app/templates/admin/settings.html:48
+msgid "Lockout Minutes"
+msgstr ""
+
+#: app/templates/admin/settings.html:52
+msgid "Default Language"
+msgstr ""
+
+#: app/templates/admin/settings.html:59
+msgid "Group Name"
+msgstr ""
+
+#: app/templates/admin/settings.html:63
+msgid "Location"
+msgstr ""
+
+#: app/templates/admin/settings.html:67
+msgid "Founded Info"
+msgstr ""
+
+#: app/templates/admin/settings.html:72
+msgid "UPI Online Payment Settings"
+msgstr ""
+
+#: app/templates/admin/settings.html:75
+msgid "Official SEG UPI ID (Optional)"
+msgstr ""
+
+#: app/templates/admin/settings.html:77
+msgid "Members see a dynamic UPI QR code & Pay Now button once this is set."
+msgstr ""
+
+#: app/templates/admin/settings.html:80
+msgid "UPI Payee Display Name"
+msgstr ""
+
+#: app/templates/admin/settings.html:86
+msgid "Save Settings"
+msgstr ""
+
+#: app/templates/admin/users.html:7
+msgid "User Access & Password Resets"
+msgstr ""
+
+#: app/templates/admin/users.html:8
+msgid "Manage login roles, unlock accounts, or reset forgotten passwords."
+msgstr ""
+
+#: app/templates/admin/users.html:16
+#, python-format
+msgid "Temporary Password for %(code)s"
+msgstr ""
+
+#: app/templates/admin/users.html:19
+msgid "Password:"
+msgstr ""
+
+#: app/templates/admin/users.html:23
+msgid ""
+"Copy this now — it is shown only once. The member will be forced to "
+"change it at login."
+msgstr ""
+
+#: app/templates/admin/users.html:33 app/templates/auth/login.html:19
+#: app/templates/contributions/pending_dues.html:44
+#: app/templates/contributions/receipt.html:38
+#: app/templates/members/import.html:48 app/templates/members/list.html:84
+#: app/templates/reports/index.html:289
+msgid "Member ID"
+msgstr ""
+
+#: app/templates/admin/users.html:34
+#: app/templates/contributions/pending_dues.html:45
+#: app/templates/reports/index.html:290
+msgid "Name"
+msgstr ""
+
+#: app/templates/admin/users.html:35 app/templates/members/import.html:50
+msgid "Role"
+msgstr ""
+
+#: app/templates/admin/users.html:36
+msgid "Account Status"
+msgstr ""
+
+#: app/templates/admin/users.html:37
+msgid "Last Login"
+msgstr ""
+
+#: app/templates/admin/users.html:38 app/templates/contributions/index.html:106
+#: app/templates/contributions/member_history.html:57
+#: app/templates/members/list.html:91
+msgid "Actions"
+msgstr ""
+
+#: app/templates/admin/users.html:48
+msgid "Member Inactive"
+msgstr ""
+
+#: app/templates/admin/users.html:58
+msgid "Locked"
+msgstr ""
+
+#: app/templates/admin/users.html:60 app/templates/members/list.html:46
+msgid "Active"
+msgstr ""
+
+#: app/templates/admin/users.html:62
+msgid "Disabled"
+msgstr ""
+
+#: app/templates/admin/users.html:65
+msgid "Must Change PW"
+msgstr ""
+
+#: app/templates/admin/users.html:69
+msgid "Never"
+msgstr ""
+
+#: app/templates/admin/users.html:75
+#, python-format
+msgid "Reset password for %(code)s and generate a temporary password?"
+msgstr ""
+
+#: app/templates/admin/users.html:76
+msgid "Reset PW"
+msgstr ""
+
+#: app/templates/admin/users.html:82
+#, python-format
+msgid "Change role for %(code)s?"
+msgstr ""
+
+#: app/templates/admin/users.html:83
+msgid "Make Member"
+msgstr ""
+
+#: app/templates/admin/users.html:83
+msgid "Make Admin"
+msgstr ""
+
+#: app/templates/admin/users.html:90
+msgid "Disable Login"
+msgstr ""
+
+#: app/templates/admin/users.html:90
+msgid "Enable Login"
+msgstr ""
+
+#: app/templates/admin/users.html:98
+msgid "Unlock"
+msgstr ""
+
+#: app/templates/admin/users.html:107
+msgid "No user accounts found."
+msgstr ""
+
+#: app/templates/announcements/index.html:9
+msgid "Post Announcement"
+msgstr ""
+
+#: app/templates/announcements/index.html:13
+msgid "Title"
+msgstr ""
+
+#: app/templates/announcements/index.html:17
+msgid "Message"
+msgstr ""
+
+#: app/templates/announcements/index.html:21
+msgid "Publish Announcement"
+msgstr ""
+
+#: app/templates/announcements/index.html:29
+msgid "Community Announcements"
+msgstr ""
+
+#: app/templates/announcements/index.html:37
+msgid "Archived"
+msgstr ""
+
+#: app/templates/announcements/index.html:41
+msgid "Posted by"
+msgstr ""
+
+#: app/templates/announcements/index.html:48
+msgid "Archive"
+msgstr ""
+
+#: app/templates/announcements/index.html:48
+msgid "Republish"
+msgstr ""
+
+#: app/templates/announcements/index.html:57
+msgid "No announcements at the moment."
+msgstr ""
+
+#: app/templates/auth/change_password.html:2
+#: app/templates/auth/change_password.html:9
+msgid "Change Password"
+msgstr ""
+
+#: app/templates/auth/change_password.html:13
+msgid ""
+"You are using a temporary password. You must set a new personal password "
+"before using the portal."
+msgstr ""
+
+#: app/templates/auth/change_password.html:17
+msgid ""
+"Choose a strong password with at least 8 characters, including letters "
+"and numbers."
+msgstr ""
+
+#: app/templates/auth/change_password.html:25
+msgid "Current / Temporary Password"
+msgstr ""
+
+#: app/templates/auth/change_password.html:30
+msgid "New Password"
+msgstr ""
+
+#: app/templates/auth/change_password.html:32
+msgid "Minimum 8 characters with at least 1 letter and 1 number."
+msgstr ""
+
+#: app/templates/auth/change_password.html:36
+msgid "Confirm New Password"
+msgstr ""
+
+#: app/templates/auth/change_password.html:41
+msgid "Update Password"
+msgstr ""
+
+#: app/templates/auth/login.html:10 app/templates/public/home.html:20
+msgid "Member & Admin Login"
+msgstr ""
+
+#: app/templates/auth/login.html:31
+msgid "Enter your assigned SEG Member ID (for example, SEG-0001)."
+msgstr ""
+
+#: app/templates/auth/login.html:47
+msgid "Sign In"
+msgstr ""
+
+#: app/templates/auth/login.html:53
+msgid "Forgot your password? Ask an SEG Admin in Gorhand to reset it."
+msgstr ""
+
+#: app/templates/contributions/_reject_claim_modal.html:7
+msgid "Reject Payment Claim"
+msgstr ""
+
+#: app/templates/contributions/_reject_claim_modal.html:11
+#: app/templates/contributions/_reverse_modal.html:12
+#: app/templates/expenses/_reverse_modal.html:12
+msgid "Target:"
+msgstr ""
+
+#: app/templates/contributions/_reject_claim_modal.html:13
+msgid "Reason for Rejection"
+msgstr ""
+
+#: app/templates/contributions/_reject_claim_modal.html:14
+msgid "e.g., UTR not matched in bank statement; please re-check and resubmit"
+msgstr ""
+
+#: app/templates/contributions/_reject_claim_modal.html:18
+#: app/templates/contributions/_reverse_modal.html:23
+#: app/templates/contributions/record.html:75
+#: app/templates/expenses/_reverse_modal.html:23
+#: app/templates/expenses/record.html:110 app/templates/members/form.html:71
+msgid "Cancel"
+msgstr ""
+
+#: app/templates/contributions/_reject_claim_modal.html:19
+msgid "Reject Claim"
+msgstr ""
+
+#: app/templates/contributions/_reverse_modal.html:7
+msgid "Reverse Contribution Entry"
+msgstr ""
+
+#: app/templates/contributions/_reverse_modal.html:15
+msgid ""
+"Financial records are never deleted. Reversing marks this entry (and any "
+"attached late fine) as REVERSED and logs your reason permanently."
+msgstr ""
+
+#: app/templates/contributions/_reverse_modal.html:18
+#: app/templates/expenses/_reverse_modal.html:18
+msgid "Written Reason for Reversal"
+msgstr ""
+
+#: app/templates/contributions/_reverse_modal.html:19
+msgid "e.g., Entered for wrong member or wrong UPI reference ID"
+msgstr ""
+
+#: app/templates/contributions/_reverse_modal.html:24
+#: app/templates/expenses/_reverse_modal.html:24
+msgid "Confirm Reversal"
+msgstr ""
+
+#: app/templates/contributions/claims.html:2
+msgid "Payment Claims"
+msgstr ""
+
+#: app/templates/contributions/claims.html:7
+msgid "UPI & Bank Payment Claims"
+msgstr ""
+
+#: app/templates/contributions/claims.html:8
+msgid ""
+"Verify member UTR reference numbers against your bank statement and "
+"approve with 1 click."
+msgstr ""
+
+#: app/templates/contributions/claims.html:11
+#: app/templates/contributions/pay_upi.html:16
+#: app/templates/contributions/pending_dues.html:15
+#: app/templates/contributions/receipt.html:9
+msgid "Back to Contributions"
+msgstr ""
+
+#: app/templates/contributions/claims.html:30
+#: app/templates/contributions/index.html:98
+#: app/templates/contributions/record.html:26
+#: app/templates/dashboard/index.html:195
+msgid "Member"
+msgstr ""
+
+#: app/templates/contributions/claims.html:31
+#: app/templates/contributions/index.html:100
+#: app/templates/contributions/member_history.html:51
+#: app/templates/contributions/pay_upi.html:139
+#: app/templates/dashboard/index.html:196 app/templates/expenses/index.html:41
+#: app/templates/reports/index.html:79 app/templates/reports/index.html:182
+msgid "Month"
+msgstr ""
+
+#: app/templates/contributions/claims.html:32
+msgid "Contribution + Fine"
+msgstr ""
+
+#: app/templates/contributions/claims.html:33
+#: app/templates/contributions/index.html:103
+#: app/templates/contributions/member_history.html:54
+msgid "Paid On"
+msgstr ""
+
+#: app/templates/contributions/claims.html:34
+msgid "Method / UTR Ref"
+msgstr ""
+
+#: app/templates/contributions/claims.html:35
+#: app/templates/contributions/index.html:75
+#: app/templates/contributions/index.html:105
+#: app/templates/contributions/member_history.html:56
+#: app/templates/contributions/pay_upi.html:143
+#: app/templates/dashboard/index.html:198
+#: app/templates/dashboard/index.html:240
+#: app/templates/expenses/categories.html:34
+#: app/templates/expenses/index.html:45 app/templates/expenses/index.html:72
+#: app/templates/members/list.html:43 app/templates/members/list.html:90
+#: app/templates/reports/index.html:187 app/templates/reports/index.html:232
+#: app/templates/reports/index.html:256
+msgid "Status"
+msgstr ""
+
+#: app/templates/contributions/claims.html:50
+#, python-format
+msgid "Incl. ₹%(f)s fine"
+msgstr ""
+
+#: app/templates/contributions/claims.html:82
+msgid "Approve"
+msgstr ""
+
+#: app/templates/contributions/claims.html:93
+msgid "Reject"
+msgstr ""
+
+#: app/templates/contributions/claims.html:98
+#: app/templates/contributions/index.html:151
+#: app/templates/contributions/member_history.html:80
+#: app/templates/contributions/pay_upi.html:166
+#: app/templates/contributions/receipt.html:2
+#: app/templates/expenses/index.html:71
+msgid "Receipt"
+msgstr ""
+
+#: app/templates/contributions/claims.html:108
+msgid "No payment claims in this status."
+msgstr ""
+
+#: app/templates/contributions/index.html:8
+msgid "Contributions Ledger"
+msgstr ""
+
+#: app/templates/contributions/index.html:8
+msgid "My Contributions & Dues"
+msgstr ""
+
+#: app/templates/contributions/index.html:11
+msgid "Community Balance:"
+msgstr ""
+
+#: app/templates/contributions/index.html:12
+msgid "Collected:"
+msgstr ""
+
+#: app/templates/contributions/index.html:12
+#: app/templates/reports/index.html:31
+msgid "Fines:"
+msgstr ""
+
+#: app/templates/contributions/index.html:17
+msgid "Pay Online (UPI)"
+msgstr ""
+
+#: app/templates/contributions/index.html:20
+#: app/templates/contributions/pending_dues.html:2
+#: app/templates/reports/index.html:51
+msgid "Pending Dues"
+msgstr ""
+
+#: app/templates/contributions/index.html:30
+#: app/templates/contributions/member_history.html:17
+msgid "Record Payment"
+msgstr ""
+
+#: app/templates/contributions/index.html:40
+msgid "Your Pending Dues"
+msgstr ""
+
+#: app/templates/contributions/index.html:43
+#: app/templates/contributions/member_history.html:32
+#, python-format
+msgid "%(cnt)s month(s) pending — Total %(amt)s"
+msgstr ""
+
+#: app/templates/contributions/index.html:52
+msgid "All monthly contributions are up to date!"
+msgstr ""
+
+#: app/templates/contributions/index.html:57
+msgid "Full Statement"
+msgstr ""
+
+#: app/templates/contributions/index.html:67
+msgid "Search Member / Reference"
+msgstr ""
+
+#: app/templates/contributions/index.html:68
+msgid "SEG ID, member name, UPI/Bank ref..."
+msgstr ""
+
+#: app/templates/contributions/index.html:71
+#: app/templates/contributions/pay_upi.html:89
+msgid "For Month"
+msgstr ""
+
+#: app/templates/contributions/index.html:77
+#: app/templates/expenses/index.html:47 app/templates/members/list.html:45
+#: app/templates/reports/index.html:236
+msgid "All"
+msgstr ""
+
+#: app/templates/contributions/index.html:84 app/templates/members/list.html:72
+msgid "Reset"
+msgstr ""
+
+#: app/templates/contributions/index.html:101
+#: app/templates/contributions/member_history.html:52
+#: app/templates/reports/index.html:183
+msgid "Contribution"
+msgstr ""
+
+#: app/templates/contributions/index.html:102
+#: app/templates/contributions/member_history.html:53
+#: app/templates/reports/index.html:184
+msgid "Fine"
+msgstr ""
+
+#: app/templates/contributions/index.html:104
+#: app/templates/contributions/member_history.html:55
+#: app/templates/reports/index.html:186
+msgid "Method / Ref"
+msgstr ""
+
+#: app/templates/contributions/index.html:162
+#: app/templates/contributions/member_history.html:91
+#: app/templates/expenses/index.html:135
+msgid "Reverse"
+msgstr ""
+
+#: app/templates/contributions/index.html:171
+msgid "No contribution records found yet."
+msgstr ""
+
+#: app/templates/contributions/member_history.html:2
+msgid "Payment History"
+msgstr ""
+
+#: app/templates/contributions/member_history.html:9
+#: app/templates/reports/index.html:163
+msgid "Ward:"
+msgstr ""
+
+#: app/templates/contributions/member_history.html:10
+#: app/templates/reports/index.html:164
+msgid "Joined:"
+msgstr ""
+
+#: app/templates/contributions/member_history.html:21
+#: app/templates/contributions/record.html:10
+#: app/templates/expenses/record.html:10
+msgid "Back"
+msgstr ""
+
+#: app/templates/contributions/member_history.html:27
+msgid "Pending Dues Summary"
+msgstr ""
+
+#: app/templates/contributions/member_history.html:29
+msgid "This member is marked INACTIVE and does not accrue new monthly dues."
+msgstr ""
+
+#: app/templates/contributions/member_history.html:41
+msgid "No pending dues."
+msgstr ""
+
+#: app/templates/contributions/member_history.html:99
+msgid "No payment history yet."
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:2
+msgid "Pay Online via UPI"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:7
+msgid "Pay Contribution via UPI"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:11
+#, python-format
+msgid "%(cnt)s month(s) pending"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:33
+msgid "Step 1: Scan or Tap to Pay"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:36
+msgid "Amount to Pay"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:45
+msgid "Official SEG UPI ID"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:60
+msgid "Open UPI App (PhonePe / GPay / Paytm)"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:63
+msgid "Works on mobile phones with any UPI app installed. Zero extra fee."
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:67
+msgid "UPI ID Not Configured Yet"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:69
+msgid ""
+"An SEG Admin needs to enter the group UPI ID under Admin → Settings "
+"before the QR code appears. You can still submit a Bank/UPI UTR proof on "
+"the right."
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:79
+msgid "Step 2: Submit Your UTR / Reference ID"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:81
+msgid ""
+"After completing payment, enter your 12-digit UPI UTR or bank transaction"
+" ID below. An Admin will verify and approve it with 1 click."
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:93
+msgid "Oldest pending:"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:99
+#: app/templates/contributions/pay_upi.html:141
+#: app/templates/contributions/receipt.html:54
+#: app/templates/contributions/record.html:44
+#: app/templates/reports/index.html:185
+msgid "Payment Date"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:104
+#: app/templates/contributions/receipt.html:58
+#: app/templates/contributions/record.html:49
+msgid "Payment Method"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:112
+msgid "UPI UTR / Reference ID"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:117
+msgid "Note (Optional)"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:118
+msgid "e.g., Paid via PhonePe"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:123
+msgid "Submit Payment Claim"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:133
+msgid "Your Submitted Payment Claims"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:140
+msgid "Amount + Fine"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:142
+#: app/templates/contributions/receipt.html:63
+msgid "Reference ID"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:144
+msgid "Details"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:156
+msgid "PENDING APPROVAL"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:158
+msgid "APPROVED"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:160
+msgid "REJECTED"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:171
+msgid "Awaiting Admin check"
+msgstr ""
+
+#: app/templates/contributions/pay_upi.html:178
+msgid "You have not submitted any online payment claims yet."
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:7
+msgid "Pending Contributions"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:9
+msgid "Calculated live from registration / start month:"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:10
+#: app/templates/reports/index.html:281
+msgid "month(s)"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:23
+msgid "Search Member"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:24
+msgid "SEG ID or name..."
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:27
+#: app/templates/contributions/receipt.html:46
+#: app/templates/members/list.html:51
+msgid "Ward / Area"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:28
+msgid "e.g. Ward 1"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:46
+#: app/templates/members/list.html:88 app/templates/reports/index.html:291
+msgid "Ward"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:47
+#: app/templates/reports/index.html:292
+msgid "Pending Months"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:48
+#: app/templates/reports/index.html:293
+msgid "Amount Due"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:71
+msgid "Collect Oldest"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:78
+msgid "No pending dues! Every active member is up to date."
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:90
+#, python-format
+msgid "You have %(cnt)s pending month(s): %(amt)s"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:98
+msgid ""
+"Pay online via UPI QR or transfer, then submit your Reference ID for "
+"quick Admin approval."
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:101
+msgid "Pay Now via UPI"
+msgstr ""
+
+#: app/templates/contributions/pending_dues.html:105
+msgid "You have zero pending dues. Thank you for supporting SEG Gorhand!"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:12
+#: app/templates/reports/index.html:20
+msgid "Print / Save PDF"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:23
+msgid "Receipt No."
+msgstr ""
+
+#: app/templates/contributions/receipt.html:31
+msgid "REVERSED ENTRY:"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:42
+msgid "Member Name"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:43
+msgid "S/O D/O"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:50
+msgid "Contribution Month"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:72
+msgid "Monthly Contribution"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:76
+msgid "Late Fine"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:80
+msgid "Total Paid"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:86
+msgid "Recorded by:"
+msgstr ""
+
+#: app/templates/contributions/receipt.html:87
+msgid "Generated by SEG Digital Ledger"
+msgstr ""
+
+#: app/templates/contributions/record.html:2
+#: app/templates/dashboard/index.html:23
+msgid "Record Contribution"
+msgstr ""
+
+#: app/templates/contributions/record.html:8
+msgid "Record Monthly Contribution"
+msgstr ""
+
+#: app/templates/contributions/record.html:28
+msgid "-- Select Active Member --"
+msgstr ""
+
+#: app/templates/contributions/record.html:38
+msgid "For Month (Advance Allowed)"
+msgstr ""
+
+#: app/templates/contributions/record.html:40
+msgid "Base monthly contribution:"
+msgstr ""
+
+#: app/templates/contributions/record.html:58
+msgid "Reference / Transaction ID"
+msgstr ""
+
+#: app/templates/contributions/record.html:59
+msgid "Required for UPI / Bank"
+msgstr ""
+
+#: app/templates/contributions/record.html:60
+msgid "Must be unique; left empty for Cash."
+msgstr ""
+
+#: app/templates/contributions/record.html:66
+msgid "Calculating fine rule..."
+msgstr ""
+
+#: app/templates/contributions/record.html:73
+msgid "Save Payment & Print Receipt"
+msgstr ""
+
+#: app/templates/dashboard/index.html:8
+msgid "Admin Dashboard"
+msgstr ""
+
+#: app/templates/dashboard/index.html:8
+msgid "Member Dashboard"
+msgstr ""
+
+#: app/templates/dashboard/index.html:11
+#, python-format
+msgid "Welcome, %(name)s (%(code)s)"
+msgstr ""
+
+#: app/templates/dashboard/index.html:17
+msgid "Verify UPI Claims"
+msgstr ""
+
+#: app/templates/dashboard/index.html:26 app/templates/expenses/index.html:19
+#: app/templates/expenses/record.html:2
+msgid "Record Expense"
+msgstr ""
+
+#: app/templates/dashboard/index.html:32
+msgid "Pay Monthly Contribution (UPI)"
+msgstr ""
+
+#: app/templates/dashboard/index.html:42
+msgid "Your Personal Dues Status"
+msgstr ""
+
+#: app/templates/dashboard/index.html:45
+#, python-format
+msgid "%(cnt)s pending month(s) — %(amt)s"
+msgstr ""
+
+#: app/templates/dashboard/index.html:49
+msgid "Your contributions are completely up to date!"
+msgstr ""
+
+#: app/templates/dashboard/index.html:54
+msgid "View My History"
+msgstr ""
+
+#: app/templates/dashboard/index.html:64 app/templates/dashboard/index.html:138
+msgid "Available Balance"
+msgstr ""
+
+#: app/templates/dashboard/index.html:66
+msgid "Contributions + Fines - Expenses"
+msgstr ""
+
+#: app/templates/dashboard/index.html:71
+msgid "Total Collected"
+msgstr ""
+
+#: app/templates/dashboard/index.html:73
+msgid "Monthly Rate:"
+msgstr ""
+
+#: app/templates/dashboard/index.html:78
+msgid "Total Late Fines"
+msgstr ""
+
+#: app/templates/dashboard/index.html:80
+msgid "Active late fees"
+msgstr ""
+
+#: app/templates/dashboard/index.html:85
+msgid "Total Expenses"
+msgstr ""
+
+#: app/templates/dashboard/index.html:87
+msgid "Approved community spending"
+msgstr ""
+
+#: app/templates/dashboard/index.html:93
+msgid "Total Members"
+msgstr ""
+
+#: app/templates/dashboard/index.html:99
+msgid "Active Members"
+msgstr ""
+
+#: app/templates/dashboard/index.html:105
+msgid "Community Pending Dues"
+msgstr ""
+
+#: app/templates/dashboard/index.html:107
+#, python-format
+msgid "%(cnt)s member-month(s) unpaid"
+msgstr ""
+
+#: app/templates/dashboard/index.html:116
+msgid "Monthly Collections & Fines"
+msgstr ""
+
+#: app/templates/dashboard/index.html:122
+msgid "Late Fines"
+msgstr ""
+
+#: app/templates/dashboard/index.html:126
+msgid "No monthly collection data yet."
+msgstr ""
+
+#: app/templates/dashboard/index.html:133
+msgid "Fund Balance Trend"
+msgstr ""
+
+#: app/templates/dashboard/index.html:142
+msgid "No trend data available yet."
+msgstr ""
+
+#: app/templates/dashboard/index.html:149
+msgid "Expenses by Category"
+msgstr ""
+
+#: app/templates/dashboard/index.html:156
+msgid "No active expenses recorded yet."
+msgstr ""
+
+#: app/templates/dashboard/index.html:165
+msgid "Latest Announcements"
+msgstr ""
+
+#: app/templates/dashboard/index.html:167
+msgid "View All"
+msgstr ""
+
+#: app/templates/dashboard/index.html:177
+msgid "No announcements posted yet."
+msgstr ""
+
+#: app/templates/dashboard/index.html:188
+msgid "Recent Contributions"
+msgstr ""
+
+#: app/templates/dashboard/index.html:188
+msgid "My Recent Contributions"
+msgstr ""
+
+#: app/templates/dashboard/index.html:189
+#: app/templates/dashboard/index.html:231
+msgid "See All"
+msgstr ""
+
+#: app/templates/dashboard/index.html:197
+msgid "Total"
+msgstr ""
+
+#: app/templates/dashboard/index.html:218
+msgid "No transactions yet."
+msgstr ""
+
+#: app/templates/dashboard/index.html:230
+msgid "Recent Community Expenses"
+msgstr ""
+
+#: app/templates/dashboard/index.html:237
+msgid "Serial"
+msgstr ""
+
+#: app/templates/dashboard/index.html:238
+msgid "Purpose"
+msgstr ""
+
+#: app/templates/dashboard/index.html:239 app/templates/expenses/index.html:69
+#: app/templates/reports/index.html:254
+msgid "Amount"
+msgstr ""
+
+#: app/templates/dashboard/index.html:258 app/templates/expenses/index.html:146
+msgid "No expenses recorded yet."
+msgstr ""
+
+#: app/templates/errors/error.html:13
+msgid "Back to Home"
+msgstr ""
+
+#: app/templates/expenses/_reverse_modal.html:7
+msgid "Reverse Expense Entry"
+msgstr ""
+
+#: app/templates/expenses/_reverse_modal.html:15
+msgid ""
+"Expenses cannot be deleted or edited. Reversing marks this expense "
+"REVERSED, restores its amount to the community balance, and records your "
+"written reason permanently."
+msgstr ""
+
+#: app/templates/expenses/_reverse_modal.html:19
+msgid "e.g., Duplicate entry or wrong bill amount"
+msgstr ""
+
+#: app/templates/expenses/categories.html:2
+#: app/templates/expenses/categories.html:8
+msgid "Expense Categories"
+msgstr ""
+
+#: app/templates/expenses/categories.html:10
+msgid "Back to Expenses"
+msgstr ""
+
+#: app/templates/expenses/categories.html:15
+msgid "Add New Category"
+msgstr ""
+
+#: app/templates/expenses/categories.html:19
+msgid "Category Name"
+msgstr ""
+
+#: app/templates/expenses/categories.html:20
+msgid "e.g., Village Drinking Water Repair"
+msgstr ""
+
+#: app/templates/expenses/categories.html:23
+msgid "Add Category"
+msgstr ""
+
+#: app/templates/expenses/categories.html:33
+#: app/templates/expenses/index.html:32 app/templates/expenses/record.html:46
+#: app/templates/reports/index.html:223 app/templates/reports/index.html:252
+msgid "Category"
+msgstr ""
+
+#: app/templates/expenses/categories.html:44
+#: app/templates/members/list.html:110
+msgid "ACTIVE"
+msgstr ""
+
+#: app/templates/expenses/categories.html:44
+#: app/templates/members/list.html:112
+msgid "INACTIVE"
+msgstr ""
+
+#: app/templates/expenses/categories.html:51
+msgid "Disable"
+msgstr ""
+
+#: app/templates/expenses/categories.html:51
+msgid "Enable"
+msgstr ""
+
+#: app/templates/expenses/index.html:7
+msgid "Community Expenses"
+msgstr ""
+
+#: app/templates/expenses/index.html:9
+msgid "Total Active Expenses:"
+msgstr ""
+
+#: app/templates/expenses/index.html:10 app/templates/expenses/record.html:21
+#: app/templates/reports/index.html:9
+msgid "Available Balance:"
+msgstr ""
+
+#: app/templates/expenses/index.html:16
+msgid "Categories"
+msgstr ""
+
+#: app/templates/expenses/index.html:28 app/templates/members/list.html:39
+msgid "Search"
+msgstr ""
+
+#: app/templates/expenses/index.html:29
+msgid "Serial, description, bill ref..."
+msgstr ""
+
+#: app/templates/expenses/index.html:34 app/templates/reports/index.html:225
+msgid "All Categories"
+msgstr ""
+
+#: app/templates/expenses/index.html:66 app/templates/reports/index.html:250
+msgid "Serial No."
+msgstr ""
+
+#: app/templates/expenses/index.html:67 app/templates/reports/index.html:251
+msgid "Date"
+msgstr ""
+
+#: app/templates/expenses/index.html:68
+msgid "Category & Purpose"
+msgstr ""
+
+#: app/templates/expenses/index.html:70
+msgid "Recorded / Approved"
+msgstr ""
+
+#: app/templates/expenses/index.html:92
+msgid "By:"
+msgstr ""
+
+#: app/templates/expenses/index.html:95
+msgid "Approved:"
+msgstr ""
+
+#: app/templates/expenses/index.html:97
+msgid "Self-approved"
+msgstr ""
+
+#: app/templates/expenses/index.html:108
+msgid "View File"
+msgstr ""
+
+#: app/templates/expenses/record.html:8
+msgid "Record Community Expense"
+msgstr ""
+
+#: app/templates/expenses/record.html:17
+msgid "Next Serial No:"
+msgstr ""
+
+#: app/templates/expenses/record.html:31
+msgid "Description / Purpose"
+msgstr ""
+
+#: app/templates/expenses/record.html:32
+msgid "e.g., Urgent medical support for village family"
+msgstr ""
+
+#: app/templates/expenses/record.html:36
+msgid "Amount (₹)"
+msgstr ""
+
+#: app/templates/expenses/record.html:41
+msgid "Expense Date"
+msgstr ""
+
+#: app/templates/expenses/record.html:48
+msgid "-- Select Category --"
+msgstr ""
+
+#: app/templates/expenses/record.html:58
+msgid "Approved By (Admin)"
+msgstr ""
+
+#: app/templates/expenses/record.html:67
+#, python-format
+msgid "Expenses of %(amt)s or more self-approved trigger a warning."
+msgstr ""
+
+#: app/templates/expenses/record.html:72
+msgid "Bill / Receipt Reference (Optional)"
+msgstr ""
+
+#: app/templates/expenses/record.html:77
+msgid "Upload Bill / Receipt Photo or PDF (Optional)"
+msgstr ""
+
+#: app/templates/expenses/record.html:79
+msgid "Allowed: JPG, PNG, PDF up to 5 MB. Stored securely outside the web root."
+msgstr ""
+
+#: app/templates/expenses/record.html:83
+msgid "Notes (Optional)"
+msgstr ""
+
+#: app/templates/expenses/record.html:92
+msgid "Large Expense Self-Approval Warning"
+msgstr ""
+
+#: app/templates/expenses/record.html:95
+#, python-format
+msgid ""
+"You are recording and approving your own expense of %(amt)s or more. "
+"Ideally, another SEG Admin should approve large expenses. If you still "
+"want to proceed, tick the box below and click Save again."
+msgstr ""
+
+#: app/templates/expenses/record.html:100
+msgid "I acknowledge this large expense self-approval and confirm it is genuine."
+msgstr ""
+
+#: app/templates/expenses/record.html:108
+msgid "Save Expense"
+msgstr ""
+
+#: app/templates/members/form.html:2 app/templates/members/form.html:68
+#: app/templates/members/list.html:15
+msgid "Register Member"
+msgstr ""
+
+#: app/templates/members/form.html:2 app/templates/members/form.html:9
+msgid "Edit Member"
+msgstr ""
+
+#: app/templates/members/form.html:9
+msgid "Register New Member"
+msgstr ""
+
+#: app/templates/members/form.html:12 app/templates/members/import.html:10
+msgid "Back to Members"
+msgstr ""
+
+#: app/templates/members/form.html:18
+msgid "Member ID:"
+msgstr ""
+
+#: app/templates/members/form.html:21
+msgid "(Auto-assigned on save, along with a temporary login password)"
+msgstr ""
+
+#: app/templates/members/form.html:30 app/templates/members/import.html:49
+#: app/templates/members/list.html:85
+msgid "Full Name"
+msgstr ""
+
+#: app/templates/members/form.html:35 app/templates/members/list.html:86
+msgid "Father's Name"
+msgstr ""
+
+#: app/templates/members/form.html:40
+msgid "Mobile Number (Optional)"
+msgstr ""
+
+#: app/templates/members/form.html:42
+msgid "10-digit mobile number if available."
+msgstr ""
+
+#: app/templates/members/form.html:46
+msgid "Ward / Tola (Optional)"
+msgstr ""
+
+#: app/templates/members/form.html:51
+msgid "Registration Date"
+msgstr ""
+
+#: app/templates/members/form.html:57
+msgid "Portal Role"
+msgstr ""
+
+#: app/templates/members/form.html:68
+msgid "Save Changes"
+msgstr ""
+
+#: app/templates/members/import.html:2 app/templates/members/import.html:8
+msgid "Import Members from CSV"
+msgstr ""
+
+#: app/templates/members/import.html:15
+msgid "Instructions"
+msgstr ""
+
+#: app/templates/members/import.html:17
+msgid ""
+"Save your spreadsheet as a UTF-8 CSV file (Excel: \"CSV UTF-8 (Comma "
+"delimited)\")."
+msgstr ""
+
+#: app/templates/members/import.html:18
+msgid "Required columns:"
+msgstr ""
+
+#: app/templates/members/import.html:19
+msgid "Optional columns:"
+msgstr ""
+
+#: app/templates/members/import.html:20
+msgid "If any row has a mistake, nothing is imported until you fix the CSV."
+msgstr ""
+
+#: app/templates/members/import.html:24
+msgid "Download Sample CSV Template"
+msgstr ""
+
+#: app/templates/members/import.html:31
+msgid "Choose CSV File"
+msgstr ""
+
+#: app/templates/members/import.html:35
+msgid "Validate & Import Members"
+msgstr ""
+
+#: app/templates/members/import.html:42
+msgid "Imported Members & Temporary Passwords"
+msgstr ""
+
+#: app/templates/members/import.html:43
+msgid "Print or copy these temporary passwords now — they cannot be viewed again."
+msgstr ""
+
+#: app/templates/members/import.html:51
+msgid "Temporary Password"
+msgstr ""
+
+#: app/templates/members/list.html:7
+msgid "Members Directory"
+msgstr ""
+
+#: app/templates/members/list.html:8
+msgid "Total matching members:"
+msgstr ""
+
+#: app/templates/members/list.html:12
+msgid "Import CSV"
+msgstr ""
+
+#: app/templates/members/list.html:24
+#, python-format
+msgid "New Member Login Created: %(name)s (%(code)s)"
+msgstr ""
+
+#: app/templates/members/list.html:27
+msgid "Temporary Password:"
+msgstr ""
+
+#: app/templates/members/list.html:31
+msgid ""
+"Share this Member ID and temporary password privately. The member must "
+"change it on first login."
+msgstr ""
+
+#: app/templates/members/list.html:40
+msgid "Name, Father name, SEG ID, phone..."
+msgstr ""
+
+#: app/templates/members/list.html:47
+msgid "Inactive"
+msgstr ""
+
+#: app/templates/members/list.html:53
+msgid "All Wards"
+msgstr ""
+
+#: app/templates/members/list.html:60
+msgid "Sort By"
+msgstr ""
+
+#: app/templates/members/list.html:62
+msgid "ID (A-Z)"
+msgstr ""
+
+#: app/templates/members/list.html:63
+msgid "ID (Z-A)"
+msgstr ""
+
+#: app/templates/members/list.html:64
+msgid "Name (A-Z)"
+msgstr ""
+
+#: app/templates/members/list.html:65
+msgid "Name (Z-A)"
+msgstr ""
+
+#: app/templates/members/list.html:66
+msgid "Newest Joined"
+msgstr ""
+
+#: app/templates/members/list.html:67
+msgid "Oldest Joined"
+msgstr ""
+
+#: app/templates/members/list.html:87
+msgid "Phone"
+msgstr ""
+
+#: app/templates/members/list.html:89
+msgid "Joined"
+msgstr ""
+
+#: app/templates/members/list.html:118
+msgid "Contribution History"
+msgstr ""
+
+#: app/templates/members/list.html:123
+msgid "Edit"
+msgstr ""
+
+#: app/templates/members/list.html:127
+#, python-format
+msgid "Mark %(code)s as INACTIVE? Their history will remain safe."
+msgstr ""
+
+#: app/templates/members/list.html:127
+#, python-format
+msgid "Reactivate %(code)s?"
+msgstr ""
+
+#: app/templates/members/list.html:128
+msgid "Mark Inactive"
+msgstr ""
+
+#: app/templates/members/list.html:128
+msgid "Activate"
+msgstr ""
+
+#: app/templates/members/list.html:137
+msgid "No members matched your search or filter."
+msgstr ""
+
+#: app/templates/members/list.html:147
+msgid "Member pagination"
+msgstr ""
+
+#: app/templates/public/home.html:15
+msgid ""
+"Started by 20 youngsters of Gorhand village with one shared promise: no "
+"family in our community stands alone during an urgent financial crisis."
+msgstr ""
+
+#: app/templates/public/home.html:24
+msgid "Member Login coming in Milestone 4"
+msgstr ""
+
+#: app/templates/public/home.html:28
+msgid "How SEG Works"
+msgstr ""
+
+#: app/templates/public/home.html:35
+msgid "Our Core Promise"
+msgstr ""
+
+#: app/templates/public/home.html:38
+#, python-format
+msgid "₹%(amt)s monthly contribution per member"
+msgstr ""
+
+#: app/templates/public/home.html:39
+#, python-format
+msgid "100%% transparent digital ledger"
+msgstr ""
+
+#: app/templates/public/home.html:40
+msgid "Every rupee collected & spent accounted for"
+msgstr ""
+
+#: app/templates/public/home.html:41
+msgid "Urgent help for families in need"
+msgstr ""
+
+#: app/templates/public/home.html:52
+msgid "Emergency Family Support"
+msgstr ""
+
+#: app/templates/public/home.html:55
+msgid ""
+"When a family faces sudden medical, emergency, or urgent hardship, SEG "
+"members stand together with timely community support."
+msgstr ""
+
+#: app/templates/public/home.html:62
+msgid "Notebook to Digital Trust"
+msgstr ""
+
+#: app/templates/public/home.html:65
+msgid ""
+"Replacing our manual notebook with a tamper-proof system where records "
+"are never silently deleted or edited — only reversed with a written "
+"reason."
+msgstr ""
+
+#: app/templates/public/home.html:72
+msgid "Want to Join SEG?"
+msgstr ""
+
+#: app/templates/public/home.html:75
+msgid ""
+"Youth and residents of Gorhand excited to join can contact an SEG Admin "
+"in the village to receive their Member ID (like SEG-0001) and login "
+"password."
+msgstr ""
+
+#: app/templates/reports/index.html:7
+msgid "Financial & Community Reports"
+msgstr ""
+
+#: app/templates/reports/index.html:17
+msgid "Export CSV"
+msgstr ""
+
+#: app/templates/reports/index.html:29
+msgid "Balance:"
+msgstr ""
+
+#: app/templates/reports/index.html:30
+msgid "Contributions:"
+msgstr ""
+
+#: app/templates/reports/index.html:32
+msgid "Expenses:"
+msgstr ""
+
+#: app/templates/reports/index.html:39
+msgid "Monthly Summary"
+msgstr ""
+
+#: app/templates/reports/index.html:42
+msgid "Yearly Summary"
+msgstr ""
+
+#: app/templates/reports/index.html:45
+msgid "Member Statement"
+msgstr ""
+
+#: app/templates/reports/index.html:48
+msgid "Expense Register"
+msgstr ""
+
+#: app/templates/reports/index.html:60
+msgid "Filter by Year"
+msgstr ""
+
+#: app/templates/reports/index.html:62 app/templates/reports/index.html:216
+msgid "All Years"
+msgstr ""
+
+#: app/templates/reports/index.html:69
+msgid "Apply"
+msgstr ""
+
+#: app/templates/reports/index.html:80
+msgid "Members Paid"
+msgstr ""
+
+#: app/templates/reports/index.html:82 app/templates/reports/index.html:113
+msgid "Fines"
+msgstr ""
+
+#: app/templates/reports/index.html:84
+msgid "Net Flow"
+msgstr ""
+
+#: app/templates/reports/index.html:98
+msgid "No monthly records yet."
+msgstr ""
+
+#: app/templates/reports/index.html:111 app/templates/reports/index.html:214
+msgid "Year"
+msgstr ""
+
+#: app/templates/reports/index.html:115
+msgid "Net Surplus"
+msgstr ""
+
+#: app/templates/reports/index.html:128
+msgid "No yearly records yet."
+msgstr ""
+
+#: app/templates/reports/index.html:141
+msgid "Select Member"
+msgstr ""
+
+#: app/templates/reports/index.html:151
+msgid "View"
+msgstr ""
+
+#: app/templates/reports/index.html:168
+msgid "Total Contributions Paid:"
+msgstr ""
+
+#: app/templates/reports/index.html:169
+msgid "Total Fines Paid:"
+msgstr ""
+
+#: app/templates/reports/index.html:171
+msgid "Pending Dues:"
+msgstr ""
+
+#: app/templates/reports/index.html:171
+msgid "months"
+msgstr ""
+
+#: app/templates/reports/index.html:201
+msgid "No payments recorded for this member."
+msgstr ""
+
+#: app/templates/reports/index.html:253
+msgid "Description"
+msgstr ""
+
+#: app/templates/reports/index.html:255
+msgid "Approved By"
+msgstr ""
+
+#: app/templates/reports/index.html:271
+msgid "No matching expenses found."
+msgstr ""
+
+#: app/templates/reports/index.html:280
+msgid "Total Pending:"
+msgstr ""
+
+#: app/templates/reports/index.html:310
+msgid "No pending dues!"
+msgstr ""
+

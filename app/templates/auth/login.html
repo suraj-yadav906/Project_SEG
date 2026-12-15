@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Admin Login') if admin_mode else _('Member Login') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3 py-md-4">
+  <div class="col-md-7 col-lg-5">
+    <div class="card card-seg p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="fs-2 text-seg-primary mb-2">
+          <i class="bi {{ 'bi-shield-lock-fill' if admin_mode else 'bi-person-badge-fill' }}"></i>
+        </div>
+        <h1 class="h4 fw-bold mb-1">
+          {{ _('Secure Administrator Login') if admin_mode else _('Member Login') }}
+        </h1>
+        <p class="text-muted small mb-0">{{ app_settings.group_name }} &middot; {{ app_settings.group_location }}</p>
+      </div>
+
+      <form method="post" action="{{ url_for('auth.admin_login' if admin_mode else 'auth.login') }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <div class="mb-3">
+          <label for="member_code" class="form-label fw-semibold">{{ _('Admin ID') if admin_mode else _('Member ID') }}</label>
+          <input
+            type="text"
+            class="form-control text-uppercase"
+            id="member_code"
+            name="member_code"
+            value="{{ member_code }}"
+            placeholder="SEG-0001"
+            autocomplete="username"
+            required
+            autofocus
+          >
+          <div class="form-text">{{ _('Enter your assigned SEG ID (for example, SEG-0001).') }}</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label fw-semibold">{{ _('Password') }}</label>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn btn-seg w-100 btn-lg">
+          <i class="bi bi-box-arrow-in-right me-2"></i>{{ _('Sign In as Admin') if admin_mode else _('Sign In') }}
+        </button>
+      </form>
+
+      <hr class="my-4">
+      <div class="d-flex flex-column gap-2 text-center small">
+        {% if admin_mode %}
+          <a href="{{ url_for('auth.login') }}" class="text-decoration-none">{{ _('Go to Regular Member Login') }}</a>
+        {% else %}
+          <a href="{{ url_for('auth.first_login_guide') }}" class="text-decoration-none fw-semibold">
+            <i class="bi bi-question-circle me-1"></i>{{ _('First time logging in? Read our step-by-step guide') }}
+          </a>
+          <a href="{{ url_for('auth.register') }}" class="text-decoration-none">
+            {{ _('Not registered yet? Submit Member Self-Registration') }}
+          </a>
+          <a href="{{ url_for('auth.admin_login') }}" class="text-muted text-decoration-none">
+            <i class="bi bi-shield-lock me-1"></i>{{ _('Administrator Login') }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Our Team') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1">{{ _('Society Leadership & Committee Team') }}</h1>
+  <p class="text-muted mb-0">{{ _('Dedicated office bearers and committee members guiding') }} {{ app_settings.group_name }}.</p>
+</div>
+
+<div class="row g-4">
+  {% for l in leaders %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-seg h-100 p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          {% if l.photo_file %}
+            <img src="{{ url_for('public.media_file', kind='leader', filename=l.photo_file) }}" alt="{{ l.full_name }}" class="rounded-circle border" style="width:76px;height:76px;object-fit:cover;">
+          {% else %}
+            <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center" style="width:76px;height:76px;">
+              <i class="bi bi-person-badge fs-2 text-muted"></i>
+            </div>
+          {% endif %}
+          <div>
+            <h2 class="h5 fw-bold mb-1">{{ l.full_name }}</h2>
+            <span class="badge badge-saffron">{{ l.designation }}</span>
+          </div>
+        </div>
+        {% if l.short_intro %}
+          <p class="mb-2">{{ l.short_intro }}</p>
+        {% endif %}
+        {% if l.responsibilities %}
+          <div class="small text-muted mb-2">
+            <strong>{{ _('Responsibilities:') }}</strong> {{ l.responsibilities }}
+          </div>
+        {% endif %}
+        {% if l.contact_info %}
+          <div class="small text-seg-primary fw-semibold mt-auto">
+            <i class="bi bi-telephone me-1"></i>{{ l.contact_info }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="col-12">
+      <div class="card card-seg p-5 text-center text-muted">
+        <i class="bi bi-people fs-1 mb-2"></i>
+        <p class="mb-0">{{ _('Leadership profiles will appear here once added by an SEG Administrator.') }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

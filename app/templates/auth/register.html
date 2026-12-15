@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Member Self-Registration') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card card-seg p-4 p-md-5">
+      <h1 class="h3 fw-bold mb-1">{{ _('Register as an SEG Member') }}</h1>
+      <p class="text-muted mb-4">
+        {{ _('Submit your details below. Once an SEG Admin verifies and approves your request, you will receive your unique Member ID (SEG-XXXX) and temporary login password.') }}
+      </p>
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Full Name') }} *</label>
+            <input type="text" name="full_name" class="form-control" value="{{ form_data.full_name }}" required maxlength="100">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _("Father's Name") }} *</label>
+            <input type="text" name="fathers_name" class="form-control" value="{{ form_data.fathers_name }}" required maxlength="100">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('10-Digit Mobile Number') }} *</label>
+            <input type="text" name="phone" class="form-control" value="{{ form_data.phone }}" required maxlength="15" placeholder="9876543210">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Registration Date') }} *</label>
+            <input type="date" name="requested_date" class="form-control" value="{{ form_data.requested_date }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Ward / Area (Optional)') }}</label>
+            <input type="text" name="area_or_ward" class="form-control" value="{{ form_data.area_or_ward }}" maxlength="50">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Full Address (Optional)') }}</label>
+            <input type="text" name="address" class="form-control" value="{{ form_data.address }}" maxlength="255">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">{{ _('Notes (Optional)') }}</label>
+            <input type="text" name="notes" class="form-control" value="{{ form_data.notes }}" maxlength="255">
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="submit" class="btn btn-seg px-4">
+            <i class="bi bi-person-check me-1"></i>{{ _('Submit Registration Request') }}
+          </button>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary">{{ _('Back to Login') }}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

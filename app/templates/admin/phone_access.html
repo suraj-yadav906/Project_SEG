@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Phone Display & Mobile Access') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="mb-3">
+      <h1 class="h3 fw-bold mb-1">{{ _('Phone Display & Mobile Access') }}</h1>
+      <p class="text-muted mb-0">{{ _('Share SEG with members anywhere in Gorhand on mobile data (Cloudflare Quick Tunnel) or on local Wi-Fi.') }}</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <!-- Method 1: Mobile Data Anywhere (Cloudflare Quick Tunnel) -->
+      <div class="col-lg-6">
+        <div class="card card-seg p-4 h-100 stat-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 fw-bold mb-0">{{ _('Method 1: Any Phone on Mobile Data') }}</h2>
+            <span class="badge bg-success">{{ _('HTTPS') }}</span>
+          </div>
+          <p class="small text-muted">
+            {{ _('Recommended for 1st–10th collection days so members anywhere in Gorhand can open the portal and pay via UPI.') }}
+          </p>
+
+          {% if tunnel_url %}
+            <div class="text-center my-2">
+              <div
+                id="tunnelAccessQrHolder"
+                class="my-2 d-flex justify-content-center"
+                data-qr-url="{{ tunnel_url }}"
+              ></div>
+              <div class="bg-light border rounded p-2 mb-2 text-break">
+                <code class="fw-bold text-success">{{ tunnel_url }}</code>
+              </div>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-seg"
+                  data-copy-text="{{ tunnel_url }}"
+                  data-copied-label="{{ _('Copied!') }}"
+                >
+                  <i class="bi bi-clipboard me-1"></i>{{ _('Copy Link') }}
+                </button>
+                <a
+                  href="{{ whatsapp_share_url }}"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-sm btn-success"
+                >
+                  <i class="bi bi-whatsapp me-1"></i>{{ _('Share on WhatsApp') }}
+                </a>
+              </div>
+            </div>
+          {% else %}
+            <div class="alert alert-light border small mb-2">
+              <strong>{{ _('One-command startup (PowerShell):') }}</strong>
+              <pre class="mb-1 mt-1"><code>python serve_tunnel.py</code></pre>
+              <div class="text-muted">
+                {{ _('Or run in 2 PowerShell windows:') }}
+                <br><code>python -m waitress --host=127.0.0.1 --port=5000 wsgi_local:app</code>
+                <br><code>cloudflared tunnel --url http://127.0.0.1:5000</code>
+              </div>
+            </div>
+            <div class="small text-muted mb-0">
+              {{ _('First-time install:') }} <code>winget install Cloudflare.cloudflared</code>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Method 2: Same Wi-Fi / Hotspot -->
+      <div class="col-lg-6">
+        <div class="card card-seg p-4 h-100 text-center">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 fw-bold mb-0">{{ _('Method 2: Same Wi-Fi / Hotspot') }}</h2>
+            <span class="badge bg-secondary">{{ _('LAN') }}</span>
+          </div>
+          <div
+            id="phoneAccessQrHolder"
+            class="my-2 d-flex justify-content-center"
+            data-qr-url="{{ lan_url }}"
+          ></div>
+          <div class="d-inline-flex align-items-center justify-content-center gap-2 bg-light border rounded px-3 py-1 mb-2 flex-wrap">
+            <code class="fw-bold text-success">{{ lan_url }}</code>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-secondary py-0 px-2"
+              data-copy-text="{{ lan_url }}"
+              data-copied-label="{{ _('Copied!') }}"
+            >
+              <i class="bi bi-clipboard"></i>
+            </button>
+          </div>
+          <div class="small text-muted">
+            {{ _('Start server with') }} <code>python serve_phone.py</code> {{ _('for same Wi-Fi access.') }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-seg p-4">
+      <h2 class="h6 fw-bold text-success mb-2">{{ _('Safety Rules for Public Tunnel Links') }}</h2>
+      <ul class="small mb-0 d-grid gap-1">
+        <li>{{ _('Always use wsgi_local:app or python serve_tunnel.py (never run:app with DEBUG=True on a public link).') }}</li>
+        <li>{{ _('Keep your PowerShell window open only while members need access; press Ctrl+C to shut down the tunnel anytime.') }}</li>
+        <li>{{ _('Remember: every payment claim still requires Admin 1-click verification against your bank/UPI app.') }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="{{ url_for('static', filename='js/phone_access.js') }}"></script>
+{% endblock %}

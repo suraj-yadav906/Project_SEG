@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ _('User Access') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('User Access & Password Resets') }}</h1>
+    <p class="text-muted mb-0">{{ _('Manage login roles, unlock accounts, or reset forgotten passwords.') }}</p>
+  </div>
+</div>
+
+{% if temp_reset %}
+  <div class="alert alert-warning border-2">
+    <div class="fw-bold mb-1">
+      <i class="bi bi-exclamation-triangle-fill me-1"></i>
+      {{ _('Temporary Password for %(code)s', code=temp_reset.member_code) }}
+    </div>
+    <div>
+      {{ _('Password:') }}
+      <code class="fs-5 bg-white px-2 py-1 rounded border">{{ temp_reset.temp_password }}</code>
+    </div>
+    <small class="text-muted d-block mt-1">
+      {{ _('Copy this now — it is shown only once. The member will be forced to change it at login.') }}
+    </small>
+  </div>
+{% endif %}
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Member ID') }}</th>
+          <th>{{ _('Name') }}</th>
+          <th>{{ _('Role') }}</th>
+          <th>{{ _('Account Status') }}</th>
+          <th>{{ _('Last Login') }}</th>
+          <th class="text-end">{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td class="fw-semibold">{{ u.member_code }}</td>
+            <td>
+              {{ u.full_name }}
+              {% if u.member_status != 'ACTIVE' %}
+                <span class="badge bg-secondary ms-1">{{ _('Member Inactive') }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <span class="badge {{ 'bg-success' if u.role == 'ADMIN' else 'bg-primary' }}">
+                {{ u.role }}
+              </span>
+            </td>
+            <td>
+              {% if u.is_currently_locked %}
+                <span class="badge bg-danger">{{ _('Locked') }}</span>
+              {% elif u.is_active %}
+                <span class="badge bg-success-subtle text-success border border-success-subtle">{{ _('Active') }}</span>
+              {% else %}
+                <span class="badge bg-secondary">{{ _('Disabled') }}</span>
+              {% endif %}
+              {% if u.must_change_password %}
+                <span class="badge badge-saffron ms-1">{{ _('Must Change PW') }}</span>
+              {% endif %}
+            </td>
+            <td class="small text-muted">
+              {{ u.last_login.strftime('%d-%m-%Y %H:%M') if u.last_login else _('Never') }}
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
+                <form method="post" action="{{ url_for('admin.reset_password', user_id=u.user_id) }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm btn-outline-warning text-dark" data-confirm="{{ _('Reset password for %(code)s and generate a temporary password?', code=u.member_code) }}">
+                    {{ _('Reset PW') }}
+                  </button>
+                </form>
+
+                <form method="post" action="{{ url_for('admin.toggle_role', user_id=u.user_id) }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm btn-outline-primary" data-confirm="{{ _('Change role for %(code)s?', code=u.member_code) }}">
+                    {{ _('Make Member') if u.role == 'ADMIN' else _('Make Admin') }}
+                  </button>
+                </form>
+
+                <form method="post" action="{{ url_for('admin.toggle_active', user_id=u.user_id) }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm {{ 'btn-outline-danger' if u.is_active else 'btn-outline-success' }}">
+                    {{ _('Disable Login') if u.is_active else _('Enable Login') }}
+                  </button>
+                </form>
+
+                {% if u.is_currently_locked or u.failed_attempts > 0 %}
+                  <form method="post" action="{{ url_for('admin.unlock_user', user_id=u.user_id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-success">
+                      {{ _('Unlock') }}
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">{{ _('No user accounts found.') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

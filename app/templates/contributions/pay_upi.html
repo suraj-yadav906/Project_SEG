@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Pay Online via UPI') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Pay Contribution via UPI') }}</h1>
+    <p class="text-muted mb-0">
+      {{ member.full_name }} ({{ member.member_code }})
+      {% if dues.pending_count > 0 %}
+        &middot; <span class="text-danger fw-semibold">{{ _('%(cnt)s month(s) pending', cnt=dues.pending_count) }}</span>
+      {% endif %}
+    </p>
+  </div>
+  <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i>{{ _('Back to Contributions') }}
+  </a>
+</div>
+
+<div class="row g-4 mb-4">
+  <!-- Left: Smart UPI QR Card -->
+  <div class="col-lg-5">
+    <div
+      id="upiPaymentCard"
+      class="card card-seg p-4 text-center h-100"
+      data-upi-vpa="{{ settings.upi_vpa }}"
+      data-payee-name="{{ settings.upi_payee_name }}"
+      data-member-code="{{ member.member_code }}"
+      data-base-amount="{{ settings.monthly_contribution }}"
+      data-fine-amount="{{ settings.late_fine_amount }}"
+      data-after-day="{{ settings.late_fine_after_day }}"
+    >
+      <h2 class="h5 fw-bold mb-2">{{ _('Step 1: Scan or Tap to Pay') }}</h2>
+
+      <div class="my-2">
+        <div class="text-muted small">{{ _('Amount to Pay') }}</div>
+        <div id="upiTotalDisplay" class="display-6 fw-bold text-success">₹{{ settings.monthly_contribution }}</div>
+        <span id="upiFineStatusBadge" class="badge bg-success-subtle text-success border"></span>
+      </div>
+
+      {% if settings.upi_vpa %}
+        <div id="upiQrHolder" class="my-3 d-flex justify-content-center"></div>
+
+        <div class="mb-3">
+          <div class="small text-muted">{{ _('Official SEG UPI ID') }}</div>
+          <div class="d-inline-flex align-items-center gap-2 bg-light border rounded px-3 py-1 mt-1">
+            <code class="fw-bold text-dark">{{ settings.upi_vpa }}</code>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-secondary py-0 px-2"
+              data-copy-text="{{ settings.upi_vpa }}"
+              data-copied-label="{{ _('Copied!') }}"
+            >
+              <i class="bi bi-clipboard"></i>
+            </button>
+          </div>
+        </div>
+
+        <a id="upiDeepLinkBtn" href="{{ initial_upi_uri }}" class="btn btn-seg w-100 btn-lg mb-2">
+          <i class="bi bi-phone-vibrate me-1"></i>{{ _('Open UPI App (PhonePe / GPay / Paytm)') }}
+        </a>
+        <div class="small text-muted">
+          {{ _('Works on mobile phones with any UPI app installed. Zero extra fee.') }}
+        </div>
+      {% else %}
+        <div class="alert alert-warning text-start my-3 mb-0">
+          <strong>{{ _('UPI ID Not Configured Yet') }}</strong>
+          <p class="small mb-0 mt-1">
+            {{ _('An SEG Admin needs to enter the group UPI ID under Admin → Settings before the QR code appears. You can still submit a Bank/UPI UTR proof on the right.') }}
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Right: Payment Proof Submission -->
+  <div class="col-lg-7">
+    <div class="card card-seg p-4 h-100">
+      <h2 class="h5 fw-bold mb-3">{{ _('Step 2: Submit Your UTR / Reference ID') }}</h2>
+      <p class="text-muted small">
+        {{ _('After completing payment, enter your 12-digit UPI UTR or bank transaction ID below. An Admin will verify and approve it with 1 click.') }}
+      </p>
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-semibold">{{ _('Payment For') }}</label>
+            <div class="btn-group w-100" role="group">
+              <input type="radio" class="btn-check" name="pay_mode" id="payModeSingle" value="single" {{ 'checked' if form_data.get('pay_mode', 'single') != 'multi' }}>
+              <label class="btn btn-outline-success" for="payModeSingle">{{ _('Only Myself (1 Member)') }}</label>
+
+              <input type="radio" class="btn-check" name="pay_mode" id="payModeMulti" value="multi" {{ 'checked' if form_data.get('pay_mode') == 'multi' }}>
+              <label class="btn btn-outline-success" for="payModeMulti">{{ _('Myself & Other Members (Multi-Member)') }}</label>
+            </div>
+          </div>
+
+          <div class="col-12 {{ '' if form_data.get('pay_mode') == 'multi' else 'd-none' }}" id="multiMemberBox">
+            <label class="form-label fw-semibold">{{ _('Select Members Covered by This Payment') }}</label>
+            <div class="border rounded p-2 bg-light" style="max-height: 180px; overflow-y: auto;">
+              {% for m in active_members %}
+                <div class="form-check">
+                  <input class="form-check-input batch-member-cb" type="checkbox" name="batch_member_ids" value="{{ m.member_id }}" id="bm_{{ m.member_id }}" {{ 'checked' if m.member_id == member.member_id }}>
+                  <label class="form-check-label small" for="bm_{{ m.member_id }}">
+                    {{ m.member_code }} — {{ m.full_name }}{% if m.area_or_ward %} ({{ m.area_or_ward }}){% endif %}
+                  </label>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="form-text">{{ _('Example: Select 3 members to pay ₹150 total (₹50 allocated to each selected member).') }}</div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="for_month" class="form-label fw-semibold">{{ _('For Month') }} *</label>
+            <input type="month" id="for_month" name="for_month" class="form-control" value="{{ form_data.for_month }}" required>
+            {% if dues.pending_months %}
+              <div class="form-text">
+                {{ _('Oldest pending:') }} {{ dues.pending_months[0]|month_label }}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="col-md-6">
+            <label for="payment_date" class="form-label fw-semibold">{{ _('Payment Date') }} *</label>
+            <input type="date" id="payment_date" name="payment_date" class="form-control" value="{{ form_data.payment_date }}" required>
+          </div>
+
+          <div class="col-md-5">
+            <label for="payment_method" class="form-label fw-semibold">{{ _('Payment Method') }} *</label>
+            <select id="payment_method" name="payment_method" class="form-select" required>
+              <option value="UPI" {{ 'selected' if form_data.payment_method == 'UPI' }}>UPI</option>
+              <option value="BANK_TRANSFER" {{ 'selected' if form_data.payment_method == 'BANK_TRANSFER' }}>BANK_TRANSFER</option>
+            </select>
+          </div>
+
+          <div class="col-md-7">
+            <label for="reference_id" class="form-label fw-semibold">{{ _('UPI UTR / Reference ID') }} *</label>
+            <input type="text" id="reference_id" name="reference_id" class="form-control" value="{{ form_data.reference_id }}" required minlength="4" maxlength="60" placeholder="e.g. 432198765432">
+          </div>
+
+          <div class="col-12">
+            <label for="notes" class="form-label fw-semibold">{{ _('Note (Optional)') }}</label>
+            <input type="text" id="notes" name="notes" class="form-control" value="{{ form_data.notes }}" maxlength="255" placeholder="{{ _('e.g., Paid via PhonePe') }}">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-seg mt-4 px-4">
+          <i class="bi bi-send-check me-1"></i>{{ _('Submit Payment Claim') }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Submitted Claims Status -->
+<div class="card card-seg overflow-hidden">
+  <div class="card-header bg-white fw-bold">
+    {{ _('Your Submitted Payment Claims') }}
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Month') }}</th>
+          <th>{{ _('Amount + Fine') }}</th>
+          <th>{{ _('Payment Date') }}</th>
+          <th>{{ _('Reference ID') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Details') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cl in my_claims %}
+          <tr>
+            <td class="fw-semibold">
+              {{ cl.for_month|month_label }}
+              {% if cl.is_batch and cl.batch_items %}
+                <div class="small text-muted">{{ cl.batch_items|length }} {{ _('members') }}</div>
+              {% endif %}
+            </td>
+            <td>{{ (cl.claimed_amount + cl.expected_fine)|inr }}</td>
+            <td>{{ cl.payment_date|dmy }}</td>
+            <td><code>{{ cl.reference_id }}</code></td>
+            <td>
+              {% if cl.status == 'PENDING' %}
+                <span class="badge badge-saffron">{{ _('PENDING APPROVAL') }}</span>
+              {% elif cl.status == 'APPROVED' %}
+                <span class="badge bg-success">{{ _('APPROVED') }}</span>
+              {% else %}
+                <span class="badge bg-danger">{{ _('REJECTED') }}</span>
+              {% endif %}
+            </td>
+            <td class="text-end small">
+              {% if cl.status == 'APPROVED' and cl.contribution_id %}
+                <a href="{{ url_for('contributions.receipt', contribution_id=cl.contribution_id) }}" class="btn btn-sm btn-outline-seg">
+                  <i class="bi bi-printer me-1"></i>{{ _('Receipt') }}
+                </a>
+              {% elif cl.status == 'REJECTED' and cl.review_note %}
+                <span class="text-danger">{{ cl.review_note }}</span>
+              {% else %}
+                <span class="text-muted">{{ _('Awaiting Admin check') }}</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+              {{ _('You have not submitted any online payment claims yet.') }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="{{ url_for('static', filename='js/pay_upi.js') }}"></script>
+{% endblock %}

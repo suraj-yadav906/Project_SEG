@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Member Self-Registrations') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Member Self-Registration Queue') }}</h1>
+    <p class="text-muted mb-0">{{ _('Review and approve prospective members who registered online.') }}</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('members.list_members') }}" class="btn btn-outline-secondary">{{ _('All Members') }}</a>
+  </div>
+</div>
+
+{% if approved_creds %}
+  <div class="alert alert-success border-2">
+    <div class="fw-bold mb-1">
+      {{ _('Approved Member:') }} {{ approved_creds.full_name }} ({{ approved_creds.member_code }})
+    </div>
+    <div>
+      {{ _('Temporary Password (share privately, shown once):') }}
+      <code class="fs-5 bg-white px-2 py-1 rounded border">{{ approved_creds.temp_password }}</code>
+    </div>
+  </div>
+{% endif %}
+
+<ul class="nav nav-pills mb-3 gap-1">
+  {% for st in ('PENDING', 'APPROVED', 'REJECTED', 'ALL') %}
+    <li class="nav-item">
+      <a class="nav-link {{ 'active bg-success' if status == st else 'bg-white text-dark border' }}" href="{{ url_for('members.registrations_queue', status=st) }}">{{ st }}</a>
+    </li>
+  {% endfor %}
+</ul>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Applicant') }}</th>
+          <th>{{ _("Father's Name") }}</th>
+          <th>{{ _('Mobile / Ward') }}</th>
+          <th>{{ _('Requested Date') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in registrations %}
+          <tr>
+            <td class="fw-semibold">
+              {{ r.full_name }}
+              {% if r.member_code %}<span class="badge bg-success ms-1">{{ r.member_code }}</span>{% endif %}
+            </td>
+            <td>{{ r.fathers_name }}</td>
+            <td class="small">
+              {{ r.phone or '-' }}
+              {% if r.area_or_ward %}<div>{{ r.area_or_ward }}</div>{% endif %}
+              {% if r.address %}<div class="text-muted">{{ r.address }}</div>{% endif %}
+            </td>
+            <td>{{ r.requested_date|dmy }}</td>
+            <td>
+              {% if r.status == 'PENDING' %}
+                <span class="badge badge-saffron">{{ _('PENDING') }}</span>
+              {% elif r.status == 'APPROVED' %}
+                <span class="badge bg-success">{{ _('APPROVED') }}</span>
+              {% else %}
+                <span class="badge bg-danger">{{ _('REJECTED') }}</span>
+                {% if r.review_note %}<div class="small text-danger">{{ r.review_note }}</div>{% endif %}
+              {% endif %}
+            </td>
+            <td class="text-end">
+              {% if r.status == 'PENDING' %}
+                <div class="d-inline-flex gap-1">
+                  <form method="post" action="{{ url_for('members.approve_registration_view', registration_id=r.registration_id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-seg">{{ _('Approve & Generate ID') }}</button>
+                  </form>
+                  <form method="post" action="{{ url_for('members.reject_registration_view', registration_id=r.registration_id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="reason" value="Registration details could not be verified.">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">{{ _('Reject') }}</button>
+                  </form>
+                </div>
+              {% else %}
+                <span class="text-muted small">{{ r.reviewed_by_name or '-' }}</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-muted py-4">{{ _('No registration requests in this view.') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

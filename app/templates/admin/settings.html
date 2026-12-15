@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Settings') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="mb-3">
+      <h1 class="h3 fw-bold mb-1">{{ _('SEG Portal Settings') }}</h1>
+      <p class="text-muted mb-0">{{ _('Changes apply to future transactions only and every change is logged in the audit trail.') }}</p>
+    </div>
+
+    <div class="card card-seg p-4">
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h2 class="h6 fw-bold text-success mb-3">{{ _('Contribution & Fine Rules') }}</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label for="monthly_contribution" class="form-label fw-semibold">{{ _('Monthly Contribution (₹)') }}</label>
+            <input type="number" step="0.01" min="1" id="monthly_contribution" name="monthly_contribution" class="form-control" value="{{ settings.monthly_contribution }}" required>
+          </div>
+          <div class="col-md-4">
+            <label for="late_fine_amount" class="form-label fw-semibold">{{ _('Late Fine Amount (₹)') }}</label>
+            <input type="number" step="0.01" min="0" id="late_fine_amount" name="late_fine_amount" class="form-control" value="{{ settings.late_fine_amount }}" required>
+          </div>
+          <div class="col-md-4">
+            <label for="late_fine_after_day" class="form-label fw-semibold">{{ _('Fine Cut-off Day (1–28)') }}</label>
+            <input type="number" min="1" max="28" id="late_fine_after_day" name="late_fine_after_day" class="form-control" value="{{ settings.late_fine_after_day }}" required>
+          </div>
+          <div class="col-md-6">
+            <label for="dues_start_month" class="form-label fw-semibold">{{ _('Digital Dues Start Month') }}</label>
+            <input type="month" id="dues_start_month" name="dues_start_month" class="form-control" value="{{ settings.dues_start_month[:7] }}" required>
+            <div class="form-text">{{ _('Pending dues track from this month or member registration month, whichever is later.') }}</div>
+          </div>
+          <div class="col-md-6">
+            <label for="large_expense_threshold" class="form-label fw-semibold">{{ _('Large Expense Warning Threshold (₹)') }}</label>
+            <input type="number" step="0.01" min="1" id="large_expense_threshold" name="large_expense_threshold" class="form-control" value="{{ settings.large_expense_threshold }}" required>
+          </div>
+        </div>
+
+        <h2 class="h6 fw-bold text-success mb-3">{{ _('Security & Group Profile') }}</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label for="max_failed_login_attempts" class="form-label fw-semibold">{{ _('Max Failed Logins') }}</label>
+            <input type="number" min="3" max="20" id="max_failed_login_attempts" name="max_failed_login_attempts" class="form-control" value="{{ settings.max_failed_login_attempts }}" required>
+          </div>
+          <div class="col-md-4">
+            <label for="lockout_minutes" class="form-label fw-semibold">{{ _('Lockout Minutes') }}</label>
+            <input type="number" min="1" max="120" id="lockout_minutes" name="lockout_minutes" class="form-control" value="{{ settings.lockout_minutes }}" required>
+          </div>
+          <div class="col-md-4">
+            <label for="default_language" class="form-label fw-semibold">{{ _('Default Language') }}</label>
+            <select id="default_language" name="default_language" class="form-select">
+              <option value="en" {{ 'selected' if settings.default_language == 'en' }}>English (en)</option>
+              <option value="hi" {{ 'selected' if settings.default_language == 'hi' }}>हिंदी (hi)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="group_name" class="form-label fw-semibold">{{ _('Group Name') }}</label>
+            <input type="text" id="group_name" name="group_name" class="form-control" value="{{ settings.group_name }}" required maxlength="100">
+          </div>
+          <div class="col-md-4">
+            <label for="group_location" class="form-label fw-semibold">{{ _('Location') }}</label>
+            <input type="text" id="group_location" name="group_location" class="form-control" value="{{ settings.group_location }}" required maxlength="100">
+          </div>
+          <div class="col-md-4">
+            <label for="founded_info" class="form-label fw-semibold">{{ _('Founded Info') }}</label>
+            <input type="text" id="founded_info" name="founded_info" class="form-control" value="{{ settings.founded_info }}" required maxlength="100">
+          </div>
+        </div>
+
+        <h2 class="h6 fw-bold text-success mb-3">{{ _('UPI Online Payment Settings') }}</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label for="upi_vpa" class="form-label fw-semibold">{{ _('Official SEG UPI ID (Optional)') }}</label>
+            <input type="text" id="upi_vpa" name="upi_vpa" class="form-control" value="{{ settings.upi_vpa }}" placeholder="seggorhand@sbi" maxlength="100">
+            <div class="form-text">{{ _('Members see a dynamic UPI QR code & Pay Now button once this is set.') }}</div>
+          </div>
+          <div class="col-md-6">
+            <label for="upi_payee_name" class="form-label fw-semibold">{{ _('UPI Payee Display Name') }}</label>
+            <input type="text" id="upi_payee_name" name="upi_payee_name" class="form-control" value="{{ settings.upi_payee_name }}" maxlength="80">
+          </div>
+        </div>
+
+        <h2 class="h6 fw-bold text-seg-primary mb-3">{{ _('Official Society Logo & Interface Theme Colors') }}</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label for="logo_file" class="form-label fw-semibold">{{ _('Official SEG Logo (PNG / JPG / WEBP)') }}</label>
+            <input type="file" id="logo_file" name="logo_file" class="form-control" accept=".png,.jpg,.jpeg,.webp">
+            {% if settings.logo_filename %}
+              <div class="d-flex align-items-center gap-3 mt-2">
+                <img src="{{ url_for('public.media_file', kind='logo', filename=settings.logo_filename) }}" alt="Current Logo" class="border rounded p-1 bg-white" style="height:48px;">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="remove_logo" name="remove_logo" value="1">
+                  <label class="form-check-label small text-danger" for="remove_logo">{{ _('Remove current logo') }}</label>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <div class="row g-2">
+              <div class="col-6">
+                <label for="theme_primary" class="form-label small fw-semibold">{{ _('Primary Color') }}</label>
+                <input type="color" id="theme_primary" name="theme_primary" class="form-control form-control-color w-100" value="{{ settings.theme_primary or '#14532d' }}">
+              </div>
+              <div class="col-6">
+                <label for="theme_primary_dark" class="form-label small fw-semibold">{{ _('Dark Header / Hover') }}</label>
+                <input type="color" id="theme_primary_dark" name="theme_primary_dark" class="form-control form-control-color w-100" value="{{ settings.theme_primary_dark or '#0f3d21' }}">
+              </div>
+              <div class="col-6">
+                <label for="theme_accent" class="form-label small fw-semibold">{{ _('Accent Color') }}</label>
+                <input type="color" id="theme_accent" name="theme_accent" class="form-control form-control-color w-100" value="{{ settings.theme_accent or '#d97706' }}">
+              </div>
+              <div class="col-6">
+                <label for="theme_bg" class="form-label small fw-semibold">{{ _('Page Tint') }}</label>
+                <input type="color" id="theme_bg" name="theme_bg" class="form-control form-control-color w-100" value="{{ settings.theme_bg or '#f4f7f5' }}">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="h6 fw-bold text-seg-primary mb-3">{{ _('Public Contact Details') }}</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label for="contact_phone" class="form-label fw-semibold">{{ _('Contact Phone') }}</label>
+            <input type="text" id="contact_phone" name="contact_phone" class="form-control" value="{{ settings.contact_phone }}" maxlength="30">
+          </div>
+          <div class="col-md-4">
+            <label for="contact_email" class="form-label fw-semibold">{{ _('Contact Email') }}</label>
+            <input type="email" id="contact_email" name="contact_email" class="form-control" value="{{ settings.contact_email }}" maxlength="100">
+          </div>
+          <div class="col-md-4">
+            <label for="contact_address" class="form-label fw-semibold">{{ _('Public Address') }}</label>
+            <input type="text" id="contact_address" name="contact_address" class="form-control" value="{{ settings.contact_address }}" maxlength="100">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-seg px-4">
+          <i class="bi bi-save me-1"></i>{{ _('Save Settings') }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

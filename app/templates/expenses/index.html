@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Expenses') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Community Expenses') }}</h1>
+    <p class="text-muted mb-0">
+      {{ _('Total Active Expenses:') }} <strong>{{ summary.total_expenses|inr }}</strong> &middot;
+      {{ _('Available Balance:') }} <strong class="text-success">{{ summary.available_balance|inr }}</strong>
+    </p>
+  </div>
+  {% if is_admin %}
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('expenses.categories_view') }}" class="btn btn-outline-seg">
+        <i class="bi bi-tags me-1"></i>{{ _('Categories') }}
+      </a>
+      <a href="{{ url_for('expenses.record_view') }}" class="btn btn-seg">
+        <i class="bi bi-plus-circle me-1"></i>{{ _('Record Expense') }}
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+<form method="get" action="{{ url_for('expenses.index') }}" class="card card-seg p-3 mb-3">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small fw-semibold">{{ _('Search') }}</label>
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="{{ _('Serial, description, bill ref...') }}">
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label small fw-semibold">{{ _('Category') }}</label>
+      <select name="category_id" class="form-select">
+        <option value="">{{ _('All Categories') }}</option>
+        {% for cat in categories %}
+          <option value="{{ cat.category_id }}" {{ 'selected' if category_id == cat.category_id }}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold">{{ _('Month') }}</label>
+      <input type="month" name="month" value="{{ month_str }}" class="form-control">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold">{{ _('Status') }}</label>
+      <select name="status" class="form-select">
+        <option value="">{{ _('All') }}</option>
+        <option value="ACTIVE" {{ 'selected' if status == 'ACTIVE' }}>ACTIVE</option>
+        <option value="REVERSED" {{ 'selected' if status == 'REVERSED' }}>REVERSED</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold">{{ _('Record Type') }}</label>
+      <select name="historical" class="form-select">
+        <option value="">{{ _('All') }}</option>
+        <option value="0" {{ 'selected' if historical == '0' }}>{{ _('Live') }}</option>
+        <option value="1" {{ 'selected' if historical == '1' }}>{{ _('Historical 2022+') }}</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2 d-flex gap-1">
+      <button type="submit" class="btn btn-seg w-100">{{ _('Filter') }}</button>
+      <a href="{{ url_for('expenses.index') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-counterclockwise"></i>
+      </a>
+    </div>
+  </div>
+</form>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Serial No.') }}</th>
+          <th>{{ _('Date') }}</th>
+          <th>{{ _('Category & Purpose') }}</th>
+          <th>{{ _('Amount') }}</th>
+          <th>{{ _('Recorded / Approved') }}</th>
+          <th>{{ _('Receipt') }}</th>
+          <th>{{ _('Status') }}</th>
+          {% if is_admin %}
+            <th class="text-end">{{ _('Action') }}</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in expenses %}
+          <tr class="{{ 'table-secondary opacity-75' if e.status == 'REVERSED' }}">
+            <td class="fw-semibold">{{ e.serial_no }}</td>
+            <td>{{ e.expense_date|dmy }}</td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">{{ e.category_name }}</span>
+              {% if e.is_historical %}<span class="badge bg-info text-dark mb-1">{{ _('Historical') }}</span>{% endif %}
+              <div class="fw-semibold">{{ e.description }}</div>
+              {% if e.beneficiary_name %}
+                <div class="small text-seg-primary">{{ _('Beneficiary:') }} {{ e.beneficiary_name }}{% if e.beneficiary_category %} ({{ e.beneficiary_category }}){% endif %}</div>
+              {% endif %}
+              {% if e.notes %}
+                <div class="small text-muted">{{ e.notes }}</div>
+              {% endif %}
+            </td>
+            <td class="fw-bold">{{ e.amount|inr }}</td>
+            <td class="small">
+              <div>{{ _('By:') }} {{ e.recorded_by_name }}</div>
+              {% if e.approved_by_name %}
+                <div class="text-muted">
+                  {{ _('Approved:') }} {{ e.approved_by_name }}
+                  {% if e.self_approved_acknowledged %}
+                    <span class="badge badge-saffron ms-1">{{ _('Self-approved') }}</span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </td>
+            <td class="small">
+              {% if e.receipt_ref %}
+                <div><code>{{ e.receipt_ref }}</code></div>
+              {% endif %}
+              {% if e.receipt_file %}
+                <a href="{{ url_for('expenses.download_receipt_file', expense_id=e.expense_id) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-seg mt-1">
+                  <i class="bi bi-file-earmark-text me-1"></i>{{ _('View File') }}
+                </a>
+              {% elif not e.receipt_ref %}
+                —
+              {% endif %}
+            </td>
+            <td>
+              {% if e.status == 'ACTIVE' %}
+                <span class="badge bg-success">ACTIVE</span>
+              {% else %}
+                <span class="badge bg-danger">REVERSED</span>
+                {% if e.reversal_reason %}
+                  <div class="small text-muted">{{ e.reversal_reason }}</div>
+                {% endif %}
+              {% endif %}
+            </td>
+            {% if is_admin %}
+              <td class="text-end">
+                {% if e.status == 'ACTIVE' %}
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#reverseModal"
+                    data-reverse-url="{{ url_for('expenses.reverse_view', expense_id=e.expense_id) }}"
+                    data-reverse-label="{{ e.serial_no }} — {{ e.description }} ({{ e.amount|inr }})"
+                  >
+                    {{ _('Reverse') }}
+                  </button>
+                {% else %}
+                  <span class="text-muted small">—</span>
+                {% endif %}
+              </td>
+            {% endif %}
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="{{ 8 if is_admin else 7 }}" class="text-center text-muted py-4">
+              {{ _('No expenses recorded yet.') }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if is_admin %}
+  {% include "expenses/_reverse_modal.html" %}
+{% endif %}
+{% endblock %}

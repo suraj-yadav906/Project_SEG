@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Contact Inquiries') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 fw-bold mb-0">{{ _('Contact Us Inquiries') }}</h1>
+</div>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Sender') }}</th>
+          <th>{{ _('Subject & Message') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Update') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in inquiries %}
+          <tr>
+            <td class="small">
+              <div class="fw-bold">{{ i.sender_name }}</div>
+              {% if i.phone %}<div>{{ i.phone }}</div>{% endif %}
+              {% if i.email %}<div>{{ i.email }}</div>{% endif %}
+              <div class="text-muted">{{ i.created_at.strftime('%d-%m-%Y %H:%M') }}</div>
+            </td>
+            <td>
+              <div class="fw-semibold">{{ i.subject }}</div>
+              <div class="small text-muted">{{ i.message }}</div>
+            </td>
+            <td><span class="badge {{ 'badge-saffron' if i.status == 'NEW' else ('bg-info text-dark' if i.status == 'REVIEWED' else 'bg-success') }}">{{ i.status }}</span></td>
+            <td class="text-end" style="min-width:250px;">
+              <form method="post" class="d-flex gap-1 justify-content-end">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="inquiry_id" value="{{ i.inquiry_id }}">
+                <select name="status" class="form-select form-select-sm" style="width:auto;">
+                  {% for st in ('NEW', 'REVIEWED', 'RESOLVED') %}
+                    <option value="{{ st }}" {{ 'selected' if i.status == st }}>{{ st }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-sm btn-seg">{{ _('Save') }}</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="text-center text-muted py-4">{{ _('No contact inquiries yet.') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

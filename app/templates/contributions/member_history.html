@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ member.member_code }} — {{ _('Payment History') }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ member.full_name }} ({{ member.member_code }})</h1>
+    <p class="text-muted mb-0">
+      {{ _('Ward:') }} {{ member.area_or_ward or '—' }} &middot;
+      {{ _('Joined:') }} {{ member.registration_date|dmy }} &middot;
+      <span class="badge {{ 'bg-success' if member.status == 'ACTIVE' else 'bg-secondary' }}">{{ member.status }}</span>
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    {% if session.get('role') == 'ADMIN' and member.status == 'ACTIVE' %}
+      <a href="{{ url_for('contributions.record_payment', member_id=member.member_id) }}" class="btn btn-seg">
+        <i class="bi bi-plus-circle me-1"></i>{{ _('Record Payment') }}
+      </a>
+    {% endif %}
+    <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">
+      {{ _('Back') }}
+    </a>
+  </div>
+</div>
+
+<div class="card card-seg p-3 p-md-4 mb-3">
+  <h2 class="h5 fw-bold mb-2">{{ _('Pending Dues Summary') }}</h2>
+  {% if member.status != 'ACTIVE' %}
+    <p class="text-muted mb-0">{{ _('This member is marked INACTIVE and does not accrue new monthly dues.') }}</p>
+  {% elif dues.pending_count > 0 %}
+    <p class="text-danger fw-semibold mb-2">
+      {{ _('%(cnt)s month(s) pending — Total %(amt)s', cnt=dues.pending_count, amt=dues.pending_amount|inr) }}
+    </p>
+    <div class="d-flex flex-wrap gap-1">
+      {% for mth in dues.pending_months %}
+        <span class="badge badge-saffron">{{ mth|month_label }}</span>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-success fw-semibold mb-0">
+      <i class="bi bi-check-circle-fill me-1"></i>{{ _('No pending dues.') }}
+    </p>
+  {% endif %}
+</div>
+
+<div class="card card-seg overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Month') }}</th>
+          <th>{{ _('Contribution') }}</th>
+          <th>{{ _('Fine') }}</th>
+          <th>{{ _('Paid On') }}</th>
+          <th>{{ _('Method / Ref') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in history %}
+          <tr class="{{ 'table-secondary opacity-75' if c.status == 'REVERSED' }}">
+            <td class="fw-semibold">{{ c.for_month|month_label }}</td>
+            <td>{{ c.amount|inr }}</td>
+            <td>{{ c.fine_amount|inr if c.fine_amount > 0 else '—' }}</td>
+            <td>{{ c.payment_date|dmy }}</td>
+            <td>
+              {{ c.payment_method }}
+              {% if c.reference_id %}<div class="small text-muted">{{ c.reference_id }}</div>{% endif %}
+            </td>
+            <td>
+              <span class="badge {{ 'bg-success' if c.status == 'PAID' else 'bg-danger' }}">{{ c.status }}</span>
+              {% if c.reversal_reason %}
+                <div class="small text-muted">{{ c.reversal_reason }}</div>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-1">
+                <a href="{{ url_for('contributions.receipt', contribution_id=c.contribution_id) }}" class="btn btn-sm btn-outline-seg">
+                  {{ _('Receipt') }}
+                </a>
+                {% if session.get('role') == 'ADMIN' and c.status == 'PAID' %}
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#reverseModal"
+                    data-reverse-url="{{ url_for('contributions.reverse_view', contribution_id=c.contribution_id) }}"
+                    data-reverse-label="{{ member.member_code }} — {{ c.for_month|month_label }}"
+                  >
+                    {{ _('Reverse') }}
+                  </button>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="text-center text-muted py-4">{{ _('No payment history yet.') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if session.get('role') == 'ADMIN' %}
+  {% include "contributions/_reverse_modal.html" %}
+{% endif %}
+{% endblock %}

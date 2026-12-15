@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ _('External Donations') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card card-seg p-4 h-100">
+      <span class="badge badge-saffron align-self-start mb-2">{{ _('Non-Member Support') }}</span>
+      <h1 class="h3 fw-bold mb-2">{{ _('Support SEG Social Work') }}</h1>
+      <p class="text-muted">
+        {{ _('Social workers, organizations, civic/political groups, and well-wishers outside SEG can contribute directly to our welfare initiatives.') }}
+      </p>
+      <div class="alert alert-light border small">
+        <i class="bi bi-info-circle-fill text-seg-primary me-1"></i>
+        {{ _('External donor records are maintained separately from registered member ₹50 monthly dues. Donating externally does not create a registered member account.') }}
+      </div>
+
+      {% if settings.upi_vpa %}
+        <div class="border rounded p-3 bg-light text-center mt-2">
+          <div class="small text-muted mb-1">{{ _('Official SEG UPI ID') }}</div>
+          <code class="fs-5 fw-bold text-dark">{{ settings.upi_vpa }}</code>
+          <div class="small text-muted mt-1">{{ settings.upi_payee_name }}</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card card-seg p-4">
+      <h2 class="h5 fw-bold mb-3">{{ _('Submit External Donation Details') }}</h2>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Donor Name') }} *</label>
+            <input type="text" name="donor_name" class="form-control" value="{{ form_data.donor_name }}" required maxlength="120">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Donor Category') }} *</label>
+            <select name="donor_type" class="form-select" required>
+              {% for code, lbl in donor_types %}
+                <option value="{{ code }}" {{ 'selected' if form_data.donor_type == code }}>{{ lbl }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Organization / Group (Optional)') }}</label>
+            <input type="text" name="organization_name" class="form-control" value="{{ form_data.organization_name }}" maxlength="150">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Phone / Mobile (Optional)') }}</label>
+            <input type="text" name="phone" class="form-control" value="{{ form_data.phone }}" maxlength="20">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Email (Optional)') }}</label>
+            <input type="email" name="email" class="form-control" value="{{ form_data.email }}" maxlength="120">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Donation Amount (₹)') }} *</label>
+            <input type="number" step="0.01" min="1" name="amount" class="form-control" value="{{ form_data.amount }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Donation Date') }} *</label>
+            <input type="date" name="donation_date" class="form-control" value="{{ form_data.donation_date }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Payment Method') }} *</label>
+            <select name="payment_method" class="form-select" required>
+              <option value="UPI" {{ 'selected' if form_data.payment_method == 'UPI' }}>UPI</option>
+              <option value="BANK_TRANSFER" {{ 'selected' if form_data.payment_method == 'BANK_TRANSFER' }}>BANK_TRANSFER</option>
+              <option value="CASH" {{ 'selected' if form_data.payment_method == 'CASH' }}>CASH</option>
+              <option value="CHEQUE" {{ 'selected' if form_data.payment_method == 'CHEQUE' }}>CHEQUE</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Transaction Reference / UTR') }}</label>
+            <input type="text" name="reference_id" class="form-control" value="{{ form_data.reference_id }}" maxlength="60" placeholder="{{ _('Required for UPI/Bank/Cheque') }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Donation Purpose / Cause') }} *</label>
+            <input type="text" name="purpose" class="form-control" value="{{ form_data.purpose }}" required maxlength="150" placeholder="{{ _('e.g., Medical relief, Orphan support') }}">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">{{ _('Address / Remarks (Optional)') }}</label>
+            <input type="text" name="remarks" class="form-control" value="{{ form_data.remarks }}" maxlength="250">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-seg mt-4 px-4">
+          <i class="bi bi-heart-fill me-1"></i>{{ _('Submit Donation Record') }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

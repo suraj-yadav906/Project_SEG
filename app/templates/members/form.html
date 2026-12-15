@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Register Member') if mode == 'create' else _('Edit Member') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 fw-bold mb-0">
+        {{ _('Register New Member') if mode == 'create' else _('Edit Member') }}
+      </h1>
+      <a href="{{ url_for('members.list_members') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>{{ _('Back to Members') }}
+      </a>
+    </div>
+
+    <div class="card card-seg p-4">
+      <div class="alert alert-light border mb-3">
+        <strong>{{ _('Member ID:') }}</strong>
+        <span class="badge bg-success fs-6 ms-1">{{ next_code }}</span>
+        {% if mode == 'create' %}
+          <small class="text-muted ms-2">{{ _('(Auto-assigned on save, along with a temporary login password)') }}</small>
+        {% endif %}
+      </div>
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="full_name" class="form-label fw-semibold">{{ _('Full Name') }} *</label>
+            <input type="text" class="form-control" id="full_name" name="full_name" value="{{ form_data.full_name }}" required maxlength="100">
+          </div>
+
+          <div class="col-md-6">
+            <label for="fathers_name" class="form-label fw-semibold">{{ _("Father's Name") }} *</label>
+            <input type="text" class="form-control" id="fathers_name" name="fathers_name" value="{{ form_data.fathers_name }}" required maxlength="100">
+          </div>
+
+          <div class="col-md-6">
+            <label for="phone" class="form-label fw-semibold">{{ _('Mobile Number (Optional)') }}</label>
+            <input type="tel" class="form-control" id="phone" name="phone" value="{{ form_data.phone }}" placeholder="9876543210" maxlength="15">
+            <div class="form-text">{{ _('10-digit mobile number if available.') }}</div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="area_or_ward" class="form-label fw-semibold">{{ _('Ward / Tola (Optional)') }}</label>
+            <input type="text" class="form-control" id="area_or_ward" name="area_or_ward" value="{{ form_data.area_or_ward }}" placeholder="Ward 1" maxlength="50">
+          </div>
+
+          <div class="col-12">
+            <label for="address" class="form-label fw-semibold">{{ _('Address (Optional)') }}</label>
+            <input type="text" class="form-control" id="address" name="address" value="{{ form_data.address }}" maxlength="255">
+          </div>
+
+          <div class="col-md-6">
+            <label for="registration_date" class="form-label fw-semibold">{{ _('Registration Date') }} *</label>
+            <input type="date" class="form-control" id="registration_date" name="registration_date" value="{{ form_data.registration_date }}" required>
+          </div>
+
+          {% if mode == 'create' %}
+            <div class="col-md-6">
+              <label for="role" class="form-label fw-semibold">{{ _('Portal Role') }}</label>
+              <select class="form-select" id="role" name="role">
+                <option value="MEMBER" {{ 'selected' if form_data.role == 'MEMBER' }}>MEMBER</option>
+                <option value="ADMIN" {{ 'selected' if form_data.role == 'ADMIN' }}>ADMIN</option>
+              </select>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+          <button type="submit" class="btn btn-seg px-4">
+            {{ _('Register Member') if mode == 'create' else _('Save Changes') }}
+          </button>
+          <a href="{{ url_for('members.list_members') }}" class="btn btn-outline-secondary">
+            {{ _('Cancel') }}
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

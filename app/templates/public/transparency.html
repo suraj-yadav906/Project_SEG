@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Financial Transparency') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1">{{ _('Public Financial Transparency') }}</h1>
+  <p class="text-muted mb-0">
+    {{ _('Aggregate financial totals of') }} {{ app_settings.group_name }}.
+    {{ _('Private member details are kept protected; only verified totals are shown publicly.') }}
+  </p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="card card-seg p-3 stat-card h-100">
+      <div class="small text-muted">{{ _('Member Contributions + Fines') }}</div>
+      <div class="h4 fw-bold mb-0">{{ (summary.total_contributions + summary.total_fines)|inr }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card card-seg p-3 stat-card-accent h-100">
+      <div class="small text-muted">{{ _('External & Other Income') }}</div>
+      <div class="h4 fw-bold mb-0">{{ (summary.total_external_donations + summary.total_other_income)|inr }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card card-seg p-3 stat-card-danger h-100">
+      <div class="small text-muted">{{ _('Total Expenses') }}</div>
+      <div class="h4 fw-bold text-danger mb-0">{{ summary.total_expenses|inr }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card card-seg p-3 stat-card h-100">
+      <div class="small text-muted">{{ _('Available Balance') }}</div>
+      <div class="h4 fw-bold text-success mb-0">{{ summary.available_balance|inr }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-seg overflow-hidden h-100">
+      <div class="card-header bg-white fw-bold">{{ _('Category-wise Expenditure') }}</div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr><th>{{ _('Category') }}</th><th>{{ _('Count') }}</th><th class="text-end">{{ _('Amount Spent') }}</th></tr>
+          </thead>
+          <tbody>
+            {% for c in category_rows %}
+              <tr>
+                <td>{{ c.category_name }}</td>
+                <td>{{ c.expense_count }}</td>
+                <td class="text-end fw-semibold">{{ c.total_spent|inr }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="3" class="text-center text-muted py-4">{{ _('No recorded expenses yet.') }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card card-seg overflow-hidden h-100">
+      <div class="card-header bg-white fw-bold">{{ _('Year-wise Summary') }}</div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr><th>{{ _('Year') }}</th><th>{{ _('Contributions') }}</th><th>{{ _('Donations') }}</th><th>{{ _('Expenses') }}</th></tr>
+          </thead>
+          <tbody>
+            {% for y in yearly_rows %}
+              <tr>
+                <td class="fw-bold">{{ y.year }}</td>
+                <td>{{ (y.contributions + y.fines)|inr }}</td>
+                <td>{{ (y.external_donations + y.other_income)|inr }}</td>
+                <td class="text-danger">{{ y.expenses|inr }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="4" class="text-center text-muted py-4">{{ _('No verified yearly records yet.') }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

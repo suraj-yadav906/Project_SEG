@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Expense Categories') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 fw-bold mb-0">{{ _('Expense Categories') }}</h1>
+      <a href="{{ url_for('expenses.index') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>{{ _('Back to Expenses') }}
+      </a>
+    </div>
+
+    <div class="card card-seg p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">{{ _('Add New Category') }}</h2>
+      <form method="post" class="row g-2 align-items-end">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="col-md-8">
+          <label for="name" class="form-label small fw-semibold">{{ _('Category Name') }}</label>
+          <input type="text" id="name" name="name" class="form-control" maxlength="80" required placeholder="{{ _('e.g., Village Drinking Water Repair') }}">
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-seg w-100">{{ _('Add Category') }}</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card card-seg overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>{{ _('Category') }}</th>
+              <th>{{ _('Status') }}</th>
+              <th class="text-end">{{ _('Action') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cat in categories %}
+              <tr>
+                <td class="fw-semibold">{{ cat.name }}</td>
+                <td>
+                  <span class="badge {{ 'bg-success' if cat.is_active else 'bg-secondary' }}">
+                    {{ _('ACTIVE') if cat.is_active else _('INACTIVE') }}
+                  </span>
+                </td>
+                <td class="text-end">
+                  <form method="post" action="{{ url_for('expenses.toggle_category_view', category_id=cat.category_id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm {{ 'btn-outline-danger' if cat.is_active else 'btn-outline-success' }}">
+                      {{ _('Disable') if cat.is_active else _('Enable') }}
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

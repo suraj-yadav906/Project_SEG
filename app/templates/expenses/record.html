@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Record Expense') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 fw-bold mb-0">{{ _('Record Community Expense') }}</h1>
+      <a href="{{ url_for('expenses.index') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>{{ _('Back') }}
+      </a>
+    </div>
+
+    <div class="card card-seg p-4">
+      <div class="alert alert-light border d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <strong>{{ _('Next Serial No:') }}</strong>
+          <span class="badge bg-success ms-1">{{ next_serial }}</span>
+        </div>
+        <div>
+          {{ _('Available Balance:') }}
+          <strong class="text-success">{{ summary.available_balance|inr }}</strong>
+        </div>
+      </div>
+
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="description" class="form-label fw-semibold">{{ _('Description / Purpose') }} *</label>
+            <input type="text" id="description" name="description" class="form-control" value="{{ form_data.description }}" required maxlength="255" placeholder="{{ _('e.g., Urgent medical support for village family') }}">
+          </div>
+
+          <div class="col-md-4">
+            <label for="amount" class="form-label fw-semibold">{{ _('Amount (₹)') }} *</label>
+            <input type="number" step="0.01" min="1" id="amount" name="amount" class="form-control" value="{{ form_data.amount }}" required>
+          </div>
+
+          <div class="col-md-4">
+            <label for="expense_date" class="form-label fw-semibold">{{ _('Expense Date') }} *</label>
+            <input type="date" id="expense_date" name="expense_date" class="form-control" value="{{ form_data.expense_date }}" required>
+          </div>
+
+          <div class="col-md-4">
+            <label for="category_id" class="form-label fw-semibold">{{ _('Category') }} *</label>
+            <select id="category_id" name="category_id" class="form-select" required>
+              <option value="">{{ _('-- Select Category --') }}</option>
+              {% for cat in categories %}
+                <option value="{{ cat.category_id }}" {{ 'selected' if form_data.category_id|string == cat.category_id|string }}>
+                  {{ cat.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label for="beneficiary_name" class="form-label fw-semibold">{{ _('Recipient / Beneficiary Name (Optional)') }}</label>
+            <input type="text" id="beneficiary_name" name="beneficiary_name" class="form-control" value="{{ form_data.beneficiary_name }}" maxlength="120" placeholder="{{ _('Person or family receiving support') }}">
+          </div>
+
+          <div class="col-md-6">
+            <label for="beneficiary_category" class="form-label fw-semibold">{{ _('Beneficiary Category (Optional)') }}</label>
+            <select id="beneficiary_category" name="beneficiary_category" class="form-select">
+              <option value="">{{ _('-- Optional --') }}</option>
+              {% for bcat in ('Registered Member', 'Non-Member / Community Family', 'Orphan / Child Support', 'Girl Marriage Support', 'Medical Patient', 'Student / Education', 'Administrative / Event') %}
+                <option value="{{ bcat }}" {{ 'selected' if form_data.beneficiary_category == bcat }}>{{ bcat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label for="approved_by" class="form-label fw-semibold">{{ _('Approved By (Admin)') }} *</label>
+            <select id="approved_by" name="approved_by" class="form-select" required>
+              {% for a in approvers %}
+                <option value="{{ a.user_id }}" {{ 'selected' if form_data.approved_by|string == a.user_id|string }}>
+                  {{ a.member_code }} — {{ a.full_name }}
+                </option>
+              {% endfor %}
+            </select>
+            <div class="form-text">
+              {{ _('Expenses of %(amt)s or more self-approved trigger a warning.', amt=threshold|inr) }}
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="receipt_ref" class="form-label fw-semibold">{{ _('Bill / Receipt Reference (Optional)') }}</label>
+            <input type="text" id="receipt_ref" name="receipt_ref" class="form-control" value="{{ form_data.receipt_ref }}" maxlength="100" placeholder="BILL-2026-001">
+          </div>
+
+          <div class="col-12">
+            <label for="receipt_file" class="form-label fw-semibold">{{ _('Upload Bill / Receipt Photo or PDF (Optional)') }}</label>
+            <input type="file" id="receipt_file" name="receipt_file" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
+            <div class="form-text">{{ _('Allowed: JPG, PNG, PDF up to 5 MB. Stored securely outside the web root.') }}</div>
+          </div>
+
+          <div class="col-12">
+            <label for="notes" class="form-label fw-semibold">{{ _('Notes (Optional)') }}</label>
+            <textarea id="notes" name="notes" class="form-control" rows="2">{{ form_data.notes }}</textarea>
+          </div>
+
+          <div class="col-12">
+            <div class="border rounded p-3 bg-light">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="is_historical" name="is_historical" value="1" {{ 'checked' if form_data.is_historical }}>
+                <label class="form-check-label fw-semibold" for="is_historical">
+                  {{ _('Verified Historical Expense (2022 onwards backlog with supporting bill/info)') }}
+                </label>
+              </div>
+              <input type="text" name="historical_source" class="form-control mt-2" value="{{ form_data.historical_source }}" maxlength="150" placeholder="{{ _('Supporting bill / register source (required if historical)') }}">
+            </div>
+          </div>
+        </div>
+
+        {% if needs_warning %}
+          <div class="alert alert-warning border-2 mt-3">
+            <div class="fw-bold mb-1">
+              <i class="bi bi-exclamation-triangle-fill me-1"></i>
+              {{ _('Large Expense Self-Approval Warning') }}
+            </div>
+            <p class="small mb-2">
+              {{ _('You are recording and approving your own expense of %(amt)s or more. Ideally, another SEG Admin should approve large expenses. If you still want to proceed, tick the box below and click Save again.', amt=threshold|inr) }}
+            </p>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="acknowledge_self_approval" name="acknowledge_self_approval" value="1">
+              <label class="form-check-label fw-semibold" for="acknowledge_self_approval">
+                {{ _('I acknowledge this large expense self-approval and confirm it is genuine.') }}
+              </label>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="mt-4 d-flex gap-2">
+          <button type="submit" class="btn btn-seg px-4">
+            <i class="bi bi-check2-circle me-1"></i>{{ _('Save Expense') }}
+          </button>
+          <a href="{{ url_for('expenses.index') }}" class="btn btn-outline-secondary">{{ _('Cancel') }}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

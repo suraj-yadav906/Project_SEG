@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ tx.tx_code }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+  <h1 class="h3 fw-bold mb-0">{{ _('Multi-Member Payment Receipt:') }} {{ tx.tx_code }}</h1>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-seg" data-print-btn="true"><i class="bi bi-printer me-1"></i>{{ _('Print') }}</button>
+    <a href="{{ url_for('contributions.index') }}" class="btn btn-outline-secondary">{{ _('Back') }}</a>
+  </div>
+</div>
+
+<div class="card card-seg p-4 mb-4">
+  <div class="row g-3 mb-3">
+    <div class="col-md-4"><strong>{{ _('Payer Name:') }}</strong> {{ tx.payer_name }}</div>
+    <div class="col-md-4"><strong>{{ _('Payment Date:') }}</strong> {{ tx.payment_date|dmy }}</div>
+    <div class="col-md-4"><strong>{{ _('Total Paid:') }}</strong> <span class="fs-5 fw-bold text-success">{{ tx.total_amount|inr }}</span></div>
+    <div class="col-md-4"><strong>{{ _('Method:') }}</strong> {{ tx.payment_method }}</div>
+    <div class="col-md-4"><strong>{{ _('Reference ID:') }}</strong> <code>{{ tx.reference_id or '-' }}</code></div>
+    <div class="col-md-4"><strong>{{ _('Status:') }}</strong> <span class="badge {{ 'bg-success' if tx.status == 'COMPLETED' else 'bg-danger' }}">{{ tx.status }}</span></div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{{ _('Member ID') }}</th>
+          <th>{{ _('Member Name') }}</th>
+          <th>{{ _('For Month') }}</th>
+          <th>{{ _('Allocated Amount') }}</th>
+          <th>{{ _('Late Fine') }}</th>
+          <th>{{ _('Individual Receipt') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in tx.allocations %}
+          <tr>
+            <td class="fw-semibold">{{ a.member_code }}</td>
+            <td>{{ a.full_name }}</td>
+            <td>{{ a.for_month|month_label }}</td>
+            <td>{{ a.allocated_amount|inr }}</td>
+            <td>{{ a.fine_amount|inr }}</td>
+            <td class="no-print">
+              <a href="{{ url_for('contributions.receipt', contribution_id=a.contribution_id) }}" class="btn btn-sm btn-outline-seg">{{ _('Receipt') }}</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_admin and tx.status == 'COMPLETED' %}
+    <form method="post" action="{{ url_for('contributions.reverse_transaction_view', transaction_id=tx.transaction_id) }}" class="mt-4 border-top pt-3 no-print">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-8">
+          <label class="form-label small fw-semibold text-danger">{{ _('Reverse Entire Multi-Member Transaction (Written Reason Required)') }}</label>
+          <input type="text" name="reason" class="form-control" required minlength="5" placeholder="{{ _('Reason for reversing this batch payment...') }}">
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-outline-danger w-100">{{ _('Reverse Transaction') }}</button>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

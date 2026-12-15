@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Our Activities') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1">{{ _('Social Work & Impact Gallery') }}</h1>
+  <p class="text-muted mb-0">{{ _('Verified welfare activities supported by member contributions and well-wisher donations.') }}</p>
+</div>
+
+<div class="row g-4">
+  {% for act in activities %}
+    <div class="col-md-6">
+      <div class="card card-seg h-100 overflow-hidden">
+        {% if act.photos %}
+          <div class="row g-1 bg-light">
+            {% for p in act.photos[:3] %}
+              <div class="{{ 'col-12' if act.photos|length == 1 else ('col-6' if act.photos|length == 2 else 'col-4') }}">
+                <img src="{{ url_for('public.media_file', kind='activity', filename=p.photo_file) }}" alt="{{ act.title }}" class="w-100" style="height:210px;object-fit:cover;">
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="card-body p-4">
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="badge badge-saffron">{{ act.assistance_type }}</span>
+            <span class="badge bg-light text-dark border">{{ act.beneficiary_category }}</span>
+            <span class="badge bg-light text-muted border">{{ act.activity_date|dmy }}</span>
+          </div>
+          <h2 class="h5 fw-bold mb-2">{{ act.title }}</h2>
+          <p class="text-muted mb-2" style="white-space: pre-line;">{{ act.description }}</p>
+          {% if act.amount_spent %}
+            <div class="small fw-semibold text-seg-primary">
+              {{ _('Amount Spent:') }} {{ act.amount_spent|inr }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="col-12">
+      <div class="card card-seg p-5 text-center text-muted">
+        <i class="bi bi-images fs-1 mb-2"></i>
+        <p class="mb-0">{{ _('Published social welfare activities and photographs will appear here.') }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
