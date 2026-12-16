@@ -19,6 +19,9 @@
           <span class="badge bg-warning text-dark ms-1">{{ pending_claims_count }}</span>
         {% endif %}
       </a>
+      <a href="{{ url_for('donations.historical_funds') }}" class="btn btn-outline-seg">
+        <i class="bi bi-calendar-plus me-1"></i>{{ _('Add Oct 2022+ Funds') }}
+      </a>
       <a href="{{ url_for('contributions.record_payment') }}" class="btn btn-seg">
         <i class="bi bi-cash-coin me-1"></i>{{ _('Record Contribution') }}
       </a>
@@ -269,6 +272,6 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endblock %}

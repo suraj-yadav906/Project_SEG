@@ -127,3 +127,34 @@ def test_open_redirect_blocked_on_language_switch(client):
     )
     assert resp.status_code == 302
     assert "evil.example.com" not in resp.headers["Location"]
+
+
+def test_cloud_mysql_ssl_and_vercel_config(monkeypatch, tmp_path):
+    import json
+    import os
+    from app.db import build_ssl_options
+    from config import _resolve_writable_dir
+
+    # 1. Default local MySQL disables SSL
+    assert build_ssl_options({"MYSQL_SSL_ENABLED": False}) is None
+
+    # 2. Cloud MySQL with MYSQL_SSL_ENABLED=True returns empty dict (TLS required)
+    assert build_ssl_options({"MYSQL_SSL_ENABLED": True}) == {}
+
+    # 3. Inline PEM certificate (Vercel env var) writes a readable CA file
+    import tempfile
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    opts = build_ssl_options({"MYSQL_SSL_CA_PEM": "line1\\nline2"})
+    assert "ca" in opts and os.path.isfile(opts["ca"])
+    with open(opts["ca"], "r", encoding="utf-8") as fh:
+        assert fh.read() == "line1\nline2"
+
+    # 4. Vercel writable dirs resolve under /tmp and vercel.json routes to /api/index
+    import config
+    monkeypatch.setattr(config, "IS_VERCEL", True)
+    resolved = config._resolve_writable_dir("UPLOAD_FOLDER", "uploads", "seg_uploads")
+    assert "seg_uploads" in resolved and resolved.replace("\\", "/").endswith("/tmp/seg_uploads")
+
+    with open(os.path.join(config.BASE_DIR, "vercel.json"), "r", encoding="utf-8") as fh:
+        vcfg = json.load(fh)
+    assert "wsgi.py" in vcfg["functions"]

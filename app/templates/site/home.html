@@ -37,42 +37,15 @@
           <i class="bi bi-shield-check me-2"></i>{{ _('Our Core Promise') }}
         </h2>
         <ul class="list-unstyled mb-3 d-grid gap-2">
-          <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('₹%(amt)s monthly contribution per member', amt=app_settings.monthly_contribution) }}</li>
-          <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('100%% transparent digital ledger') }}</li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('Regular monthly contributions from members') }}</li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('100%% transparent member-only digital ledger') }}</li>
           <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('Separate tracking for external donors') }}</li>
           <li><i class="bi bi-check-circle-fill text-success me-2"></i>{{ _('Urgent help for families in need') }}</li>
         </ul>
-        <a href="{{ url_for('public.transparency') }}" class="btn btn-outline-seg btn-sm w-100">
-          {{ _('View Public Financial Summary') }}
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-seg btn-sm w-100">
+          {{ _('Member Login to View Funds & Records') }}
         </a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="row g-3 mb-4">
-  <div class="col-6 col-md-3">
-    <div class="card card-seg p-3 stat-card h-100">
-      <div class="small text-muted">{{ _('Member Contributions') }}</div>
-      <div class="h5 fw-bold mb-0">{{ summary.total_contributions|inr }}</div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="card card-seg p-3 stat-card-accent h-100">
-      <div class="small text-muted">{{ _('External Donations') }}</div>
-      <div class="h5 fw-bold mb-0">{{ summary.total_external_donations|inr }}</div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="card card-seg p-3 stat-card-danger h-100">
-      <div class="small text-muted">{{ _('Total Social Expenses') }}</div>
-      <div class="h5 fw-bold mb-0">{{ summary.total_expenses|inr }}</div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="card card-seg p-3 stat-card h-100">
-      <div class="small text-muted">{{ _('Available Fund Balance') }}</div>
-      <div class="h5 fw-bold text-success mb-0">{{ summary.available_balance|inr }}</div>
     </div>
   </div>
 </section>

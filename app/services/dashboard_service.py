@@ -42,43 +42,45 @@ def get_member_counts():
 
 
 def get_chart_datasets():
-    """Build monthly collection, expense by category, and balance trend datasets."""
-    contrib_rows = query_all(
-        "SELECT for_month, amount_collected FROM v_monthly_collection ORDER BY for_month ASC"
-    )
-    fine_rows = query_all(
-        "SELECT for_month, fines_collected FROM v_monthly_fines ORDER BY for_month ASC"
-    )
-    exp_month_rows = query_all(
-        "SELECT expense_month, total_spent FROM v_monthly_expenses ORDER BY expense_month ASC"
+    """Build monthly collection, expense by category, and balance trend datasets in 2 queries."""
+    monthly_rows = query_all(
+        """
+        SELECT 'contrib' AS kind, for_month AS ym, amount_collected AS amt FROM v_monthly_collection
+        UNION ALL
+        SELECT 'fine' AS kind, for_month AS ym, fines_collected AS amt FROM v_monthly_fines
+        UNION ALL
+        SELECT 'expense' AS kind, expense_month AS ym, total_spent AS amt FROM v_monthly_expenses
+        UNION ALL
+        SELECT 'ext' AS kind, DATE_FORMAT(donation_date, '%%Y-%%m-01') AS ym, SUM(amount) AS amt
+        FROM external_donations
+        WHERE status = 'VERIFIED'
+        GROUP BY DATE_FORMAT(donation_date, '%%Y-%%m-01')
+        UNION ALL
+        SELECT 'inc' AS kind, DATE_FORMAT(payment_date, '%%Y-%%m-01') AS ym, SUM(amount) AS amt
+        FROM income_records
+        WHERE status = 'ACTIVE' AND external_donation_id IS NULL
+        GROUP BY DATE_FORMAT(payment_date, '%%Y-%%m-01')
+        """
     )
     exp_cat_rows = query_all(
         "SELECT category_name, total_spent FROM v_expense_by_category ORDER BY total_spent DESC, category_name ASC"
     )
-    ext_rows = query_all(
-        """
-        SELECT DATE_FORMAT(donation_date, '%%Y-%%m-01') AS d_month, SUM(amount) AS total_ext
-        FROM external_donations
-        WHERE status = 'VERIFIED'
-        GROUP BY DATE_FORMAT(donation_date, '%%Y-%%m-01')
-        ORDER BY d_month ASC
-        """
-    )
-    inc_rows = query_all(
-        """
-        SELECT DATE_FORMAT(payment_date, '%%Y-%%m-01') AS i_month, SUM(amount) AS total_inc
-        FROM income_records
-        WHERE status = 'ACTIVE' AND external_donation_id IS NULL
-        GROUP BY DATE_FORMAT(payment_date, '%%Y-%%m-01')
-        ORDER BY i_month ASC
-        """
-    )
 
-    contrib_map = {_month_key(r["for_month"]): float(r["amount_collected"]) for r in contrib_rows}
-    fine_map = {_month_key(r["for_month"]): float(r["fines_collected"]) for r in fine_rows}
-    exp_map = {_month_key(r["expense_month"]): float(r["total_spent"]) for r in exp_month_rows}
-    ext_map = {_month_key(r["d_month"]): float(r["total_ext"]) for r in ext_rows}
-    inc_map = {_month_key(r["i_month"]): float(r["total_inc"]) for r in inc_rows}
+    contrib_map = {}
+    fine_map = {}
+    exp_map = {}
+    ext_map = {}
+    inc_map = {}
+    target_maps = {
+        "contrib": contrib_map,
+        "fine": fine_map,
+        "expense": exp_map,
+        "ext": ext_map,
+        "inc": inc_map,
+    }
+    for r in monthly_rows:
+        mkey = _month_key(r["ym"])
+        target_maps[r["kind"]][mkey] = float(r["amt"] or 0)
 
     all_months = sorted(
         set(contrib_map.keys()) | set(fine_map.keys()) | set(exp_map.keys()) | set(ext_map.keys()) | set(inc_map.keys())

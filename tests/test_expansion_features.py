@@ -16,13 +16,21 @@ VALID_PNG = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x0
 
 
 def test_public_pages_navigation_and_separate_admin_login(client):
-    for path in ("/", "/about", "/team", "/activities", "/donations", "/transparency", "/contact", "/auth/first-login-guide"):
+    for path in ("/", "/about", "/team", "/activities", "/donations", "/contact", "/auth/first-login-guide"):
         r = client.get(path)
         assert r.status_code == 200, f"Failed GET {path}"
 
     home = client.get("/")
     assert b"ms-auto" in home.data
     assert b"/auth/admin-login" in home.data
+    # Funds must NOT be shown publicly
+    assert b"Available Fund Balance" not in home.data
+    assert b"175.00" not in home.data
+
+    # /transparency must require member login
+    r_tr_anon = client.get("/transparency", follow_redirects=False)
+    assert r_tr_anon.status_code == 302
+    assert "/auth/login" in r_tr_anon.headers["Location"]
 
     # Non-admin member cannot sign in through separate Admin Login
     r_adm = client.get("/auth/admin-login")
@@ -36,6 +44,12 @@ def test_public_pages_navigation_and_separate_admin_login(client):
         follow_redirects=True,
     )
     assert b"restricted to authorized SEG Administrators" in r_fail.data
+
+    # Once a registered member logs in, /transparency shows funds
+    login_member(client)
+    r_tr_mem = client.get("/transparency")
+    assert r_tr_mem.status_code == 200
+    assert b"Available Balance" in r_tr_mem.data
 
 
 def test_logo_upload_theme_colors_and_media_isolation(client):
@@ -387,3 +401,71 @@ def test_external_donations_income_cms_excel_pdf_and_backup(client, app, db_cfg,
         assert err is None
         assert res["onedrive_synced"] is True
         assert os.path.isfile(os.path.join(onedrive_bk, res["sql_file"]))
+
+
+def test_oct_2022_historical_funds_and_fresh_financial_reset(client, app, db_cfg):
+    login_admin(client)
+
+    # 1. Add direct lump-sum historical funds from Oct 2022 onwards (+15,000 -> 15,175.00)
+    r_hf = client.get("/finance/historical-funds")
+    assert r_hf.status_code == 200
+    r_lump = client.post(
+        "/finance/historical-funds",
+        data={
+            "csrf_token": extract_csrf(r_hf.data),
+            "action": "lump_sum",
+            "fund_type": "SPECIAL_CONTRIBUTION",
+            "contributor_name": "Oct 2022-2025 Register Collection",
+            "amount": "15000",
+            "payment_date": "2022-10-15",
+            "payment_method": "CASH",
+            "historical_source": "Village Physical Register Vol 1",
+            "remarks": "Verified collection from Oct 2022",
+        },
+        follow_redirects=True,
+    )
+    assert b"Added historical fund" in r_lump.data
+    with app.app_context():
+        assert get_financial_summary()["available_balance"] == Decimal("15175.00")
+
+    # 2. Add Oct 2022 - Dec 2022 (3 months = Rs 150, 0 fine) for SEG-0002
+    r_rng = client.post(
+        "/finance/historical-funds",
+        data={
+            "csrf_token": extract_csrf(r_lump.data),
+            "action": "member_range",
+            "member_id": "2",
+            "from_month": "2022-10",
+            "to_month": "2022-12",
+            "payment_date": "2022-12-31",
+            "payment_method": "CASH",
+            "historical_source": "2022 Member Register",
+        },
+        follow_redirects=True,
+    )
+    assert b"Recorded 3 historical month(s)" in r_rng.data
+    with app.app_context():
+        assert get_financial_summary()["available_balance"] == Decimal("15325.00")
+
+    # 3. Fresh reset via reset_financial_tables clears all funds to 0.00 while keeping members & triggers
+    conn = pymysql.connect(
+        host=db_cfg["host"],
+        port=db_cfg["port"],
+        user=db_cfg["admin_user"],
+        password=db_cfg["admin_pw"],
+        database=db_cfg["test_db"],
+        charset="utf8mb4",
+    )
+    try:
+        from app.services.reset_service import reset_financial_tables
+        reset_financial_tables(conn)
+        with conn.cursor() as cur:
+            with pytest.raises(pymysql.err.OperationalError):
+                cur.execute("DELETE FROM members WHERE member_id = 3")
+            conn.rollback()
+    finally:
+        conn.close()
+
+    with app.app_context():
+        assert get_financial_summary()["available_balance"] == Decimal("0.00")
+        assert query_one("SELECT COUNT(*) AS cnt FROM members")["cnt"] == 3

@@ -3,9 +3,6 @@
 import csv
 from datetime import date, datetime
 import io
-from fpdf import FPDF
-import openpyxl
-from openpyxl.styles import Alignment, Font, PatternFill
 
 from app.db import query_all
 from app.services.donation_service import list_external_donations, list_income_records
@@ -43,7 +40,10 @@ def build_csv_bytes(headers, rows):
 
 
 def build_excel_bytes(title, headers, rows, summary_items=None):
-    """Build a formatted Excel (.xlsx) workbook in memory."""
+    """Build a formatted Excel (.xlsx) workbook in memory (lazy-importing openpyxl)."""
+    import openpyxl
+    from openpyxl.styles import Alignment, Font, PatternFill
+
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Report"
@@ -97,7 +97,9 @@ def _ascii_safe(text):
 
 
 def build_pdf_bytes(title, subtitle, headers, rows, summary_items=None):
-    """Build a clean landscape A4 PDF report using fpdf2."""
+    """Build a clean landscape A4 PDF report using fpdf2 (lazy-imported)."""
+    from fpdf import FPDF
+
     pdf = FPDF(orientation="L", unit="mm", format="A4")
     pdf.set_auto_page_break(auto=True, margin=12)
     pdf.add_page()
@@ -146,42 +148,48 @@ def build_pdf_bytes(title, subtitle, headers, rows, summary_items=None):
 
 def get_monthly_summary(year=None):
     """Monthly breakdown of contributions, fines, external donations, other income, expenses, and net cashflow."""
-    contrib_rows = query_all(
-        "SELECT for_month, members_paid, amount_collected FROM v_monthly_collection ORDER BY for_month DESC"
-    )
-    fine_rows = query_all(
-        "SELECT for_month, fines_collected FROM v_monthly_fines ORDER BY for_month DESC"
-    )
-    exp_rows = query_all(
-        "SELECT expense_month, total_spent FROM v_monthly_expenses ORDER BY expense_month DESC"
-    )
-    ext_rows = query_all(
+    rows = query_all(
         """
-        SELECT DATE_FORMAT(donation_date, '%%Y-%%m-01') AS d_month, SUM(amount) AS total_ext
+        SELECT 'contrib' AS kind, for_month AS ym, members_paid AS cnt, amount_collected AS amt FROM v_monthly_collection
+        UNION ALL
+        SELECT 'fine' AS kind, for_month AS ym, fine_count AS cnt, fines_collected AS amt FROM v_monthly_fines
+        UNION ALL
+        SELECT 'expense' AS kind, expense_month AS ym, expense_count AS cnt, total_spent AS amt FROM v_monthly_expenses
+        UNION ALL
+        SELECT 'ext' AS kind, DATE_FORMAT(donation_date, '%%Y-%%m-01') AS ym, COUNT(*) AS cnt, SUM(amount) AS amt
         FROM external_donations
         WHERE status = 'VERIFIED'
         GROUP BY DATE_FORMAT(donation_date, '%%Y-%%m-01')
-        ORDER BY d_month DESC
-        """
-    )
-    inc_rows = query_all(
-        """
-        SELECT DATE_FORMAT(payment_date, '%%Y-%%m-01') AS i_month, SUM(amount) AS total_inc
+        UNION ALL
+        SELECT 'inc' AS kind, DATE_FORMAT(payment_date, '%%Y-%%m-01') AS ym, COUNT(*) AS cnt, SUM(amount) AS amt
         FROM income_records
         WHERE status = 'ACTIVE' AND external_donation_id IS NULL
         GROUP BY DATE_FORMAT(payment_date, '%%Y-%%m-01')
-        ORDER BY i_month DESC
         """
     )
 
     def _ym(v):
         return v.strftime("%Y-%m-01") if hasattr(v, "strftime") else str(v)[:10]
 
-    c_map = {_ym(r["for_month"]): (int(r["members_paid"]), float(r["amount_collected"])) for r in contrib_rows}
-    f_map = {_ym(r["for_month"]): float(r["fines_collected"]) for r in fine_rows}
-    e_map = {_ym(r["expense_month"]): float(r["total_spent"]) for r in exp_rows}
-    d_map = {_ym(r["d_month"]): float(r["total_ext"]) for r in ext_rows}
-    i_map = {_ym(r["i_month"]): float(r["total_inc"]) for r in inc_rows}
+    c_map = {}
+    f_map = {}
+    e_map = {}
+    d_map = {}
+    i_map = {}
+    for r in rows:
+        k = _ym(r["ym"])
+        amt = float(r["amt"] or 0)
+        kind = r["kind"]
+        if kind == "contrib":
+            c_map[k] = (int(r["cnt"] or 0), amt)
+        elif kind == "fine":
+            f_map[k] = amt
+        elif kind == "expense":
+            e_map[k] = amt
+        elif kind == "ext":
+            d_map[k] = amt
+        elif kind == "inc":
+            i_map[k] = amt
 
     months = sorted(
         set(c_map.keys()) | set(f_map.keys()) | set(e_map.keys()) | set(d_map.keys()) | set(i_map.keys()),

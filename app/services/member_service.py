@@ -687,11 +687,18 @@ def bulk_generate_member_accounts(count, admin_user_id, default_ward="", assigne
     today = date.today()
     generated = []
 
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _make_cred(_i):
+        pw = generate_temp_password()
+        return pw, generate_password_hash(pw)
+
+    with ThreadPoolExecutor(max_workers=min(8, n)) as pool:
+        cred_pairs = list(pool.map(_make_cred, range(n)))
+
     with transaction():
-        for _idx in range(n):
+        for temp_pw, pw_hash in cred_pairs:
             member_code = _next_member_code_locked()
-            temp_pw = generate_temp_password()
-            pw_hash = generate_password_hash(temp_pw)
             placeholder_name = f"Member {member_code}"
 
             m_res = execute(

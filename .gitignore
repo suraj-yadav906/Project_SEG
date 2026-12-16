@@ -11,3 +11,9 @@ logs/*
 .pytest_cache/
 .coverage
 backups/
+*.pem
+*.pem.txt
+.vercel
+
+.vercel
+.env*

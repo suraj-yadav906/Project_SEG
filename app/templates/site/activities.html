@@ -28,7 +28,7 @@
           </div>
           <h2 class="h5 fw-bold mb-2">{{ act.title }}</h2>
           <p class="text-muted mb-2" style="white-space: pre-line;">{{ act.description }}</p>
-          {% if act.amount_spent %}
+          {% if act.amount_spent and session.get('user_id') %}
             <div class="small fw-semibold text-seg-primary">
               {{ _('Amount Spent:') }} {{ act.amount_spent|inr }}
             </div>

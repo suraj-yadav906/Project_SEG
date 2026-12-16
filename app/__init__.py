@@ -33,23 +33,35 @@ def select_locale():
 
 
 def _configure_logging(app):
-    """Write warnings and errors to rotating log files without exposing to users."""
-    os.makedirs(app.config["LOG_DIR"], exist_ok=True)
-    log_path = os.path.join(app.config["LOG_DIR"], "seg_app.log")
-    handler = RotatingFileHandler(
-        log_path, maxBytes=2 * 1024 * 1024, backupCount=5, encoding="utf-8"
+    """Write warnings and errors to rotating log files, or stdout on read-only hosts."""
+    formatter = logging.Formatter(
+        "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
     )
-    handler.setLevel(logging.INFO)
-    handler.setFormatter(
-        logging.Formatter(
-            "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
-        )
-    )
-    if not any(
-        isinstance(h, RotatingFileHandler) and h.baseFilename == handler.baseFilename
-        for h in app.logger.handlers
-    ):
-        app.logger.addHandler(handler)
+    use_stream_only = bool(os.environ.get("VERCEL"))
+    if not use_stream_only:
+        try:
+            os.makedirs(app.config["LOG_DIR"], exist_ok=True)
+            log_path = os.path.join(app.config["LOG_DIR"], "seg_app.log")
+            handler = RotatingFileHandler(
+                log_path, maxBytes=2 * 1024 * 1024, backupCount=5, encoding="utf-8"
+            )
+            handler.setLevel(logging.INFO)
+            handler.setFormatter(formatter)
+            if not any(
+                isinstance(h, RotatingFileHandler) and h.baseFilename == handler.baseFilename
+                for h in app.logger.handlers
+            ):
+                app.logger.addHandler(handler)
+        except OSError:
+            use_stream_only = True
+
+    if use_stream_only:
+        if not any(isinstance(h, logging.StreamHandler) for h in app.logger.handlers):
+            stream_handler = logging.StreamHandler()
+            stream_handler.setLevel(logging.INFO)
+            stream_handler.setFormatter(formatter)
+            app.logger.addHandler(stream_handler)
+
     app.logger.setLevel(logging.INFO)
 
 
@@ -69,15 +81,20 @@ def _register_security_headers(app):
         response.headers.setdefault(
             "Content-Security-Policy",
             "default-src 'self'; "
-            "script-src 'self' https://cdn.jsdelivr.net; "
-            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
-            "font-src 'self' https://cdn.jsdelivr.net data:; "
+            "script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; "
+            "font-src 'self' data:; "
             "img-src 'self' data:; "
             "frame-ancestors 'self'; "
             "base-uri 'self'; "
             "form-action 'self';",
         )
-        if session.get("user_id"):
+        if request.endpoint == "static":
+            if "vendor/" in (request.path or ""):
+                response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            else:
+                response.headers["Cache-Control"] = "public, max-age=86400"
+        elif session.get("user_id"):
             response.headers.setdefault(
                 "Cache-Control", "no-store, no-cache, must-revalidate, private"
             )
@@ -252,7 +269,12 @@ def create_app(config_name=None):
     if env_name == "production" or app.config.get("ENABLE_PROXY_FIX"):
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
-    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+    try:
+        os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+    except OSError:
+        fallback_uploads = os.path.join("/tmp", "seg_uploads")
+        os.makedirs(fallback_uploads, exist_ok=True)
+        app.config["UPLOAD_FOLDER"] = fallback_uploads
     _configure_logging(app)
 
     csrf.init_app(app)
@@ -268,20 +290,27 @@ def create_app(config_name=None):
 
     @app.context_processor
     def inject_globals():
-        from app.services.claim_service import get_pending_claims_count
         is_admin = session.get("role") == "ADMIN"
-        pending_claims = get_pending_claims_count() if is_admin else 0
+        pending_claims = 0
         pending_regs = 0
         pending_donations = 0
         new_inquiries = 0
         if is_admin:
             try:
-                r1 = query_one("SELECT COUNT(*) AS cnt FROM member_registrations WHERE status = 'PENDING'")
-                pending_regs = int(r1["cnt"]) if r1 else 0
-                r2 = query_one("SELECT COUNT(*) AS cnt FROM external_donations WHERE status = 'PENDING'")
-                pending_donations = int(r2["cnt"]) if r2 else 0
-                r3 = query_one("SELECT COUNT(*) AS cnt FROM contact_inquiries WHERE status = 'NEW'")
-                new_inquiries = int(r3["cnt"]) if r3 else 0
+                counts = query_one(
+                    """
+                    SELECT
+                        (SELECT COUNT(*) FROM payment_claims WHERE status = 'PENDING') AS pending_claims,
+                        (SELECT COUNT(*) FROM member_registrations WHERE status = 'PENDING') AS pending_regs,
+                        (SELECT COUNT(*) FROM external_donations WHERE status = 'PENDING') AS pending_donations,
+                        (SELECT COUNT(*) FROM contact_inquiries WHERE status = 'NEW') AS new_inquiries
+                    """
+                )
+                if counts:
+                    pending_claims = int(counts["pending_claims"] or 0)
+                    pending_regs = int(counts["pending_regs"] or 0)
+                    pending_donations = int(counts["pending_donations"] or 0)
+                    new_inquiries = int(counts["new_inquiries"] or 0)
             except Exception:
                 pass
         return {

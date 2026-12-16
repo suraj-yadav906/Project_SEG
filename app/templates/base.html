@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{% block title %}{{ app_settings.group_name }}{% endblock %}</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
   <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
   <style>
     :root {
@@ -94,6 +94,7 @@
                   {% endif %}
                 </a>
                 <ul class="dropdown-menu">
+                  <li><a class="dropdown-item fw-semibold text-seg-primary" href="{{ url_for('donations.historical_funds') }}">{{ _('Add Historical Funds (Oct 2022+)') }}</a></li>
                   <li>
                     <a class="dropdown-item d-flex justify-content-between align-items-center" href="{{ url_for('donations.external_donations') }}">
                       <span>{{ _('External Donations') }}</span>
@@ -102,6 +103,7 @@
                   </li>
                   <li><a class="dropdown-item" href="{{ url_for('donations.income_records') }}">{{ _('Other Income') }}</a></li>
                   <li><a class="dropdown-item" href="{{ url_for('expenses.index') }}">{{ _('Expenses') }}</a></li>
+                  <li><a class="dropdown-item" href="{{ url_for('public.transparency') }}">{{ _('Fund Transparency Summary') }}</a></li>
                   <li><a class="dropdown-item" href="{{ url_for('reports.index') }}">{{ _('Reports (CSV / Excel / PDF)') }}</a></li>
                 </ul>
               </li>
@@ -143,6 +145,7 @@
               <li class="nav-item"><a class="nav-link" href="{{ url_for('contributions.index') }}">{{ _('Contributions') }}</a></li>
               <li class="nav-item"><a class="nav-link" href="{{ url_for('contributions.pay_upi') }}">{{ _('Pay UPI') }}</a></li>
               <li class="nav-item"><a class="nav-link" href="{{ url_for('expenses.index') }}">{{ _('Expenses') }}</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('public.transparency') }}">{{ _('Funds Summary') }}</a></li>
               <li class="nav-item"><a class="nav-link" href="{{ url_for('reports.index') }}">{{ _('Reports') }}</a></li>
               <li class="nav-item"><a class="nav-link" href="{{ url_for('announcements.index') }}">{{ _('Announcements') }}</a></li>
               <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.complete_profile') }}">{{ _('My Profile') }}</a></li>
@@ -153,7 +156,6 @@
             <li class="nav-item"><a class="nav-link" href="{{ url_for('public.team') }}">{{ _('Our Team') }}</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('public.activities') }}">{{ _('Our Activities') }}</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('public.donations') }}">{{ _('Donations') }}</a></li>
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('public.transparency') }}">{{ _('Financial Transparency') }}</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('public.contact') }}">{{ _('Contact Us') }}</a></li>
           {% endif %}
         </ul>
@@ -223,7 +225,7 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>

@@ -1,7 +1,10 @@
-"""Read and update configurable SEG rules from the settings table."""
+"""Read and update configurable SEG rules from the settings table with short TTL caching."""
 
 from decimal import Decimal
 import json
+import threading
+import time
+from flask import current_app
 from app.db import execute, query_all, query_one, transaction
 from app.services.audit_service import log_audit
 
@@ -29,14 +32,45 @@ DEFAULT_SETTINGS = {
     "contact_address": "Gorhand, Jharkhand",
 }
 
+_CACHE_LOCK = threading.Lock()
+_SETTINGS_CACHE = {}
+_CACHE_TTL_SECONDS = 30.0
+
+
+def _cache_key():
+    try:
+        cfg = current_app.config
+        if cfg.get("TESTING"):
+            return None
+        return (id(current_app._get_current_object()), cfg.get("MYSQL_HOST"), cfg.get("MYSQL_DB"))
+    except RuntimeError:
+        return None
+
+
+def invalidate_settings_cache():
+    """Clear cached settings immediately after any admin update."""
+    with _CACHE_LOCK:
+        _SETTINGS_CACHE.clear()
+
 
 def get_all_settings():
-    """Return all settings as a dictionary, falling back safely to defaults."""
+    """Return all settings as a dictionary, cached briefly to avoid repeated per-request queries."""
+    key = _cache_key()
+    now = time.monotonic()
+    if key is not None:
+        with _CACHE_LOCK:
+            entry = _SETTINGS_CACHE.get(key)
+            if entry and (now - entry[0]) < _CACHE_TTL_SECONDS:
+                return dict(entry[1])
+
     settings = dict(DEFAULT_SETTINGS)
     try:
         rows = query_all("SELECT setting_key, setting_value FROM settings")
         for row in rows:
             settings[row["setting_key"]] = row["setting_value"]
+        if key is not None:
+            with _CACHE_LOCK:
+                _SETTINGS_CACHE[key] = (now, dict(settings))
     except Exception:
         # Allow app startup or public error pages even if DB is temporarily unreachable
         pass
@@ -44,13 +78,10 @@ def get_all_settings():
 
 
 def get_setting(key, default=None):
-    """Fetch a single setting value by key."""
-    row = query_one(
-        "SELECT setting_value FROM settings WHERE setting_key = %s",
-        (key,),
-    )
-    if row:
-        return row["setting_value"]
+    """Fetch a single setting value by key from the cached settings map."""
+    settings = get_all_settings()
+    if key in settings:
+        return settings[key]
     if default is not None:
         return default
     return DEFAULT_SETTINGS.get(key)
@@ -92,3 +123,4 @@ def update_settings(updates, user_id):
                 old_value=json.dumps({"key": key, "value": old_val}),
                 new_value=json.dumps({"key": key, "value": new_str}),
             )
+    invalidate_settings_cache()

@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Add Historical Funds (Oct 2022+)') }} — {{ app_settings.group_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ _('Historical Funds & Collections (October 2022 Onwards)') }}</h1>
+    <p class="text-muted mb-0">
+      {{ _('Current Available Balance:') }} <strong class="text-success">{{ summary.available_balance|inr }}</strong>
+      &middot; {{ _('Enter verified money collected since October 2022.') }}
+    </p>
+  </div>
+  <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-secondary">{{ _('Back to Dashboard') }}</a>
+</div>
+
+<div class="row g-4 mb-4">
+  <!-- Option 1: Direct Lump-Sum / Total Historical Collection Entry -->
+  <div class="col-lg-6">
+    <div class="card card-seg p-4 h-100">
+      <span class="badge badge-saffron align-self-start mb-2">{{ _('Option 1: Direct Total / Register Balance') }}</span>
+      <h2 class="h5 fw-bold mb-2">{{ _('Add Past Collection Amount Directly') }}</h2>
+      <p class="text-muted small mb-3">
+        {{ _('Use this to add verified total money collected from October 2022 onwards (cash box, bank opening balance, or register summary).') }}
+      </p>
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="lump_sum">
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Fund Category') }} *</label>
+            <select name="fund_type" class="form-select" required>
+              <option value="SPECIAL_CONTRIBUTION" {{ 'selected' if lump_form.fund_type == 'SPECIAL_CONTRIBUTION' }}>{{ _('Historical Member Collection Summary') }}</option>
+              <option value="INDIVIDUAL_DONATION" {{ 'selected' if lump_form.fund_type == 'INDIVIDUAL_DONATION' }}>{{ _('Individual Donation') }}</option>
+              <option value="EXTERNAL_DONATION" {{ 'selected' if lump_form.fund_type == 'EXTERNAL_DONATION' }}>{{ _('External Well-Wisher Donation') }}</option>
+              <option value="OTHER_INCOME" {{ 'selected' if lump_form.fund_type == 'OTHER_INCOME' }}>{{ _('Other / Opening Society Balance') }}</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Amount (₹)') }} *</label>
+            <input type="number" step="0.01" min="1" name="amount" class="form-control" value="{{ lump_form.amount }}" required placeholder="e.g. 25000">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Collection / Register Label') }} *</label>
+            <input type="text" name="contributor_name" class="form-control" value="{{ lump_form.contributor_name }}" required maxlength="120">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Collection Date (Oct 2022+)') }} *</label>
+            <input type="date" name="payment_date" min="2022-10-01" class="form-control" value="{{ lump_form.payment_date }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Method') }} *</label>
+            <select name="payment_method" class="form-select" required>
+              <option value="CASH" {{ 'selected' if lump_form.payment_method == 'CASH' }}>CASH</option>
+              <option value="BANK_TRANSFER" {{ 'selected' if lump_form.payment_method == 'BANK_TRANSFER' }}>BANK_TRANSFER</option>
+              <option value="UPI" {{ 'selected' if lump_form.payment_method == 'UPI' }}>UPI</option>
+              <option value="CHEQUE" {{ 'selected' if lump_form.payment_method == 'CHEQUE' }}>CHEQUE</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('Bank / Register Ref (Optional)') }}</label>
+            <input type="text" name="reference_id" class="form-control" value="{{ lump_form.reference_id }}" maxlength="60">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">{{ _('Supporting Proof / Register Source') }} *</label>
+            <input type="text" name="historical_source" class="form-control" value="{{ lump_form.historical_source }}" required maxlength="150">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">{{ _('Remarks (Optional)') }}</label>
+            <input type="text" name="remarks" class="form-control" value="{{ lump_form.remarks }}" maxlength="250" placeholder="{{ _('e.g., Total ₹50 monthly collections from Oct 2022 to Nov 2026') }}">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-seg mt-3 px-4">
+          <i class="bi bi-plus-circle me-1"></i>{{ _('Add Historical Fund') }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Option 2: Bulk Month Range per Member (Oct 2022 onwards) -->
+  <div class="col-lg-6">
+    <div class="card card-seg p-4 h-100">
+      <span class="badge bg-info text-dark align-self-start mb-2">{{ _('Option 2: Member Month-Wise Backlog') }}</span>
+      <h2 class="h5 fw-bold mb-2">{{ _('Record Multiple Past Months for a Member') }}</h2>
+      <p class="text-muted small mb-3">
+        {{ _('Quickly mark all verified ₹%(amt)s monthly payments for a member from October 2022 to any month in one click (no late fines added).', amt=app_settings.monthly_contribution) }}
+      </p>
+
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="member_range">
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-semibold">{{ _('Select Member') }} *</label>
+            <select name="member_id" class="form-select" required>
+              <option value="">{{ _('-- Select Member --') }}</option>
+              {% for m in members %}
+                <option value="{{ m.member_id }}" {{ 'selected' if range_form.member_id|string == m.member_id|string }}>
+                  {{ m.member_code }} — {{ m.full_name }}{% if m.area_or_ward %} ({{ m.area_or_ward }}){% endif %}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('From Month (Oct 2022+)') }} *</label>
+            <input type="month" name="from_month" min="2022-10" class="form-control" value="{{ range_form.from_month }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">{{ _('To Month') }} *</label>
+            <input type="month" name="to_month" min="2022-10" class="form-control" value="{{ range_form.to_month }}" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">{{ _('Record Date') }} *</label>
+            <input type="date" name="payment_date" min="2022-10-01" class="form-control" value="{{ range_form.payment_date }}" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">{{ _('Method') }} *</label>
+            <select name="payment_method" class="form-select" required>
+              <option value="CASH">CASH</option>
+              <option value="UPI">UPI</option>
+              <option value="BANK_TRANSFER">BANK_TRANSFER</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">{{ _('Ref ID (If UPI/Bank)') }}</label>
+            <input type="text" name="reference_id" class="form-control" value="{{ range_form.reference_id }}" maxlength="60">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">{{ _('Supporting Register / Passbook Source') }} *</label>
+            <input type="text" name="historical_source" class="form-control" value="{{ range_form.historical_source }}" required maxlength="150">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-outline-seg mt-3 px-4">
+          <i class="bi bi-calendar-check me-1"></i>{{ _('Record Member Month Range') }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Historical Summary Table -->
+<div class="card card-seg overflow-hidden mb-4">
+  <div class="card-header bg-white fw-bold">{{ _('Recorded Historical Lump-Sum Funds') }}</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr><th>{{ _('Ref No') }}</th><th>{{ _('Date') }}</th><th>{{ _('Label / Donor') }}</th><th>{{ _('Source') }}</th><th>{{ _('Amount') }}</th></tr>
+      </thead>
+      <tbody>
+        {% for r in hist_income %}
+          <tr>
+            <td class="fw-semibold">{{ r.tx_no }}</td>
+            <td>{{ r.payment_date|dmy }}</td>
+            <td>{{ r.contributor_name }} <span class="badge bg-light text-dark border">{{ r.category }}</span></td>
+            <td class="small text-muted">{{ r.historical_source or '-' }}</td>
+            <td class="fw-bold text-success">{{ r.amount|inr }}</td>
+          </tr>
+        {% endfor %}
+        {% for d in hist_donations %}
+          <tr>
+            <td class="fw-semibold">{{ d.receipt_no }}</td>
+            <td>{{ d.donation_date|dmy }}</td>
+            <td>{{ d.donor_name }} <span class="badge badge-saffron">EXTERNAL</span></td>
+            <td class="small text-muted">{{ d.historical_source or '-' }}</td>
+            <td class="fw-bold text-success">{{ d.amount|inr }}</td>
+          </tr>
+        {% endfor %}
+        {% if not hist_income and not hist_donations %}
+          <tr><td colspan="5" class="text-center text-muted py-4">{{ _('No historical lump-sum funds recorded yet.') }}</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Fresh Start / Clear Test Financial Data -->
+<div class="card card-seg p-4 border-danger">
+  <h2 class="h5 fw-bold text-danger mb-2">
+    <i class="bi bi-arrow-repeat me-1"></i>{{ _('Reset Financial Amounts & Collections (Fresh Start)') }}
+  </h2>
+  <p class="small text-muted mb-3">
+    {{ _('Clears all test or previous contributions, fines, donations, claims, reversals, and expenses so your society balance starts accurately at ₹0.00. Your registered members, team profiles, activities, and settings remain untouched.') }}
+  </p>
+  <form method="post" action="{{ url_for('donations.reset_fresh') }}" class="row g-2 align-items-end">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-4">
+      <label class="form-label small fw-semibold">{{ _('Type FRESH START to confirm') }}</label>
+      <input type="text" name="confirm_phrase" class="form-control" placeholder="FRESH START" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small fw-semibold">{{ _('Your Admin Password') }}</label>
+      <input type="password" name="admin_password" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-danger w-100" data-confirm="{{ _('Are you sure? This will clear all financial transactions so you can enter accurate numbers from ₹0.00.') }}">
+        {{ _('Clear Financial Data & Start Fresh') }}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

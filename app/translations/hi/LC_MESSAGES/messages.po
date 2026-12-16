@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 23:14+0530\n"
+"POT-Creation-Date: 2026-12-16 01:48+0530\n"
 "PO-Revision-Date: 2026-12-14 22:08+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -18,162 +18,171 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: app/__init__.py:130 app/services/auth_service.py:179
+#: app/__init__.py:158 app/services/auth_service.py:181
 msgid "Your account is inactive. Please contact an SEG Admin."
 msgstr "आपका खाता निष्क्रिय है। कृपया SEG एडमिन से संपर्क करें।"
 
-#: app/__init__.py:139
+#: app/__init__.py:168
 msgid "Please change your temporary password before continuing."
 msgstr "आगे बढ़ने से पहले कृपया अपना अस्थायी पासवर्ड बदलें।"
 
-#: app/__init__.py:153
+#: app/__init__.py:171
+msgid "Please verify and complete your member profile before continuing."
+msgstr "आगे बढ़ने से पहले कृपया अपना सदस्य प्रोफ़ाइल सत्यापित और पूरा करें।"
+
+#: app/__init__.py:185
 msgid "Bad Request"
 msgstr "अमान्य अनुरोध"
 
-#: app/__init__.py:154
+#: app/__init__.py:186
 msgid "The submitted request could not be processed. Please try again."
 msgstr "भेजा गया अनुरोध पूरा नहीं हो सका। कृपया फिर से प्रयास करें।"
 
-#: app/__init__.py:165
+#: app/__init__.py:197
 msgid "Access Denied"
 msgstr "अनुमति अस्वीकृत"
 
-#: app/__init__.py:166
+#: app/__init__.py:198
 msgid "You do not have permission to view this page."
 msgstr "आपको यह पेज देखने की अनुमति नहीं है।"
 
-#: app/__init__.py:177
+#: app/__init__.py:209
 msgid "Page Not Found"
 msgstr "पेज नहीं मिला"
 
-#: app/__init__.py:178
+#: app/__init__.py:210
 msgid "The page you requested does not exist."
 msgstr "आपने जो पेज मांगा है वह उपलब्ध नहीं है।"
 
-#: app/__init__.py:189
+#: app/__init__.py:221
 msgid "File Too Large"
 msgstr "फ़ाइल बहुत बड़ी है"
 
-#: app/__init__.py:190
+#: app/__init__.py:222
 msgid "Uploaded file exceeds the 5 MB size limit."
 msgstr "अपलोड की गई फ़ाइल 5 MB की सीमा से अधिक है।"
 
-#: app/__init__.py:201
+#: app/__init__.py:233
 msgid "Too Many Attempts"
 msgstr "बहुत अधिक प्रयास"
 
-#: app/__init__.py:202
+#: app/__init__.py:234
 msgid "Too many requests in a short time. Please wait a few minutes and try again."
 msgstr "कम समय में बहुत अधिक अनुरोध किए गए हैं। कृपया कुछ मिनट प्रतीक्षा करें और फिर प्रयास करें।"
 
-#: app/__init__.py:214
+#: app/__init__.py:246
 msgid "Something Went Wrong"
 msgstr "कुछ गड़बड़ हो गई"
 
-#: app/__init__.py:215
+#: app/__init__.py:247
 msgid "An unexpected error occurred. Please contact an SEG admin if this continues."
 msgstr "एक अनपेक्षित त्रुटि हुई। यदि यह जारी रहे तो कृपया SEG एडमिन से संपर्क करें।"
 
-#: app/routes/admin.py:47
+#: app/routes/admin.py:66
 #, python-format
 msgid "Password reset for %(code)s. Share the temporary password shown below securely."
 msgstr ""
 "%(code)s का पासवर्ड रीसेट कर दिया गया है। नीचे दिखाया गया अस्थायी पासवर्ड सुरक्षित रूप से साझा "
 "करें।"
 
-#: app/routes/admin.py:61
+#: app/routes/admin.py:80
 msgid "User role updated."
 msgstr "उपयोगकर्ता भूमिका अपडेट कर दी गई।"
 
-#: app/routes/admin.py:73
+#: app/routes/admin.py:92
 msgid "User login access updated."
 msgstr "उपयोगकर्ता लॉगिन एक्सेस अपडेट कर दिया गया।"
 
-#: app/routes/admin.py:85
+#: app/routes/admin.py:104
 msgid "User account unlocked."
 msgstr "उपयोगकर्ता खाता अनलॉक कर दिया गया।"
 
-#: app/routes/admin.py:102
+#: app/routes/admin.py:121
 msgid "Monthly contribution must be greater than 0."
 msgstr "मासिक योगदान 0 से अधिक होना चाहिए।"
 
-#: app/routes/admin.py:106
+#: app/routes/admin.py:125
 msgid "Invalid monthly contribution amount."
 msgstr "अमान्य मासिक योगदान राशि।"
 
-#: app/routes/admin.py:111
+#: app/routes/admin.py:130
 msgid "Late fine amount cannot be negative."
 msgstr "विलंब शुल्क ऋणात्मक नहीं हो सकता।"
 
-#: app/routes/admin.py:115
+#: app/routes/admin.py:134
 msgid "Invalid late fine amount."
 msgstr "अमान्य विलंब शुल्क राशि।"
 
-#: app/routes/admin.py:120
+#: app/routes/admin.py:139
 msgid "Late fine cut-off day must be between 1 and 28."
 msgstr "विलंब शुल्क की अंतिम तिथि 1 से 28 के बीच होनी चाहिए।"
 
-#: app/routes/admin.py:124
+#: app/routes/admin.py:143
 msgid "Invalid late fine cut-off day."
 msgstr "अमान्य विलंब शुल्क अंतिम तिथि।"
 
-#: app/routes/admin.py:128
+#: app/routes/admin.py:147
 msgid "Please choose a valid Dues Start Month."
 msgstr "कृपया बकाया प्रारंभ माह सही चुनें।"
 
-#: app/routes/admin.py:135
+#: app/routes/admin.py:154
 msgid "Large expense warning threshold must be greater than 0."
 msgstr "बड़े खर्च की चेतावनी सीमा 0 से अधिक होनी चाहिए।"
 
-#: app/routes/admin.py:139
+#: app/routes/admin.py:158
 msgid "Invalid large expense threshold."
 msgstr "अमान्य बड़े खर्च की सीमा।"
 
-#: app/routes/admin.py:144
+#: app/routes/admin.py:163
 msgid "Max failed login attempts must be between 3 and 20."
 msgstr "अधिकतम असफल लॉगिन प्रयास 3 से 20 के बीच होने चाहिए।"
 
-#: app/routes/admin.py:148
+#: app/routes/admin.py:167
 msgid "Invalid max failed login attempts."
 msgstr "अमान्य अधिकतम असफल लॉगिन संख्या।"
 
-#: app/routes/admin.py:153
+#: app/routes/admin.py:172
 msgid "Lockout minutes must be between 1 and 120."
 msgstr "लॉकआउट समय 1 से 120 मिनट के बीच होना चाहिए।"
 
-#: app/routes/admin.py:157
+#: app/routes/admin.py:176
 msgid "Invalid lockout minutes."
 msgstr "अमान्य लॉगआउट समय।"
 
-#: app/routes/admin.py:161
+#: app/routes/admin.py:180
 msgid "Default language must be English or Hindi."
 msgstr "डिफ़ॉल्ट भाषा अंग्रेज़ी या हिंदी होनी चाहिए।"
 
-#: app/routes/admin.py:169
+#: app/routes/admin.py:188
 msgid "Group name must be 3 to 100 characters."
 msgstr "समूह का नाम 3 से 100 अक्षरों का होना चाहिए।"
 
-#: app/routes/admin.py:173
+#: app/routes/admin.py:192
 msgid "Group location must be 2 to 100 characters."
 msgstr "समूह का स्थान 2 से 100 अक्षरों का होना चाहिए।"
 
-#: app/routes/admin.py:177
+#: app/routes/admin.py:196
 msgid "Founded info must be 2 to 100 characters."
 msgstr "स्थापना जानकारी 2 से 100 अक्षरों की होनी चाहिए।"
 
-#: app/routes/admin.py:184
+#: app/routes/admin.py:203
 msgid "UPI ID must look like name@bank (for example, seggorhand@sbi)."
 msgstr "UPI आईडी name@bank जैसा होना चाहिए (उदाहरण: seggorhand@sbi)।"
 
-#: app/routes/admin.py:189
+#: app/routes/admin.py:208
 msgid "UPI payee name must be 2 to 80 characters."
 msgstr "UPI प्राप्तकर्ता का नाम 2 से 80 अक्षरों का होना चाहिए।"
 
-#: app/routes/admin.py:198
+#: app/routes/admin.py:223
+#, python-format
+msgid "Invalid hex color for %(lbl)s."
+msgstr "%(lbl)s के लिए अमान्य हेक्स रंग कोड।"
+
+#: app/routes/admin.py:253
 msgid "Settings updated and recorded in the audit log."
 msgstr "सेटिंग्स अपडेट हो गईं और ऑडिट लॉग में दर्ज की गईं।"
 
-#: app/routes/admin.py:309
+#: app/routes/admin.py:364
 #, python-format
 msgid ""
 "SEG Gorhand Portal is live! Open this link on your phone to check your dues or pay via UPI: "
@@ -181,6 +190,49 @@ msgid ""
 msgstr ""
 "SEG गोरहंड पोर्टल लाइव है! अपनी बकाया राशि देखने या UPI से भुगतान करने के लिए अपने फ़ोन पर यह "
 "लिंक खोलें: %(url)s"
+
+#: app/routes/admin.py:408
+msgid "Leadership profile saved."
+msgstr "नेतृत्व प्रोफ़ाइल सहेजी गई।"
+
+#: app/routes/admin.py:425
+msgid "Leadership profile visibility updated."
+msgstr "नेतृत्व प्रोफ़ाइल की दृश्यता अपडेट हो गई।"
+
+#: app/routes/admin.py:455
+msgid "Social activity published to the gallery."
+msgstr "सामाजिक गतिविधि गैलरी में प्रकाशित की गई।"
+
+#: app/routes/admin.py:472
+msgid "Activity publication status updated."
+msgstr "गतिविधि प्रकाशन स्थिति अपडेट हो गई।"
+
+#: app/routes/admin.py:490
+msgid "Society history, goals, and guide updated."
+msgstr "समिति का इतिहास, लक्ष्य और मार्गदर्शिका अपडेट हो गए।"
+
+#: app/routes/admin.py:505
+msgid "Inquiry updated."
+msgstr "संपर्क संदेश स्थिति अपडेट हो गई।"
+
+#: app/routes/admin.py:534
+#, python-format
+msgid "Backup failed: %(err)s"
+msgstr "बैकअप विफल रहा: %(err)s"
+
+#: app/routes/admin.py:536
+#, python-format
+msgid "Backup created: %(file)s (%(kb)s KB)."
+msgstr "बैकअप बन गया: %(file)s (%(kb)s KB)।"
+
+#: app/routes/admin.py:538
+msgid "Synced to OneDrive folder."
+msgstr "OneDrive फ़ोल्डर में सिंक हो गया।"
+
+#: app/routes/admin.py:540
+#, python-format
+msgid "OneDrive copy note: %(e)s"
+msgstr "OneDrive कॉपी नोट: %(e)s"
 
 #: app/routes/announcements.py:25
 msgid "Announcement title must be between 3 and 150 characters."
@@ -202,65 +254,146 @@ msgstr "सूचना नहीं मिली।"
 msgid "Announcement visibility updated."
 msgstr "सूचना की दृश्यता अपडेट हो गई।"
 
-#: app/routes/auth.py:46
+#: app/routes/auth.py:71
 msgid "Please enter both Member ID and password."
 msgstr "कृपया सदस्य आईडी और पासवर्ड दोनों दर्ज करें।"
 
-#: app/routes/auth.py:72
+#: app/routes/auth.py:87
 msgid "Welcome! For security, please change your temporary password before continuing."
 msgstr "स्वागत है! सुरक्षा के लिए आगे बढ़ने से पहले अपना अस्थायी पासवर्ड बदलें।"
 
-#: app/routes/auth.py:77
+#: app/routes/auth.py:93
+msgid "Please verify and complete your member profile to continue."
+msgstr "आगे बढ़ने से पहले कृपया अपना सदस्य प्रोफ़ाइल सत्यापित और पूरा करें।"
+
+#: app/routes/auth.py:96
 #, python-format
 msgid "Welcome back, %(name)s!"
 msgstr "पुनः स्वागत है, %(name)s!"
 
-#: app/routes/auth.py:100
+#: app/routes/auth.py:123
+msgid "Please enter both Admin ID and password."
+msgstr "कृपया एडमिन आईडी और पासवर्ड दोनों दर्ज करें।"
+
+#: app/routes/auth.py:138
+msgid "Please change your temporary Admin password before continuing."
+msgstr "आगे बढ़ने से पहले कृपया अपना अस्थायी एडमिन पासवर्ड बदलें।"
+
+#: app/routes/auth.py:141
+#, python-format
+msgid "Admin signed in: %(name)s."
+msgstr "एडमिन ने साइन इन किया: %(name)s।"
+
+#: app/routes/auth.py:175
+msgid ""
+"Registration request submitted! Once an SEG Admin approves it, you will receive your Member ID "
+"and temporary password."
+msgstr ""
+"पंजीकरण अनुरोध सबमिट हो गया! SEG एडमिन द्वारा स्वीकृत होने पर आपको आपका सदस्य आईडी और अस्थायी "
+"पासवर्ड मिलेगा।"
+
+#: app/routes/auth.py:204
 msgid "You have been logged out."
 msgstr "आप सफलतापूर्वक लॉग आउट हो गए हैं।"
 
-#: app/routes/auth.py:120
+#: app/routes/auth.py:224
 msgid "Your password has been updated successfully."
 msgstr "आपका पासवर्ड सफलतापूर्वक अपडेट हो गया है।"
 
-#: app/routes/contributions.py:105
+#: app/routes/auth.py:226
+msgid "Next step: please verify and complete your member profile."
+msgstr "अगला कदम: कृपया अपना सदस्य प्रोफ़ाइल सत्यापित और पूरा करें।"
+
+#: app/routes/auth.py:257
+msgid "Your profile is verified and saved! Welcome to your SEG dashboard."
+msgstr "आपका प्रोफ़ाइल सत्यापित और सहेजा गया! आपके SEG डैशबोर्ड में स्वागत है।"
+
+#: app/routes/contributions.py:120
 #, python-format
 msgid "Recorded ₹%(amt)s + ₹%(fine)s late fine for %(name)s (%(month)s)."
 msgstr "%(name)s (%(month)s) के लिए ₹%(amt)s + ₹%(fine)s विलंब शुल्क दर्ज किया गया।"
 
-#: app/routes/contributions.py:116
+#: app/routes/contributions.py:131
 #, python-format
 msgid "Recorded ₹%(amt)s contribution for %(name)s (%(month)s)."
 msgstr "%(name)s (%(month)s) के लिए ₹%(amt)s योगदान दर्ज किया गया।"
 
-#: app/routes/contributions.py:180 app/routes/members.py:101 app/services/member_service.py:205
-#: app/services/member_service.py:261
+#: app/routes/contributions.py:202
+#, python-format
+msgid "Recorded multi-member payment %(tx)s (₹%(amt)s across %(n)s member(s))."
+msgstr "बहु-सदस्य भुगतान %(tx)s दर्ज हुआ (%(n)s सदस्य(यों) के लिए ₹%(amt)s)।"
+
+#: app/routes/contributions.py:236 app/services/finance_service.py:848
+msgid "Payment transaction not found."
+msgstr "भुगतान लेन-देन नहीं मिला।"
+
+#: app/routes/contributions.py:251
+msgid "Multi-member payment transaction reversed."
+msgstr "बहु-सदस्य भुगतान लेन-देन रिवर्स कर दिया गया।"
+
+#: app/routes/contributions.py:300 app/routes/members.py:108 app/services/member_service.py:210
+#: app/services/member_service.py:269
 msgid "Member not found."
 msgstr "सदस्य नहीं मिला।"
 
-#: app/routes/contributions.py:202
+#: app/routes/contributions.py:322
 msgid "Contribution reversed. You may now enter the corrected payment if needed."
 msgstr "योगदान रिवर्स कर दिया गया। अब आवश्यकता होने पर सही भुगतान दर्ज कर सकते हैं।"
 
-#: app/routes/contributions.py:222
+#: app/routes/contributions.py:342
 msgid "Receipt not found."
 msgstr "रसीद नहीं मिली।"
 
-#: app/routes/contributions.py:271
+#: app/routes/contributions.py:398
+#, python-format
+msgid ""
+"Multi-member payment proof submitted for %(cnt)s member(s) (%(month)s). An SEG Admin will verify "
+"and allocate it soon."
+msgstr ""
+"%(cnt)s सदस्य(यों) (%(month)s) के लिए बहु-सदस्य भुगतान प्रमाण सबमिट हो गया है। SEG एडमिन जल्द ही "
+"इसे सत्यापित और आवंटित करेंगे।"
+
+#: app/routes/contributions.py:415
 #, python-format
 msgid "Payment proof submitted for %(month)s. An SEG Admin will verify and approve it soon."
 msgstr "%(month)s के भुगतान का प्रमाण सबमिट हो गया है। SEG एडमिन जल्द ही इसकी जाँच कर स्वीकृत करेंगे।"
 
-#: app/routes/contributions.py:325
+#: app/routes/contributions.py:470
 #, python-format
 msgid "Approved claim for %(name)s (%(code)s) — %(month)s recorded cleanly."
 msgstr "%(name)s (%(code)s) का दावा स्वीकृत — %(month)s का भुगतान दर्ज हो गया।"
 
-#: app/routes/contributions.py:344
+#: app/routes/contributions.py:489
 msgid "Payment claim rejected with note."
 msgstr "भुगतान दावा टिप्पणी के साथ अस्वीकृत किया गया।"
 
-#: app/routes/expenses.py:122
+#: app/routes/donations.py:58
+#, python-format
+msgid "External donation %(rcpt)s (₹%(amt)s) recorded."
+msgstr "बाहरी दान %(rcpt)s (₹%(amt)s) दर्ज हो गया।"
+
+#: app/routes/donations.py:93
+msgid "External donation verified and added to balance."
+msgstr "बाहरी दान सत्यापित होकर शेष राशि में जोड़ दिया गया।"
+
+#: app/routes/donations.py:103
+msgid "External donation rejected."
+msgstr "बाहरी दान अस्वीकार कर दिया गया।"
+
+#: app/routes/donations.py:113
+msgid "External donation reversed."
+msgstr "बाहरी दान रिवर्स कर दिया गया।"
+
+#: app/routes/donations.py:141
+#, python-format
+msgid "Income record %(tx)s (₹%(amt)s) saved."
+msgstr "आय रिकॉर्ड %(tx)s (₹%(amt)s) सहेजा गया।"
+
+#: app/routes/donations.py:177
+msgid "Income record reversed."
+msgstr "आय रिकॉर्ड रिवर्स कर दिया गया।"
+
+#: app/routes/expenses.py:133
 #, python-format
 msgid ""
 "Warning: Expenses of ₹%(thr)s or more require a second Admin's approval unless you acknowledge "
@@ -269,55 +402,82 @@ msgstr ""
 "चेतावनी: ₹%(thr)s या उससे अधिक के खर्च के लिए दूसरे एडमिन की स्वीकृति आवश्यक है, या नीचे "
 "स्व-स्वीकृति की पुष्टि करें।"
 
-#: app/routes/expenses.py:132
+#: app/routes/expenses.py:143
 #, python-format
 msgid "Expense %(serial)s (₹%(amt)s) recorded successfully."
 msgstr "खर्च %(serial)s (₹%(amt)s) सफलतापूर्वक दर्ज हो गया।"
 
-#: app/routes/expenses.py:158
+#: app/routes/expenses.py:169
 msgid "Expense reversed successfully."
 msgstr "खर्च सफलतापूर्वक रिवर्स हो गया।"
 
-#: app/routes/expenses.py:191
+#: app/routes/expenses.py:202
 msgid "Expense category added."
 msgstr "खर्च श्रेणी जोड़ी गई।"
 
-#: app/routes/expenses.py:206
+#: app/routes/expenses.py:217
 msgid "Category status updated."
 msgstr "श्रेणी स्थिति अपडेट की गई।"
 
-#: app/routes/members.py:81
+#: app/routes/members.py:88
 #, python-format
 msgid "Member %(code)s registered successfully."
 msgstr "सदस्य %(code)s सफलतापूर्वक पंजीकृत हुआ।"
 
-#: app/routes/members.py:127
+#: app/routes/members.py:136
 #, python-format
 msgid "Member %(code)s updated."
 msgstr "सदस्य %(code)s की जानकारी अपडेट हो गई।"
 
-#: app/routes/members.py:147
+#: app/routes/members.py:156
 #, python-format
 msgid "Member status changed to %(status)s."
 msgstr "सदस्य की स्थिति %(status)s कर दी गई।"
 
-#: app/routes/members.py:159
+#: app/routes/members.py:168
 msgid "Please choose a CSV file to upload."
 msgstr "कृपया अपलोड करने के लिए एक CSV फ़ाइल चुनें।"
 
-#: app/routes/members.py:163
+#: app/routes/members.py:172
 msgid "Only .csv files are accepted."
 msgstr "केवल .csv फ़ाइलें ही स्वीकार की जाती हैं।"
 
-#: app/routes/members.py:172
+#: app/routes/members.py:181
 #, python-format
 msgid "And %(extra)s more validation error(s). Please fix the CSV and re-upload."
 msgstr "और %(extra)s अन्य त्रुटियाँ हैं। कृपया CSV सुधारकर फिर से अपलोड करें।"
 
-#: app/routes/members.py:175
+#: app/routes/members.py:184
 #, python-format
 msgid "Imported %(count)s member(s) successfully."
 msgstr "%(count)s सदस्य सफलतापूर्वक आयात किए गए।"
+
+#: app/routes/members.py:234
+#, python-format
+msgid "Approved %(name)s! Assigned Member ID: %(code)s."
+msgstr "%(name)s को स्वीकृति मिली! आवंटित सदस्य आईडी: %(code)s।"
+
+#: app/routes/members.py:246
+msgid "Registration request rejected."
+msgstr "पंजीकरण अनुरोध अस्वीकार कर दिया गया।"
+
+#: app/routes/members.py:270
+#, python-format
+msgid "Generated %(n)s Member IDs (%(first)s to %(last)s) with unique temporary passwords."
+msgstr "%(n)s सदस्य आईडी (%(first)s से %(last)s) अलग-अलग अस्थायी पासवर्ड के साथ बनाए गए।"
+
+#: app/routes/members.py:291
+msgid "No recently generated credential batch found in this session."
+msgstr "इस सत्र में हाल ही में बनाया गया कोई पासवर्ड बैच नहीं मिला।"
+
+#: app/routes/public.py:121
+#, python-format
+msgid "Thank you, %(name)s! Your donation record (%(rcpt)s) has been submitted for Admin verification."
+msgstr "धन्यवाद, %(name)s! आपका दान रिकॉर्ड (%(rcpt)s) एडमिन सत्यापन के लिए भेज दिया गया है।"
+
+#: app/routes/public.py:173
+msgid "Thank you for reaching out! An SEG Admin will review your message shortly."
+msgstr "संपर्क करने के लिए धन्यवाद! SEG एडमिन जल्द ही आपका संदेश पढ़ेंगे।"
 
 #: app/services/auth_service.py:28
 msgid "Password must be at least 8 characters long."
@@ -335,11 +495,11 @@ msgstr "पासवर्ड में कम से कम एक अंक �
 msgid "Please log in to continue."
 msgstr "आगे बढ़ने के लिए कृपया लॉग इन करें।"
 
-#: app/services/auth_service.py:121
+#: app/services/auth_service.py:123
 msgid "Invalid Member ID or password."
 msgstr "सदस्य आईडी या पासवर्ड गलत है।"
 
-#: app/services/auth_service.py:125
+#: app/services/auth_service.py:127
 msgid ""
 "This account is temporarily locked due to repeated failed login attempts. Please wait or ask an "
 "SEG Admin to unlock it."
@@ -347,205 +507,385 @@ msgstr ""
 "बार-बार गलत लॉगिन प्रयासों के कारण यह खाता अस्थायी रूप से लॉक है। कृपया प्रतीक्षा करें या SEG "
 "एडमिन से अनलॉक करवाएं।"
 
-#: app/services/auth_service.py:155
+#: app/services/auth_service.py:157
 #, python-format
 msgid "Account locked for %(mins)s minutes after %(max)s failed login attempts."
 msgstr "%(max)s असफल लॉगिन प्रयासों के बाद खाता %(mins)s मिनट के लिए लॉक किया गया।"
 
-#: app/services/auth_service.py:173
+#: app/services/auth_service.py:175
 #, python-format
 msgid "Invalid Member ID or password. %(rem)s attempt(s) remaining before temporary lock."
 msgstr "सदस्य आईडी या पासवर्ड गलत है। अस्थायी लॉक से पहले %(rem)s प्रयास शेष हैं।"
 
-#: app/services/auth_service.py:211
+#: app/services/auth_service.py:192
+msgid "This secure Admin login is restricted to authorized SEG Administrators."
+msgstr "यह सुरक्षित एडमिन लॉगिन केवल अधिकृत SEG एडमिनिस्ट्रेटर के लिए है।"
+
+#: app/services/auth_service.py:223
 msgid "User account not found."
 msgstr "उपयोगकर्ता खाता नहीं मिला।"
 
-#: app/services/auth_service.py:214
+#: app/services/auth_service.py:226
 msgid "Current password is incorrect."
 msgstr "वर्तमान पासवर्ड गलत है।"
 
-#: app/services/auth_service.py:217
+#: app/services/auth_service.py:229
 msgid "New password and confirmation do not match."
 msgstr "नया पासवर्ड और पुष्टि पासवर्ड मेल नहीं खाते।"
 
-#: app/services/auth_service.py:220
+#: app/services/auth_service.py:232
 msgid "New password must be different from your current password."
 msgstr "नया पासवर्ड आपके वर्तमान पासवर्ड से अलग होना चाहिए।"
 
-#: app/services/auth_service.py:283 app/services/auth_service.py:336 app/services/auth_service.py:366
-#: app/services/auth_service.py:393
+#: app/services/auth_service.py:298 app/services/auth_service.py:351 app/services/auth_service.py:381
+#: app/services/auth_service.py:408
 msgid "User not found."
 msgstr "उपयोगकर्ता नहीं मिला।"
 
-#: app/services/auth_service.py:341
+#: app/services/auth_service.py:356
 msgid "Cannot demote the last active Admin."
 msgstr "अंतिम सक्रिय एडमिन को सामान्य सदस्य नहीं बनाया जा सकता।"
 
-#: app/services/auth_service.py:371
+#: app/services/auth_service.py:386
 msgid "Cannot deactivate the last active Admin."
 msgstr "अंतिम सक्रिय एडमिन को निष्क्रिय नहीं किया जा सकता।"
 
-#: app/services/claim_service.py:88
+#: app/services/claim_service.py:110 app/services/claim_service.py:236
 msgid "Only active members can submit payment claims."
 msgstr "केवल सक्रिय सदस्य ही भुगतान दावा सबमिट कर सकते हैं।"
 
-#: app/services/claim_service.py:92
+#: app/services/claim_service.py:114
 msgid "Please choose a valid month (YYYY-MM)."
 msgstr "कृपया सही माह (YYYY-MM) चुनें।"
 
-#: app/services/claim_service.py:97
+#: app/services/claim_service.py:119
 msgid "Month must be between Jan 2022 and 24 months ahead."
 msgstr "माह जनवरी 2022 से अगले 24 महीनों के बीच होना चाहिए।"
 
-#: app/services/claim_service.py:104 app/services/finance_service.py:243
+#: app/services/claim_service.py:126 app/services/claim_service.py:245
+#: app/services/donation_service.py:397 app/services/finance_service.py:246
+#: app/services/finance_service.py:597
 msgid "Please enter a valid payment date."
 msgstr "कृपया सही भुगतान तिथि दर्ज करें।"
 
-#: app/services/claim_service.py:106 app/services/finance_service.py:246
+#: app/services/claim_service.py:128 app/services/claim_service.py:242
+#: app/services/finance_service.py:249 app/services/finance_service.py:594
 msgid "Payment date cannot be in the future or before 2022."
 msgstr "भुगतान तिथि भविष्य में या 2022 से पहले नहीं हो सकती।"
 
-#: app/services/claim_service.py:110
+#: app/services/claim_service.py:132 app/services/claim_service.py:249
 msgid "Payment method for claims must be UPI or BANK_TRANSFER."
 msgstr "भुगतान दावे के लिए माध्यम UPI या BANK_TRANSFER होना चाहिए।"
 
-#: app/services/claim_service.py:114
+#: app/services/claim_service.py:136 app/services/claim_service.py:253
 msgid "Please enter a valid UPI UTR / Transaction Reference ID (4 to 60 characters)."
 msgstr "कृपया मान्य UPI UTR / ट्रांज़ैक्शन रेफ़रेंस आईडी (4 से 60 अक्षर) दर्ज करें।"
 
-#: app/services/claim_service.py:118
+#: app/services/claim_service.py:140 app/services/claim_service.py:257
 msgid "Note must be 255 characters or less."
 msgstr "टिप्पणी 255 अक्षरों या उससे कम होनी चाहिए।"
 
-#: app/services/claim_service.py:129
+#: app/services/claim_service.py:151
 #, python-format
 msgid "This month (%(month)s) is already marked PAID."
 msgstr "यह माह (%(month)s) पहले से ही PAID दर्ज है।"
 
-#: app/services/claim_service.py:137
+#: app/services/claim_service.py:159
 #, python-format
 msgid "You already have a pending claim awaiting verification for %(month)s."
 msgstr "%(month)s के लिए आपका एक दावा पहले से सत्यापन हेतु लंबित है।"
 
-#: app/services/claim_service.py:145
+#: app/services/claim_service.py:167
 #, python-format
 msgid "Reference ID '%(ref)s' is already recorded in an approved payment."
 msgstr "रेफ़रेंस आईडी '%(ref)s' पहले से किसी स्वीकृत भुगतान में दर्ज है।"
 
-#: app/services/claim_service.py:152
+#: app/services/claim_service.py:174
 #, python-format
 msgid "Reference ID '%(ref)s' has already been submitted in another claim."
 msgstr "रेफ़रेंस आईडी '%(ref)s' पहले से किसी अन्य दावे में सबमिट की जा चुकी है।"
 
-#: app/services/claim_service.py:192
+#: app/services/claim_service.py:214
 msgid "Duplicate pending claim or Reference ID already exists."
 msgstr "दोहरा लंबित दावा या रेफ़रेंस आईडी पहले से मौजूद है।"
 
-#: app/services/claim_service.py:221 app/services/claim_service.py:325
+#: app/services/claim_service.py:260
+msgid "Please select at least one member and month to allocate this payment."
+msgstr "इस भुगतान को आवंटित करने के लिए कृपया कम से कम एक सदस्य और माह चुनें।"
+
+#: app/services/claim_service.py:278
+#, python-format
+msgid "Reference ID '%(ref)s' is already used by another payment or claim."
+msgstr "रेफ़रेंस आईडी '%(ref)s' पहले से किसी अन्य भुगतान या दावे में उपयोग हो चुकी है।"
+
+#: app/services/claim_service.py:293
+#, python-format
+msgid "Row %(n)s: Please choose an active member."
+msgstr "पंक्ति %(n)s: कृपया एक सक्रिय सदस्य चुनें।"
+
+#: app/services/claim_service.py:298 app/services/finance_service.py:656
+#, python-format
+msgid "Row %(n)s: Invalid month for %(code)s."
+msgstr "पंक्ति %(n)s: %(code)s के लिए अमान्य माह।"
+
+#: app/services/claim_service.py:302
+#, python-format
+msgid "Duplicate member & month in batch: %(code)s (%(m)s)."
+msgstr "बैच में दोहरा सदस्य और माह: %(code)s (%(m)s)।"
+
+#: app/services/claim_service.py:311
+#, python-format
+msgid "%(name)s (%(code)s) is already PAID for %(m)s."
+msgstr "%(name)s (%(code)s) ने %(m)s का भुगतान पहले ही कर दिया है।"
+
+#: app/services/claim_service.py:376
+msgid "Duplicate Reference ID already exists."
+msgstr "यह रेफ़रेंस आईडी पहले से मौजूद है।"
+
+#: app/services/claim_service.py:406 app/services/claim_service.py:642
 msgid "Payment claim not found."
 msgstr "भुगतान दावा नहीं मिला।"
 
-#: app/services/claim_service.py:223
+#: app/services/claim_service.py:408
 msgid "Only PENDING claims can be approved."
 msgstr "केवल लंबित (PENDING) दावे ही स्वीकृत किए जा सकते हैं।"
 
-#: app/services/claim_service.py:231
-#, python-format
-msgid "%(name)s already has a PAID contribution for %(month)s."
-msgstr "%(name)s का %(month)s का योगदान पहले से PAID है।"
-
-#: app/services/claim_service.py:242
+#: app/services/claim_service.py:420
 #, python-format
 msgid "Reference ID '%(ref)s' is already used by an active contribution."
 msgstr "रेफ़रेंस आईडी '%(ref)s' पहले से किसी सक्रिय योगदान में उपयोग की गई है।"
 
-#: app/services/claim_service.py:298
+#: app/services/claim_service.py:436
+msgid "Batch payment claim has no member allocations."
+msgstr "बैच भुगतान दावे में कोई सदस्य आवंटन नहीं है।"
+
+#: app/services/claim_service.py:475 app/services/claim_service.py:558
+#, python-format
+msgid "%(name)s already has a PAID contribution for %(month)s."
+msgstr "%(name)s का %(month)s का योगदान पहले से PAID है।"
+
+#: app/services/claim_service.py:615
 msgid "Could not approve claim due to a duplicate month or reference ID."
 msgstr "दोहरे माह या रेफ़रेंस आईडी के कारण दावा स्वीकृत नहीं हो सका।"
 
-#: app/services/claim_service.py:315
+#: app/services/claim_service.py:632
 msgid "Please enter a clear reason (at least 5 characters) for rejecting this claim."
 msgstr "कृपया अस्वीकार करने का स्पष्ट कारण (कम से कम 5 अक्षर) लिखें।"
 
-#: app/services/claim_service.py:327
+#: app/services/claim_service.py:644
 msgid "Only PENDING claims can be rejected."
 msgstr "केवल लंबित (PENDING) दावे ही अस्वीकृत किए जा सकते हैं।"
 
-#: app/services/expense_service.py:37
+#: app/services/donation_service.py:71
+msgid "Donor name must be between 2 and 120 characters."
+msgstr "दाता का नाम 2 से 120 अक्षरों का होना चाहिए।"
+
+#: app/services/donation_service.py:74
+msgid "Please select a valid donor category."
+msgstr "कृपया मान्य दाता श्रेणी चुनें।"
+
+#: app/services/donation_service.py:76 app/services/public_content_service.py:414
+msgid "Please enter a valid contact phone number."
+msgstr "कृपया मान्य संपर्क फ़ोन नंबर दर्ज करें।"
+
+#: app/services/donation_service.py:78 app/services/public_content_service.py:416
+msgid "Please enter a valid email address."
+msgstr "कृपया मान्य ईमेल पता दर्ज करें।"
+
+#: app/services/donation_service.py:80
+msgid "Donation purpose must be between 3 and 150 characters."
+msgstr "दान का उद्देश्य 3 से 150 अक्षरों का होना चाहिए।"
+
+#: app/services/donation_service.py:87
+msgid "Donation amount must be greater than zero."
+msgstr "दान राशि शून्य से अधिक होनी चाहिए।"
+
+#: app/services/donation_service.py:89
+msgid "Donation amount is unrealistically large."
+msgstr "दान राशि अस्वाभाविक रूप से बहुत अधिक है।"
+
+#: app/services/donation_service.py:95
+msgid "Donation date must be between 2022-01-01 and today."
+msgstr "दान तिथि 2022-01-01 से आज के बीच होनी चाहिए।"
+
+#: app/services/donation_service.py:98
+msgid "Please enter a valid donation date."
+msgstr "कृपया मान्य दान तिथि दर्ज करें।"
+
+#: app/services/donation_service.py:101 app/services/finance_service.py:253
+#: app/services/finance_service.py:601
+msgid "Invalid payment method selected."
+msgstr "अमान्य भुगतान माध्यम चुना गया।"
+
+#: app/services/donation_service.py:105
+msgid "Transaction Reference / UTR / Cheque number is required for non-cash donations."
+msgstr "गैर-नकद दान के लिए ट्रांज़ैक्शन रेफ़रेंस / UTR / चेक नंबर अनिवार्य है।"
+
+#: app/services/donation_service.py:107 app/services/donation_service.py:404
+#: app/services/finance_service.py:265 app/services/finance_service.py:609
+msgid "Reference ID must be 60 characters or less."
+msgstr "रेफ़रेंस आईडी 60 अक्षरों या उससे कम होनी चाहिए।"
+
+#: app/services/donation_service.py:110
+msgid "Please mention the supporting record/receipt source for verified historical entries."
+msgstr "सत्यापित पुरानी प्रविष्टियों के लिए कृपया सहायक रजिस्टर / रसीद स्रोत लिखें।"
+
+#: app/services/donation_service.py:121
+#, python-format
+msgid "Reference ID '%(ref)s' is already used by another external donation."
+msgstr "रेफ़रेंस आईडी '%(ref)s' पहले से किसी अन्य बाहरी दान में उपयोग हो चुकी है।"
+
+#: app/services/donation_service.py:181
+msgid "Duplicate Reference ID already exists in external donations."
+msgstr "बाहरी दान में यह रेफ़रेंस आईडी पहले से मौजूद है।"
+
+#: app/services/donation_service.py:200 app/services/donation_service.py:233
+#: app/services/donation_service.py:266
+msgid "External donation not found."
+msgstr "बाहरी दान रिकॉर्ड नहीं मिला।"
+
+#: app/services/donation_service.py:202
+msgid "Only PENDING external donations can be verified."
+msgstr "केवल लंबित (PENDING) बाहरी दान ही सत्यापित किए जा सकते हैं।"
+
+#: app/services/donation_service.py:226
+msgid "Please enter a rejection reason (at least 5 characters)."
+msgstr "कृपया अस्वीकार करने का कारण (कम से कम 5 अक्षर) लिखें।"
+
+#: app/services/donation_service.py:235
+msgid "Only PENDING external donations can be rejected."
+msgstr "केवल लंबित (PENDING) बाहरी दान ही अस्वीकार किए जा सकते हैं।"
+
+#: app/services/donation_service.py:259
+msgid "Please provide a written reason (at least 5 characters) to reverse this donation."
+msgstr "कृपया इस दान को रिवर्स करने का लिखित कारण (कम से कम 5 अक्षर) दर्ज करें।"
+
+#: app/services/donation_service.py:268
+msgid "Only VERIFIED donations can be reversed."
+msgstr "केवल सत्यापित (VERIFIED) दान ही रिवर्स किए जा सकते हैं।"
+
+#: app/services/donation_service.py:366
+msgid "Please choose a valid income category."
+msgstr "कृपया मान्य आय श्रेणी चुनें।"
+
+#: app/services/donation_service.py:374
+msgid "Selected member was not found."
+msgstr "चयनित सदस्य नहीं मिला।"
+
+#: app/services/donation_service.py:378
+msgid "Invalid member selection."
+msgstr "अमान्य सदस्य चयन।"
+
+#: app/services/donation_service.py:381
+msgid "Contributor name must be between 2 and 120 characters."
+msgstr "योगदानकर्ता का नाम 2 से 120 अक्षरों का होना चाहिए।"
+
+#: app/services/donation_service.py:388
+msgid "Income amount must be greater than zero."
+msgstr "आय राशि शून्य से अधिक होनी चाहिए।"
+
+#: app/services/donation_service.py:394
+msgid "Payment date must be between 2022-01-01 and today."
+msgstr "भुगतान तिथि 2022-01-01 से आज के बीच होनी चाहिए।"
+
+#: app/services/donation_service.py:400
+msgid "Invalid payment method."
+msgstr "अमान्य भुगतान माध्यम।"
+
+#: app/services/donation_service.py:407
+msgid "Please specify the supporting source/register for historical records."
+msgstr "पुरानी प्रविष्टियों के लिए कृपया सहायक स्रोत / रजिस्टर लिखें।"
+
+#: app/services/donation_service.py:418
+#, python-format
+msgid "Reference ID '%(ref)s' is already used by another active income record."
+msgstr "रेफ़रेंस आईडी '%(ref)s' पहले से किसी अन्य सक्रिय आय रिकॉर्ड में उपयोग हो चुकी है।"
+
+#: app/services/donation_service.py:461
+msgid "Duplicate Reference ID already exists in income records."
+msgstr "आय रिकॉर्ड में यह रेफ़रेंस आईडी पहले से मौजूद है।"
+
+#: app/services/donation_service.py:470
+msgid "Please enter a written reason (at least 5 characters) to reverse this income record."
+msgstr "कृपया इस आय रिकॉर्ड को रिवर्स करने का लिखित कारण (कम से कम 5 अक्षर) दर्ज करें।"
+
+#: app/services/donation_service.py:477
+msgid "Income record not found."
+msgstr "आय रिकॉर्ड नहीं मिला।"
+
+#: app/services/donation_service.py:479
+msgid "This income record is already reversed."
+msgstr "यह आय रिकॉर्ड पहले ही रिवर्स किया जा चुका है।"
+
+#: app/services/expense_service.py:30
 msgid "Category name must be between 2 and 80 characters."
 msgstr "श्रेणी का नाम 2 से 80 अक्षरों का होना चाहिए।"
 
-#: app/services/expense_service.py:44
+#: app/services/expense_service.py:37
 msgid "A category with that name already exists."
 msgstr "इस नाम की श्रेणी पहले से मौजूद है।"
 
-#: app/services/expense_service.py:68
+#: app/services/expense_service.py:61
 msgid "Category not found."
 msgstr "श्रेणी नहीं मिली।"
 
-#: app/services/expense_service.py:153
-msgid "Uploaded receipt must have a valid extension (.jpg, .jpeg, .png, or .pdf)."
-msgstr "अपलोड की गई रसीद का एक्सटेंशन .jpg, .jpeg, .png या .pdf होना चाहिए।"
-
-#: app/services/expense_service.py:157
-msgid "Only JPG, PNG, and PDF files are allowed for receipts."
-msgstr "रसीद के लिए केवल JPG, PNG और PDF फ़ाइलें मान्य हैं।"
-
-#: app/services/expense_service.py:161
-msgid "Uploaded receipt file is empty."
-msgstr "अपलोड की गई रसीद फ़ाइल खाली है।"
-
-#: app/services/expense_service.py:163
-msgid "Uploaded receipt exceeds the 5 MB limit."
-msgstr "अपलोड की गई रसीद 5 MB की सीमा से अधिक है।"
-
-#: app/services/expense_service.py:167
-#, python-format
-msgid "The uploaded file contents do not match a valid %(ext)s file."
-msgstr "अपलोड की गई फ़ाइल की सामग्री मान्य %(ext)s फ़ाइल से मेल नहीं खाती।"
-
-#: app/services/expense_service.py:192
+#: app/services/expense_service.py:165
 msgid "Description must be between 3 and 255 characters."
 msgstr "विवरण 3 से 255 अक्षरों का होना चाहिए।"
 
-#: app/services/expense_service.py:194
+#: app/services/expense_service.py:167
 msgid "Receipt reference must be 100 characters or less."
 msgstr "रसीद संदर्भ 100 अक्षरों या उससे कम होना चाहिए।"
 
-#: app/services/expense_service.py:201
+#: app/services/expense_service.py:169
+msgid "Beneficiary name must be 120 characters or less."
+msgstr "लाभार्थी का नाम 120 अक्षरों या उससे कम होना चाहिए।"
+
+#: app/services/expense_service.py:171
+msgid "Beneficiary category must be 60 characters or less."
+msgstr "लाभार्थी श्रेणी 60 अक्षरों या उससे कम होनी चाहिए।"
+
+#: app/services/expense_service.py:173
+msgid "Please provide the supporting bill/register source for verified historical expenses."
+msgstr "सत्यापित पुराने खर्च के लिए कृपया सहायक बिल / रजिस्टर स्रोत लिखें।"
+
+#: app/services/expense_service.py:175 app/services/finance_service.py:270
+msgid "Historical source must be 150 characters or less."
+msgstr "पुराना स्रोत 150 अक्षरों या उससे कम होना चाहिए।"
+
+#: app/services/expense_service.py:182
 msgid "Amount must be greater than zero."
 msgstr "राशि शून्य से अधिक होनी चाहिए।"
 
-#: app/services/expense_service.py:203
+#: app/services/expense_service.py:184
 msgid "Amount is unrealistically large."
 msgstr "राशि अस्वाभाविक रूप से बहुत अधिक है।"
 
-#: app/services/expense_service.py:210
+#: app/services/expense_service.py:191
 msgid "Please enter a valid expense date."
 msgstr "कृपया सही खर्च तिथि दर्ज करें।"
 
-#: app/services/expense_service.py:212
+#: app/services/expense_service.py:193
 msgid "Expense date must be between 2022-01-01 and today."
 msgstr "खर्च तिथि 2022-01-01 से आज के बीच होनी चाहिए।"
 
-#: app/services/expense_service.py:223
+#: app/services/expense_service.py:204
 msgid "Please choose a valid active expense category."
 msgstr "कृपया एक मान्य सक्रिय खर्च श्रेणी चुनें।"
 
-#: app/services/expense_service.py:239
+#: app/services/expense_service.py:220
 msgid "Please choose an active Admin as the approver."
 msgstr "कृपया स्वीकृति के लिए एक सक्रिय एडमिन चुनें।"
 
-#: app/services/expense_service.py:299
+#: app/services/expense_service.py:285
 msgid "Please provide a clear written reason (at least 5 characters) for reversing this expense."
 msgstr "कृपया इस खर्च को रिवर्स करने का स्पष्ट लिखित कारण (कम से कम 5 अक्षर) दर्ज करें।"
 
-#: app/services/expense_service.py:306
+#: app/services/expense_service.py:292
 msgid "Expense record not found."
 msgstr "खर्च रिकॉर्ड नहीं मिला।"
 
-#: app/services/expense_service.py:308
+#: app/services/expense_service.py:294
 msgid "This expense has already been reversed."
 msgstr "यह खर्च पहले ही रिवर्स किया जा चुका है।"
 
@@ -554,31 +894,31 @@ msgstr "यह खर्च पहले ही रिवर्स किया 
 msgid "Payment received after day %(day)s of %(month)s"
 msgstr "%(month)s की %(day)s तारीख के बाद भुगतान प्राप्त हुआ"
 
-#: app/services/finance_service.py:227
+#: app/services/finance_service.py:230
 msgid "Please select a valid member."
 msgstr "कृपया एक मान्य सदस्य चुनें।"
 
-#: app/services/finance_service.py:231
+#: app/services/finance_service.py:234
 msgid "Please choose a valid contribution month (YYYY-MM)."
 msgstr "कृपया सही योगदान माह (YYYY-MM) चुनें।"
 
-#: app/services/finance_service.py:236
+#: app/services/finance_service.py:239
 msgid "Contribution month must be between Jan 2022 and 24 months ahead."
 msgstr "योगदान माह जनवरी 2022 से अगले 24 महीनों के बीच होना चाहिए।"
 
-#: app/services/finance_service.py:250
-msgid "Invalid payment method selected."
-msgstr "अमान्य भुगतान माध्यम चुना गया।"
-
-#: app/services/finance_service.py:256
+#: app/services/finance_service.py:263 app/services/finance_service.py:607
 msgid "Reference / Transaction ID is required for UPI and Bank Transfer payments."
 msgstr "UPI और बैंक ट्रांसफ़र के लिए रेफ़रेंस / ट्रांज़ैक्शन आईडी अनिवार्य है।"
 
-#: app/services/finance_service.py:258
-msgid "Reference ID must be 60 characters or less."
-msgstr "रेफ़रेंस आईडी 60 अक्षरों या उससे कम होनी चाहिए।"
+#: app/services/finance_service.py:268 app/services/finance_service.py:615
+msgid "Please enter the supporting register/receipt source for verified historical records."
+msgstr "सत्यापित पुराने रिकॉर्ड के लिए कृपया सहायक रजिस्टर / रसीद स्रोत दर्ज करें।"
 
-#: app/services/finance_service.py:275
+#: app/services/finance_service.py:272
+msgid "Remarks must be 255 characters or less."
+msgstr "टिप्पणी 255 अक्षरों या उससे कम होनी चाहिए।"
+
+#: app/services/finance_service.py:289
 #, python-format
 msgid ""
 "%(name)s (%(code)s) has already paid for %(month)s. Reverse the earlier entry first if it was a "
@@ -587,31 +927,70 @@ msgstr ""
 "%(name)s (%(code)s) ने %(month)s का भुगतान पहले ही कर दिया है। यदि यह गलती थी तो पहले पिछली "
 "प्रविष्टि रिवर्स करें।"
 
-#: app/services/finance_service.py:293 app/services/finance_service.py:340
+#: app/services/finance_service.py:315 app/services/finance_service.py:370
+#: app/services/finance_service.py:633
 #, python-format
 msgid "Reference ID '%(ref)s' is already used by another active payment."
 msgstr "रेफ़रेंस आईडी '%(ref)s' पहले से किसी अन्य सक्रिय भुगतान में उपयोग की जा चुकी है।"
 
-#: app/services/finance_service.py:332
+#: app/services/finance_service.py:362 app/services/finance_service.py:673
 #, python-format
 msgid "%(name)s (%(code)s) has already paid for %(month)s."
 msgstr "%(name)s (%(code)s) ने %(month)s का भुगतान पहले ही कर दिया है।"
 
-#: app/services/finance_service.py:342
+#: app/services/finance_service.py:372
 msgid "Payment could not be saved due to a database rule violation."
 msgstr "डेटाबेस नियम के कारण भुगतान सहेजा नहीं जा सका।"
 
-#: app/services/finance_service.py:361
+#: app/services/finance_service.py:391
 msgid "Please enter a clear written reason (at least 5 characters) for reversing this payment."
 msgstr "कृपया इस भुगतान को रिवर्स करने का स्पष्ट लिखित कारण (कम से कम 5 अक्षर) दर्ज करें।"
 
-#: app/services/finance_service.py:368
+#: app/services/finance_service.py:398
 msgid "Contribution record not found."
 msgstr "योगदान रिकॉर्ड नहीं मिला।"
 
-#: app/services/finance_service.py:370
+#: app/services/finance_service.py:400
 msgid "This contribution has already been reversed."
 msgstr "यह योगदान पहले ही रिवर्स किया जा चुका है।"
+
+#: app/services/finance_service.py:578
+msgid "Selected payer member was not found."
+msgstr "चयनित भुगतानकर्ता सदस्य नहीं मिला।"
+
+#: app/services/finance_service.py:585
+msgid "Invalid payer member selection."
+msgstr "अमान्य भुगतानकर्ता सदस्य चयन।"
+
+#: app/services/finance_service.py:588
+msgid "Payer name must be between 2 and 100 characters."
+msgstr "भुगतानकर्ता का नाम 2 से 100 अक्षरों का होना चाहिए।"
+
+#: app/services/finance_service.py:618
+msgid "Please select at least one member allocation."
+msgstr "कृपया कम से कम एक सदस्य आवंटन चुनें।"
+
+#: app/services/finance_service.py:651
+#, python-format
+msgid "Row %(n)s: Invalid member selected."
+msgstr "पंक्ति %(n)s: अमान्य सदस्य चुना गया।"
+
+#: app/services/finance_service.py:662
+#, python-format
+msgid "Duplicate entry in batch for %(code)s (%(month)s)."
+msgstr "बैच में %(code)s (%(month)s) के लिए दोहरी प्रविष्टि।"
+
+#: app/services/finance_service.py:766
+msgid "Could not save batch payment due to a duplicate month or reference ID."
+msgstr "दोहरे माह या रेफ़रेंस आईडी के कारण बैच भुगतान सहेजा नहीं जा सका।"
+
+#: app/services/finance_service.py:841
+msgid "Please enter a clear written reason (at least 5 characters) to reverse this transaction."
+msgstr "कृपया इस लेन-देन को रिवर्स करने का स्पष्ट लिखित कारण (कम से कम 5 अक्षर) दर्ज करें।"
+
+#: app/services/finance_service.py:850
+msgid "This payment transaction has already been reversed."
+msgstr "यह भुगतान लेन-देन पहले ही रिवर्स किया जा चुका है।"
 
 #: app/services/member_service.py:36
 msgid "Phone number must be a valid 10-digit mobile number."
@@ -629,144 +1008,570 @@ msgstr "पंजीकरण तिथि YYYY-MM-DD प्रारूप म�
 msgid "Registration date must be between 2020-01-01 and today."
 msgstr "पंजीकरण तिथि 2020-01-01 से आज के बीच होनी चाहिए।"
 
-#: app/services/member_service.py:63
+#: app/services/member_service.py:64 app/services/member_service.py:511
 msgid "Full name must be between 2 and 100 characters."
 msgstr "पूरा नाम 2 से 100 अक्षरों का होना चाहिए।"
 
-#: app/services/member_service.py:65
+#: app/services/member_service.py:66 app/services/member_service.py:513
 msgid "Father's name must be between 2 and 100 characters."
 msgstr "पिता का नाम 2 से 100 अक्षरों का होना चाहिए।"
 
-#: app/services/member_service.py:67
+#: app/services/member_service.py:68 app/services/member_service.py:522
+#: app/services/member_service.py:757
 msgid "Ward / area must be 50 characters or less."
 msgstr "वार्ड / क्षेत्र 50 अक्षरों या उससे कम होना चाहिए।"
 
-#: app/services/member_service.py:78
+#: app/services/member_service.py:70 app/services/member_service.py:524
+#: app/services/member_service.py:759
+msgid "Address must be 255 characters or less."
+msgstr "पता 255 अक्षरों या उससे कम होना चाहिए।"
+
+#: app/services/member_service.py:81
 msgid "Role must be MEMBER or ADMIN."
 msgstr "भूमिका MEMBER या ADMIN होनी चाहिए।"
 
-#: app/services/member_service.py:280
+#: app/services/member_service.py:288
 msgid "Cannot mark the last active Admin as INACTIVE."
 msgstr "अंतिम सक्रिय एडमिन को निष्क्रिय (INACTIVE) नहीं किया जा सकता।"
 
-#: app/services/member_service.py:389
+#: app/services/member_service.py:397
 msgid "CSV file must be saved in UTF-8 encoding (so Hindi and English text read cleanly)."
 msgstr "CSV फ़ाइल UTF-8 एन्कोडिंग में सहेजी होनी चाहिए (ताकि हिंदी और अंग्रेज़ी नाम सही पढ़ें जा सकें)।"
 
-#: app/services/member_service.py:393
+#: app/services/member_service.py:401
 msgid "CSV file is empty or missing a header row."
 msgstr "CSV फ़ाइल खाली है या हेडर पंक्ति गायब है।"
 
-#: app/services/member_service.py:400
+#: app/services/member_service.py:408
 #, python-format
 msgid "Missing required CSV columns: %(cols)s"
 msgstr "अनिवार्य CSV कॉलम गायब हैं: %(cols)s"
 
-#: app/services/member_service.py:408
+#: app/services/member_service.py:416
 msgid "CSV import is limited to 500 rows per upload."
 msgstr "एक बार में अधिकतम 500 पंक्तियाँ ही CSV से आयात की जा सकती हैं।"
 
-#: app/services/member_service.py:426
+#: app/services/member_service.py:434
 #, python-format
 msgid "Row %(num)s: %(msg)s"
 msgstr "पंक्ति %(num)s: %(msg)s"
 
-#: app/services/member_service.py:433
+#: app/services/member_service.py:441
 msgid "No valid member rows were found in the CSV file."
 msgstr "CSV फ़ाइल में कोई मान्य सदस्य पंक्ति नहीं मिली।"
 
-#: app/templates/base.html:20
+#: app/services/member_service.py:519
+msgid "Mobile number is required for self-registration."
+msgstr "स्व-पंजीकरण के लिए मोबाइल नंबर अनिवार्य है।"
+
+#: app/services/member_service.py:526
+msgid "Notes must be 255 characters or less."
+msgstr "नोट्स 255 अक्षरों या उससे कम होने चाहिए।"
+
+#: app/services/member_service.py:541
+msgid "A registration request with this mobile number is already pending review."
+msgstr "इस मोबाइल नंबर से एक पंजीकरण अनुरोध पहले से समीक्षा में लंबित है।"
+
+#: app/services/member_service.py:586 app/services/member_service.py:655
+msgid "Registration request not found."
+msgstr "पंजीकरण अनुरोध नहीं मिला।"
+
+#: app/services/member_service.py:588
+msgid "Only PENDING registration requests can be approved."
+msgstr "केवल लंबित (PENDING) पंजीकरण अनुरोध ही स्वीकृत किए जा सकते हैं।"
+
+#: app/services/member_service.py:648
+msgid "Please enter a clear reason (at least 5 characters) for rejecting this registration."
+msgstr "कृपया इस पंजीकरण को अस्वीकार करने का स्पष्ट कारण (कम से कम 5 अक्षर) लिखें।"
+
+#: app/services/member_service.py:657
+msgid "Only PENDING registration requests can be rejected."
+msgstr "केवल लंबित (PENDING) पंजीकरण अनुरोध ही अस्वीकार किए जा सकते हैं।"
+
+#: app/services/member_service.py:681
+msgid "Please enter a valid number of accounts to generate."
+msgstr "कृपया बनाने के लिए खातों की मान्य संख्या दर्ज करें।"
+
+#: app/services/member_service.py:683
+msgid "Please generate between 1 and 250 accounts in a single batch."
+msgstr "कृपया एक बैच में 1 से 250 के बीच खाते बनाएँ।"
+
+#: app/services/member_service.py:744
+msgid "Member profile not found."
+msgstr "सदस्य प्रोफ़ाइल नहीं मिला।"
+
+#: app/services/member_service.py:753
+msgid "Please enter your real full name (2 to 100 characters)."
+msgstr "कृपया अपना वास्तविक पूरा नाम (2 से 100 अक्षर) दर्ज करें।"
+
+#: app/services/member_service.py:755
+msgid "Please enter your father's full name."
+msgstr "कृपया अपने पिता का पूरा नाम दर्ज करें।"
+
+#: app/services/member_service.py:765
+msgid "Please enter your 10-digit mobile number."
+msgstr "कृपया अपना 10 अंकों का मोबाइल नंबर दर्ज करें।"
+
+#: app/services/public_content_service.py:70
+msgid "Name must be between 2 and 100 characters."
+msgstr "नाम 2 से 100 अक्षरों का होना चाहिए।"
+
+#: app/services/public_content_service.py:72
+msgid "Designation must be between 2 and 80 characters."
+msgstr "पद 2 से 80 अक्षरों का होना चाहिए।"
+
+#: app/services/public_content_service.py:74
+msgid "Short introduction must be 300 characters or less."
+msgstr "संक्षिप्त परिचय 300 अक्षरों या उससे कम होना चाहिए।"
+
+#: app/services/public_content_service.py:76
+msgid "Contact info must be 120 characters or less."
+msgstr "संपर्क जानकारी 120 अक्षरों या उससे कम होनी चाहिए।"
+
+#: app/services/public_content_service.py:85 app/services/public_content_service.py:170
+msgid "Leadership profile not found."
+msgstr "नेतृत्व प्रोफ़ाइल नहीं मिला।"
+
+#: app/services/public_content_service.py:247
+msgid "Activity title must be between 3 and 150 characters."
+msgstr "गतिविधि शीर्षक 3 से 150 अक्षरों का होना चाहिए।"
+
+#: app/services/public_content_service.py:249
+msgid "Please provide a clear description (at least 10 characters)."
+msgstr "कृपया स्पष्ट विवरण (कम से कम 10 अक्षर) लिखें।"
+
+#: app/services/public_content_service.py:251
+msgid "Please choose a valid type of assistance."
+msgstr "कृपया सहायता का मान्य प्रकार चुनें।"
+
+#: app/services/public_content_service.py:253
+msgid "Please choose a beneficiary category."
+msgstr "कृपया लाभार्थी श्रेणी चुनें।"
+
+#: app/services/public_content_service.py:258
+msgid "Activity date must be between 2022-01-01 and today."
+msgstr "गतिविधि तिथि 2022-01-01 से आज के बीच होनी चाहिए।"
+
+#: app/services/public_content_service.py:261
+msgid "Please enter a valid activity date."
+msgstr "कृपया मान्य गतिविधि तिथि दर्ज करें।"
+
+#: app/services/public_content_service.py:269
+msgid "Amount spent cannot be negative."
+msgstr "खर्च की गई राशि ऋणात्मक नहीं हो सकती।"
+
+#: app/services/public_content_service.py:271
+msgid "Invalid amount spent."
+msgstr "अमान्य खर्च राशि।"
+
+#: app/services/public_content_service.py:274
+msgid "Please confirm beneficiary privacy & permission before saving."
+msgstr "सहेजने से पहले कृपया लाभार्थी की गोपनीयता और अनुमति की पुष्टि करें।"
+
+#: app/services/public_content_service.py:343
+msgid "Activity not found."
+msgstr "गतिविधि नहीं मिली।"
+
+#: app/services/public_content_service.py:412
+msgid "Your name must be between 2 and 100 characters."
+msgstr "आपका नाम 2 से 100 अक्षरों का होना चाहिए।"
+
+#: app/services/public_content_service.py:418
+msgid "Subject must be between 3 and 150 characters."
+msgstr "विषय 3 से 150 अक्षरों का होना चाहिए।"
+
+#: app/services/public_content_service.py:420
+msgid "Message must be at least 10 characters."
+msgstr "संदेश कम से कम 10 अक्षरों का होना चाहिए।"
+
+#: app/services/public_content_service.py:462
+msgid "Invalid inquiry status."
+msgstr "अमान्य पूछताछ स्थिति।"
+
+#: app/services/public_content_service.py:465
+msgid "Inquiry not found."
+msgstr "संपर्क संदेश नहीं मिला।"
+
+#: app/services/upload_service.py:35
+msgid "Please select a file to upload."
+msgstr "कृपया अपलोड करने के लिए एक फ़ाइल चुनें।"
+
+#: app/services/upload_service.py:39
+msgid "Uploaded file must have a valid extension."
+msgstr "अपलोड की गई फ़ाइल का एक्सटेंशन मान्य होना चाहिए।"
+
+#: app/services/upload_service.py:45
+#, python-format
+msgid "Only %(exts)s files are allowed."
+msgstr "केवल %(exts)s फ़ाइलें ही मान्य हैं।"
+
+#: app/services/upload_service.py:49
+msgid "Uploaded file is empty."
+msgstr "अपलोड की गई फ़ाइल खाली है।"
+
+#: app/services/upload_service.py:52
+#, python-format
+msgid "Uploaded file exceeds the %(mb)s MB limit."
+msgstr "अपलोड की गई फ़ाइल %(mb)s MB की सीमा से अधिक है।"
+
+#: app/services/upload_service.py:56
+msgid "The uploaded file contents do not match a valid WEBP image."
+msgstr "अपलोड की गई फ़ाइल की सामग्री मान्य WEBP छवि से मेल नहीं खाती।"
+
+#: app/services/upload_service.py:60
+#, python-format
+msgid "The uploaded file contents do not match a valid %(ext)s file."
+msgstr "अपलोड की गई फ़ाइल की सामग्री मान्य %(ext)s फ़ाइल से मेल नहीं खाती।"
+
+#: app/templates/base.html:32
 msgid "Toggle navigation"
 msgstr "मेनू खोलें/बंद करें"
 
-#: app/templates/base.html:29 app/templates/dashboard/index.html:2
+#: app/templates/base.html:41 app/templates/dashboard/index.html:2
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
 
-#: app/templates/base.html:34 app/templates/members/list.html:2
+#: app/templates/base.html:47 app/templates/contributions/transactions.html:23
+#: app/templates/members/list.html:2
 msgid "Members"
 msgstr "सदस्य"
 
-#: app/templates/base.html:39 app/templates/contributions/index.html:2
-#: app/templates/dashboard/index.html:121 app/templates/reports/index.html:81
-#: app/templates/reports/index.html:112
+#: app/templates/base.html:53 app/templates/members/registrations.html:11
+msgid "All Members"
+msgstr "सभी सदस्य"
+
+#: app/templates/base.html:54 app/templates/members/form.html:2 app/templates/members/form.html:73
+#: app/templates/members/list.html:15
+msgid "Register Member"
+msgstr "सदस्य पंजीकृत करें"
+
+#: app/templates/base.html:57
+msgid "Self-Registrations"
+msgstr "स्व-पंजीकरण"
+
+#: app/templates/base.html:61
+msgid "Generate 60 Accounts"
+msgstr "60 खाते बनाएँ"
+
+#: app/templates/base.html:62 app/templates/members/list.html:12
+msgid "Import CSV"
+msgstr "CSV आयात"
+
+#: app/templates/base.html:68 app/templates/base.html:143 app/templates/contributions/index.html:2
+#: app/templates/dashboard/index.html:121 app/templates/reports/index.html:101
+#: app/templates/reports/index.html:136 app/templates/site/transparency.html:71
 msgid "Contributions"
 msgstr "योगदान"
 
-#: app/templates/base.html:44
-msgid "Pay UPI"
-msgstr "UPI भुगतान"
+#: app/templates/base.html:74
+msgid "Contribution Ledger"
+msgstr "योगदान खाता"
 
-#: app/templates/base.html:50 app/templates/contributions/index.html:24
-msgid "Claims"
-msgstr "दावे"
+#: app/templates/base.html:75
+msgid "Record Single Payment"
+msgstr "एकल भुगतान दर्ज करें"
 
-#: app/templates/base.html:59 app/templates/expenses/index.html:2 app/templates/reports/index.html:83
-#: app/templates/reports/index.html:114
+#: app/templates/base.html:76 app/templates/contributions/multi_record.html:2
+#: app/templates/contributions/record.html:11
+msgid "Multi-Member Payment"
+msgstr "बहु-सदस्य भुगतान"
+
+#: app/templates/base.html:77
+msgid "Batch Transactions"
+msgstr "बैच लेन-देन"
+
+#: app/templates/base.html:78 app/templates/contributions/index.html:20
+#: app/templates/contributions/pending_dues.html:2 app/templates/reports/index.html:71
+msgid "Pending Dues"
+msgstr "बकाया राशि"
+
+#: app/templates/base.html:81
+msgid "UPI Claims Queue"
+msgstr "UPI दावे कतार"
+
+#: app/templates/base.html:85 app/templates/contributions/pay_upi.html:2
+msgid "Pay Online via UPI"
+msgstr "UPI से ऑनलाइन भुगतान"
+
+#: app/templates/base.html:91
+msgid "Finance"
+msgstr "वित्त"
+
+#: app/templates/base.html:99 app/templates/finance/external_donations.html:2
+#: app/templates/reports/index.html:64 app/templates/site/donations.html:2
+#: app/templates/site/home.html:62
+msgid "External Donations"
+msgstr "बाहरी दान"
+
+#: app/templates/base.html:103 app/templates/reports/index.html:67 app/templates/reports/index.html:104
+#: app/templates/reports/index.html:139
+msgid "Other Income"
+msgstr "अन्य आय"
+
+#: app/templates/base.html:104 app/templates/base.html:145 app/templates/expenses/index.html:2
+#: app/templates/reports/index.html:105 app/templates/reports/index.html:140
+#: app/templates/site/transparency.html:71
 msgid "Expenses"
 msgstr "खर्च"
 
-#: app/templates/base.html:64 app/templates/reports/index.html:2
-msgid "Reports"
-msgstr "रिपोर्ट"
+#: app/templates/base.html:105
+msgid "Reports (CSV / Excel / PDF)"
+msgstr "रिपोर्ट (CSV / Excel / PDF)"
 
-#: app/templates/announcements/index.html:2 app/templates/base.html:69
+#: app/templates/base.html:111
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: app/templates/base.html:117
+msgid "Our Team (Leadership)"
+msgstr "हमारी टीम (नेतृत्व)"
+
+#: app/templates/base.html:118
+msgid "Activities & Impact Photos"
+msgstr "गतिविधियाँ और प्रभाव फ़ोटो"
+
+#: app/templates/base.html:119
+msgid "About Us & Login Guide"
+msgstr "हमारे बारे में और लॉगिन गाइड"
+
+#: app/templates/announcements/index.html:2 app/templates/base.html:120 app/templates/base.html:147
 msgid "Announcements"
 msgstr "सूचनाएँ"
 
-#: app/templates/base.html:75
+#: app/templates/admin/inquiries.html:2 app/templates/base.html:123
+msgid "Contact Inquiries"
+msgstr "संपर्क संदेश"
+
+#: app/templates/base.html:132
 msgid "Admin"
 msgstr "एडमिन"
 
-#: app/templates/admin/settings.html:2 app/templates/base.html:79
-msgid "Settings"
-msgstr "सेटिंग्स"
+#: app/templates/base.html:135
+msgid "Settings, Logo & Theme"
+msgstr "सेटिंग्स, लोगो और थीम"
 
-#: app/templates/admin/audit_log.html:2 app/templates/base.html:82
+#: app/templates/base.html:136
+msgid "SQL Backup & OneDrive"
+msgstr "SQL बैकअप और OneDrive"
+
+#: app/templates/admin/audit_log.html:2 app/templates/base.html:137
 msgid "Audit Trail"
 msgstr "ऑडिट ट्रेल"
 
-#: app/templates/admin/users.html:2 app/templates/base.html:85
+#: app/templates/admin/users.html:2 app/templates/base.html:138
 msgid "User Access"
 msgstr "उपयोगकर्ता एक्सेस"
 
-#: app/templates/base.html:88
+#: app/templates/base.html:139
 msgid "Phone Access"
 msgstr "फ़ोन एक्सेस"
 
-#: app/templates/base.html:95
+#: app/templates/base.html:144
+msgid "Pay UPI"
+msgstr "UPI भुगतान"
+
+#: app/templates/base.html:146 app/templates/reports/index.html:2
+msgid "Reports"
+msgstr "रिपोर्ट"
+
+#: app/templates/base.html:148
+msgid "My Profile"
+msgstr "मेरा प्रोफ़ाइल"
+
+#: app/templates/base.html:151
 msgid "Home"
 msgstr "होम"
 
-#: app/templates/base.html:102
+#: app/templates/base.html:152 app/templates/site/about.html:2
+msgid "About Us"
+msgstr "हमारे बारे में"
+
+#: app/templates/base.html:153 app/templates/site/team.html:2
+msgid "Our Team"
+msgstr "हमारी टीम"
+
+#: app/templates/base.html:154 app/templates/site/activities.html:2
+msgid "Our Activities"
+msgstr "हमारी गतिविधियाँ"
+
+#: app/templates/base.html:155 app/templates/site/transparency.html:71
+msgid "Donations"
+msgstr "दान"
+
+#: app/templates/base.html:156 app/templates/site/transparency.html:2
+msgid "Financial Transparency"
+msgstr "वित्तीय पारदर्शिता"
+
+#: app/templates/base.html:157 app/templates/site/contact.html:2
+msgid "Contact Us"
+msgstr "संपर्क करें"
+
+#: app/templates/base.html:163
 msgid "Language switch"
 msgstr "भाषा बदलें"
 
-#: app/templates/auth/login.html:35 app/templates/base.html:118
+#: app/templates/auth/login.html:39 app/templates/base.html:178
 msgid "Password"
 msgstr "पासवर्ड"
 
-#: app/templates/base.html:123
+#: app/templates/base.html:181
 msgid "Logout"
 msgstr "लॉग आउट"
 
-#: app/templates/auth/login.html:2 app/templates/base.html:128
+#: app/templates/auth/login.html:2 app/templates/auth/login.html:13 app/templates/base.html:185
+#: app/templates/site/home.html:24
 msgid "Member Login"
 msgstr "सदस्य लॉगिन"
 
-#: app/templates/base.html:143 app/templates/contributions/_reject_claim_modal.html:8
+#: app/templates/auth/login.html:2 app/templates/base.html:188 app/templates/base.html:221
+msgid "Admin Login"
+msgstr "एडमिन लॉगिन"
+
+#: app/templates/base.html:203 app/templates/contributions/_reject_claim_modal.html:8
 #: app/templates/contributions/_reverse_modal.html:8 app/templates/expenses/_reverse_modal.html:8
 msgid "Close"
 msgstr "बंद करें"
 
-#: app/templates/base.html:158 app/templates/contributions/receipt.html:20
-#: app/templates/public/home.html:9
+#: app/templates/base.html:218 app/templates/contributions/receipt.html:20
+#: app/templates/site/home.html:13
 msgid "Founded"
 msgstr "स्थापना"
 
-#: app/templates/base.html:158
-msgid "Transparent Village Community Fund"
-msgstr "पारदर्शी ग्राम सामुदायिक कोष"
+#: app/templates/base.html:219
+msgid "First-Login Guide"
+msgstr "पहली बार लॉगिन गाइड"
+
+#: app/templates/base.html:220 app/templates/site/home.html:27
+msgid "Join SEG"
+msgstr "SEG से जुड़ें"
+
+#: app/templates/admin/activities.html:2
+msgid "Manage Activities & Impact Gallery"
+msgstr "गतिविधियाँ और प्रभाव गैलरी प्रबंधन"
+
+#: app/templates/admin/activities.html:7
+msgid "Social Welfare Activities & Impact Gallery"
+msgstr "समाज कल्याण गतिविधियाँ और प्रभाव गैलरी"
+
+#: app/templates/admin/activities.html:8
+msgid "Upload verified social work photographs and stories while protecting beneficiary privacy."
+msgstr "लाभार्थी की गोपनीयता सुरक्षित रखते हुए सत्यापित सामाजिक कार्य की फ़ोटो और विवरण अपलोड करें।"
+
+#: app/templates/admin/activities.html:10
+msgid "View Public Gallery"
+msgstr "पब्लिक गैलरी देखें"
+
+#: app/templates/admin/activities.html:14
+msgid "Publish New Activity"
+msgstr "नई गतिविधि प्रकाशित करें"
+
+#: app/templates/admin/activities.html:19
+msgid "Activity Title"
+msgstr "गतिविधि शीर्षक"
+
+#: app/templates/admin/activities.html:20
+msgid "e.g., Support for Girl Marriage in Village"
+msgstr "उदा. गाँव में कन्या विवाह हेतु सहायता"
+
+#: app/templates/admin/activities.html:23
+msgid "Activity Date"
+msgstr "गतिविधि तिथि"
+
+#: app/templates/admin/activities.html:27
+msgid "Amount Spent (Optional)"
+msgstr "खर्च राशि (वैकल्पिक)"
+
+#: app/templates/admin/activities.html:31
+msgid "Type of Assistance"
+msgstr "सहायता का प्रकार"
+
+#: app/templates/admin/activities.html:37
+msgid "Beneficiary Category"
+msgstr "लाभार्थी श्रेणी"
+
+#: app/templates/admin/activities.html:43
+msgid "Upload Photographs (1 or more)"
+msgstr "फ़ोटो अपलोड करें (1 या अधिक)"
+
+#: app/templates/admin/activities.html:47 app/templates/reports/index.html:281
+msgid "Description"
+msgstr "विवरण"
+
+#: app/templates/admin/activities.html:55
+msgid ""
+"Privacy Confirmation: I confirm no private beneficiary details or photographs are published "
+"without appropriate consent."
+msgstr ""
+"गोपनीयता पुष्टि: मैं पुष्टि करता/करती हूँ कि बिना उचित सहमति के किसी लाभार्थी की निजी जानकारी या "
+"फ़ोटो प्रकाशित नहीं की गई है।"
+
+#: app/templates/admin/activities.html:60
+msgid "Publish immediately on public website"
+msgstr "पब्लिक वेबसाइट पर तुरंत प्रकाशित करें"
+
+#: app/templates/admin/activities.html:65
+msgid "Save Activity"
+msgstr "गतिविधि सहेजें"
+
+#: app/templates/admin/activities.html:74 app/templates/expenses/index.html:75
+#: app/templates/finance/external_donations.html:49 app/templates/reports/index.html:279
+#: app/templates/reports/index.html:313 app/templates/reports/index.html:345
+msgid "Date"
+msgstr "तिथि"
+
+#: app/templates/admin/activities.html:75
+msgid "Title & Category"
+msgstr "शीर्षक और श्रेणी"
+
+#: app/templates/admin/activities.html:76
+msgid "Photos"
+msgstr "फ़ोटो"
+
+#: app/templates/admin/activities.html:77 app/templates/admin/inquiries.html:16
+#: app/templates/admin/team.html:70 app/templates/contributions/claims.html:35
+#: app/templates/contributions/index.html:78 app/templates/contributions/index.html:116
+#: app/templates/contributions/member_history.html:56 app/templates/contributions/pay_upi.html:169
+#: app/templates/contributions/transactions.html:26 app/templates/dashboard/index.html:198
+#: app/templates/dashboard/index.html:240 app/templates/expenses/categories.html:34
+#: app/templates/expenses/index.html:45 app/templates/expenses/index.html:80
+#: app/templates/finance/external_donations.html:128 app/templates/finance/income_records.html:97
+#: app/templates/members/list.html:43 app/templates/members/list.html:90
+#: app/templates/members/registrations.html:44 app/templates/reports/index.html:215
+#: app/templates/reports/index.html:260 app/templates/reports/index.html:284
+#: app/templates/reports/index.html:317 app/templates/reports/index.html:349
+msgid "Status"
+msgstr "स्थिति"
+
+#: app/templates/admin/activities.html:78 app/templates/admin/audit_log.html:58
+#: app/templates/contributions/claims.html:36 app/templates/contributions/pending_dues.html:49
+#: app/templates/expenses/categories.html:35 app/templates/expenses/index.html:82
+#: app/templates/finance/income_records.html:98
+msgid "Action"
+msgstr "कार्रवाई"
+
+#: app/templates/admin/activities.html:90
+msgid "photo(s)"
+msgstr "फ़ोटो"
+
+#: app/templates/admin/activities.html:91
+msgid "Published"
+msgstr "प्रकाशित"
+
+#: app/templates/admin/activities.html:91
+msgid "Draft"
+msgstr "ड्राफ्ट"
+
+#: app/templates/admin/activities.html:95
+msgid "Unpublish"
+msgstr "अप्रकाशित करें"
+
+#: app/templates/admin/activities.html:95
+msgid "Publish"
+msgstr "प्रकाशित करें"
+
+#: app/templates/admin/activities.html:100
+msgid "No social activities added yet."
+msgstr "अभी तक कोई सामाजिक गतिविधि नहीं जोड़ी गई है।"
 
 #: app/templates/admin/audit_log.html:7
 msgid "Immutable Audit Trail"
@@ -800,9 +1605,10 @@ msgstr "तिथि से"
 msgid "To Date"
 msgstr "तिथि तक"
 
-#: app/templates/admin/audit_log.html:43 app/templates/contributions/index.html:83
-#: app/templates/contributions/pending_dues.html:31 app/templates/expenses/index.html:53
-#: app/templates/members/list.html:71 app/templates/reports/index.html:240
+#: app/templates/admin/audit_log.html:43 app/templates/contributions/index.html:94
+#: app/templates/contributions/pending_dues.html:31 app/templates/expenses/index.html:61
+#: app/templates/finance/external_donations.html:113 app/templates/members/list.html:71
+#: app/templates/reports/index.html:268
 msgid "Filter"
 msgstr "फ़िल्टर"
 
@@ -813,12 +1619,6 @@ msgstr "कब"
 #: app/templates/admin/audit_log.html:57
 msgid "Who"
 msgstr "किसने"
-
-#: app/templates/admin/audit_log.html:58 app/templates/contributions/claims.html:36
-#: app/templates/contributions/pending_dues.html:49 app/templates/expenses/categories.html:35
-#: app/templates/expenses/index.html:74
-msgid "Action"
-msgstr "कार्रवाई"
 
 #: app/templates/admin/audit_log.html:59
 msgid "Table / ID"
@@ -851,6 +1651,130 @@ msgstr "पिछला"
 #: app/templates/admin/audit_log.html:102 app/templates/members/list.html:158
 msgid "Next"
 msgstr "अगला"
+
+#: app/templates/admin/backups.html:2
+msgid "SQL Backup & OneDrive Sync"
+msgstr "SQL बैकअप और OneDrive सिंक"
+
+#: app/templates/admin/backups.html:7
+msgid "Automated SQL Backup & OneDrive Sync"
+msgstr "स्वचालित SQL बैकअप और OneDrive सिंक"
+
+#: app/templates/admin/backups.html:8
+msgid ""
+"Back up the MySQL database (triggers, views, data) and uploaded receipts directly to your "
+"OneDrive synced folder."
+msgstr ""
+"MySQL डेटाबेस (ट्रिगर, व्यू, डेटा) और अपलोड की गई रसीदों का बैकअप सीधे अपने OneDrive सिंक फ़ोल्डर"
+" में लें।"
+
+#: app/templates/admin/backups.html:13
+msgid "Run Backup to OneDrive Now"
+msgstr "अभी OneDrive में बैकअप लें"
+
+#: app/templates/admin/backups.html:21
+msgid "OneDrive Synced Backup Folder"
+msgstr "OneDrive सिंक बैकअप फ़ोल्डर"
+
+#: app/templates/admin/backups.html:27
+msgid "Local Backup Folder"
+msgstr "स्थानीय बैकअप फ़ोल्डर"
+
+#: app/templates/admin/backups.html:34
+msgid "Daily Windows Automatic Schedule"
+msgstr "दैनिक Windows स्वचालित शेड्यूल"
+
+#: app/templates/admin/backups.html:36
+msgid ""
+"To schedule automatic daily 2:00 AM backups to your OneDrive folder on Windows, run this command "
+"once in PowerShell:"
+msgstr ""
+"Windows पर रोज़ रात 2:00 बजे OneDrive फ़ोल्डर में स्वचालित बैकअप शेड्यूल करने के लिए PowerShell "
+"में यह कमांड एक बार चलाएँ:"
+
+#: app/templates/admin/backups.html:44
+msgid "OneDrive Backup Files"
+msgstr "OneDrive बैकअप फ़ाइलें"
+
+#: app/templates/admin/backups.html:48 app/templates/admin/backups.html:72
+msgid "Filename"
+msgstr "फ़ाइल नाम"
+
+#: app/templates/admin/backups.html:48 app/templates/admin/backups.html:72
+msgid "Size"
+msgstr "आकार"
+
+#: app/templates/admin/backups.html:48
+msgid "Created"
+msgstr "निर्मित"
+
+#: app/templates/admin/backups.html:58
+msgid "No backups in OneDrive folder yet."
+msgstr "OneDrive फ़ोल्डर में अभी कोई बैकअप नहीं है।"
+
+#: app/templates/admin/backups.html:68
+msgid "Local Server Backups (Downloadable)"
+msgstr "स्थानीय सर्वर बैकअप (डाउनलोड योग्य)"
+
+#: app/templates/admin/backups.html:72
+msgid "Download"
+msgstr "डाउनलोड करें"
+
+#: app/templates/admin/backups.html:86
+msgid "No local backups yet."
+msgstr "अभी तक कोई स्थानीय बैकअप नहीं है।"
+
+#: app/templates/admin/content.html:2
+msgid "Manage About Us & Login Guide"
+msgstr "हमारे बारे में और लॉगिन गाइड प्रबंधन"
+
+#: app/templates/admin/content.html:7
+msgid "Society History, Aim, Vision & Member Guide"
+msgstr "समिति इतिहास, उद्देश्य, दृष्टिकोण और सदस्य गाइड"
+
+#: app/templates/admin/content.html:8
+msgid "Edit all About Us sections and the First-Time Member Login Guide directly without changing code."
+msgstr "बिना कोड बदले 'हमारे बारे में' के सभी भाग और पहली बार लॉगिन गाइड सीधे संपादित करें।"
+
+#: app/templates/admin/content.html:10
+msgid "View Public About Us"
+msgstr "पब्लिक 'हमारे बारे में' देखें"
+
+#: app/templates/admin/content.html:18
+msgid "Section Heading"
+msgstr "अनुभाग शीर्षक"
+
+#: app/templates/admin/content.html:22
+msgid "Content"
+msgstr "सामग्री"
+
+#: app/templates/admin/content.html:28
+msgid "Save All Content Sections"
+msgstr "सभी सामग्री अनुभाग सहेजें"
+
+#: app/templates/admin/inquiries.html:6
+msgid "Contact Us Inquiries"
+msgstr "संपर्क संदेश सूची"
+
+#: app/templates/admin/inquiries.html:14
+msgid "Sender"
+msgstr "प्रेषक"
+
+#: app/templates/admin/inquiries.html:15
+msgid "Subject & Message"
+msgstr "विषय और संदेश"
+
+#: app/templates/admin/inquiries.html:17
+msgid "Update"
+msgstr "अपडेट करें"
+
+#: app/templates/admin/inquiries.html:43
+msgid "Save"
+msgstr "सहेजें"
+
+#: app/templates/admin/inquiries.html:48
+msgid "No contact inquiries yet."
+msgstr "अभी तक कोई संपर्क संदेश नहीं है।"
 
 #: app/templates/admin/phone_access.html:2 app/templates/admin/phone_access.html:8
 msgid "Phone Display & Mobile Access"
@@ -947,6 +1871,10 @@ msgstr ""
 "याद रखें: प्रत्येक भुगतान दावे के लिए अभी भी आपके बैंक/UPI ऐप से एडमिन के 1-क्लिक सत्यापन की "
 "आवश्यकता होती है।"
 
+#: app/templates/admin/settings.html:2
+msgid "Settings"
+msgstr "सेटिंग्स"
+
 #: app/templates/admin/settings.html:8
 msgid "SEG Portal Settings"
 msgstr "SEG पोर्टल सेटिंग्स"
@@ -1027,9 +1955,162 @@ msgstr "यह सेट होने पर सदस्यों को डा
 msgid "UPI Payee Display Name"
 msgstr "UPI प्राप्तकर्ता का नाम"
 
-#: app/templates/admin/settings.html:86
+#: app/templates/admin/settings.html:85
+msgid "Official Society Logo & Interface Theme Colors"
+msgstr "समिति का आधिकारिक लोगो और थीम रंग"
+
+#: app/templates/admin/settings.html:88
+msgid "Official SEG Logo (PNG / JPG / WEBP)"
+msgstr "आधिकारिक SEG लोगो (PNG / JPG / WEBP)"
+
+#: app/templates/admin/settings.html:95
+msgid "Remove current logo"
+msgstr "वर्तमान लोगो हटाएँ"
+
+#: app/templates/admin/settings.html:103
+msgid "Primary Color"
+msgstr "मुख्य रंग"
+
+#: app/templates/admin/settings.html:107
+msgid "Dark Header / Hover"
+msgstr "गहरा हेडर / होवर रंग"
+
+#: app/templates/admin/settings.html:111
+msgid "Accent Color"
+msgstr "हाइलाइट रंग"
+
+#: app/templates/admin/settings.html:115
+msgid "Page Tint"
+msgstr "पेज पृष्ठभूमि रंग"
+
+#: app/templates/admin/settings.html:122
+msgid "Public Contact Details"
+msgstr "पब्लिक संपर्क विवरण"
+
+#: app/templates/admin/settings.html:125
+msgid "Contact Phone"
+msgstr "संपर्क फ़ोन"
+
+#: app/templates/admin/settings.html:129
+msgid "Contact Email"
+msgstr "संपर्क ईमेल"
+
+#: app/templates/admin/settings.html:133
+msgid "Public Address"
+msgstr "पब्लिक पता"
+
+#: app/templates/admin/settings.html:139
 msgid "Save Settings"
 msgstr "सेटिंग्स सहेजें"
+
+#: app/templates/admin/team.html:2
+msgid "Manage Our Team"
+msgstr "हमारी टीम प्रबंधन"
+
+#: app/templates/admin/team.html:7
+msgid "Leadership & Committee Team Management"
+msgstr "नेतृत्व और समिति टीम प्रबंधन"
+
+#: app/templates/admin/team.html:8
+msgid ""
+"Add, edit, or hide Founder, President, Vice President, Secretary, Treasurer, and committee "
+"profiles."
+msgstr ""
+"संस्थापक, अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष और समिति सदस्यों के प्रोफ़ाइल जोड़ें, संपादित करें"
+" या छुपाएँ।"
+
+#: app/templates/admin/team.html:10
+msgid "View Public Team Page"
+msgstr "पब्लिक टीम पेज देखें"
+
+#: app/templates/admin/team.html:14
+msgid "Edit Profile"
+msgstr "प्रोफ़ाइल संपादित करें"
+
+#: app/templates/admin/team.html:14
+msgid "Add Leadership Profile"
+msgstr "नेतृत्व प्रोफ़ाइल जोड़ें"
+
+#: app/templates/admin/team.html:22 app/templates/auth/complete_profile.html:22
+#: app/templates/auth/register.html:17 app/templates/members/form.html:30
+#: app/templates/members/import.html:49 app/templates/members/list.html:85
+msgid "Full Name"
+msgstr "पूरा नाम"
+
+#: app/templates/admin/team.html:26
+msgid "Designation"
+msgstr "पद"
+
+#: app/templates/admin/team.html:33
+msgid "Display Order"
+msgstr "प्रदर्शन क्रम"
+
+#: app/templates/admin/team.html:37
+msgid "Photo"
+msgstr "फ़ोटो"
+
+#: app/templates/admin/team.html:41
+msgid "Short Introduction (Optional)"
+msgstr "संक्षिप्त परिचय (वैकल्पिक)"
+
+#: app/templates/admin/team.html:45
+msgid "Optional Contact Info"
+msgstr "वैकल्पिक संपर्क जानकारी"
+
+#: app/templates/admin/team.html:49
+msgid "Responsibilities (Optional)"
+msgstr "जिम्मेदारियाँ (वैकल्पिक)"
+
+#: app/templates/admin/team.html:54
+msgid "Save Profile"
+msgstr "प्रोफ़ाइल सहेजें"
+
+#: app/templates/admin/team.html:56
+msgid "Cancel Edit"
+msgstr "संपादन रद्द करें"
+
+#: app/templates/admin/team.html:67
+msgid "Order"
+msgstr "क्रम"
+
+#: app/templates/admin/team.html:68
+msgid "Name & Designation"
+msgstr "नाम और पद"
+
+#: app/templates/admin/team.html:69
+msgid "Intro / Responsibilities"
+msgstr "परिचय / जिम्मेदारियाँ"
+
+#: app/templates/admin/team.html:71 app/templates/admin/users.html:38
+#: app/templates/contributions/index.html:117 app/templates/contributions/member_history.html:57
+#: app/templates/finance/external_donations.html:129 app/templates/members/list.html:91
+#: app/templates/members/registrations.html:45
+msgid "Actions"
+msgstr "कार्रवाई"
+
+#: app/templates/admin/team.html:93
+msgid "Visible"
+msgstr "दृश्यमान"
+
+#: app/templates/admin/team.html:93
+msgid "Hidden"
+msgstr "छुपा हुआ"
+
+#: app/templates/admin/team.html:95 app/templates/members/list.html:123
+msgid "Edit"
+msgstr "संपादित करें"
+
+#: app/templates/admin/team.html:98
+msgid "Hide"
+msgstr "छुपाएँ"
+
+#: app/templates/admin/team.html:98
+msgid "Show"
+msgstr "दिखाएँ"
+
+#: app/templates/admin/team.html:103
+msgid "No leadership profiles added yet."
+msgstr "अभी तक कोई नेतृत्व प्रोफ़ाइल नहीं जोड़ी गई है।"
 
 #: app/templates/admin/users.html:7
 msgid "User Access & Password Resets"
@@ -1054,15 +2135,16 @@ msgstr ""
 "इसे अभी कॉपी कर लें — यह केवल एक बार दिखाया जाता है। लॉगिन करने पर सदस्य को इसे बदलना अनिवार्य "
 "होगा।"
 
-#: app/templates/admin/users.html:33 app/templates/auth/login.html:19
+#: app/templates/admin/users.html:33 app/templates/auth/login.html:23
 #: app/templates/contributions/pending_dues.html:44 app/templates/contributions/receipt.html:38
+#: app/templates/contributions/transaction_detail.html:27 app/templates/members/bulk_generate.html:65
 #: app/templates/members/import.html:48 app/templates/members/list.html:84
-#: app/templates/reports/index.html:289
+#: app/templates/reports/index.html:381
 msgid "Member ID"
 msgstr "सदस्य आईडी"
 
 #: app/templates/admin/users.html:34 app/templates/contributions/pending_dues.html:45
-#: app/templates/reports/index.html:290
+#: app/templates/reports/index.html:382
 msgid "Name"
 msgstr "नाम"
 
@@ -1077,11 +2159,6 @@ msgstr "खाता स्थिति"
 #: app/templates/admin/users.html:37
 msgid "Last Login"
 msgstr "अंतिम लॉगिन"
-
-#: app/templates/admin/users.html:38 app/templates/contributions/index.html:106
-#: app/templates/contributions/member_history.html:57 app/templates/members/list.html:91
-msgid "Actions"
-msgstr "कार्रवाई"
 
 #: app/templates/admin/users.html:48
 msgid "Member Inactive"
@@ -1153,7 +2230,7 @@ msgstr "नई सूचना प्रकाशित करें"
 msgid "Title"
 msgstr "शीर्षक"
 
-#: app/templates/announcements/index.html:17
+#: app/templates/announcements/index.html:17 app/templates/site/contact.html:45
 msgid "Message"
 msgstr "संदेश"
 
@@ -1219,21 +2296,142 @@ msgstr "नया पासवर्ड पुष्टि करें"
 msgid "Update Password"
 msgstr "पासवर्ड अपडेट करें"
 
-#: app/templates/auth/login.html:10 app/templates/public/home.html:20
-msgid "Member & Admin Login"
-msgstr "सदस्य एवं एडमिन लॉगिन"
+#: app/templates/auth/complete_profile.html:2
+msgid "Verify & Complete Profile"
+msgstr "प्रोफ़ाइल सत्यापित और पूरा करें"
 
-#: app/templates/auth/login.html:31
-msgid "Enter your assigned SEG Member ID (for example, SEG-0001)."
-msgstr "अपना निर्धारित SEG सदस्य आईडी दर्ज करें (जैसे SEG-0001)।"
+#: app/templates/auth/complete_profile.html:11
+msgid "Complete & Verify Your Profile"
+msgstr "अपना प्रोफ़ाइल पूरा और सत्यापित करें"
 
-#: app/templates/auth/login.html:47
+#: app/templates/auth/complete_profile.html:11
+msgid "My Member Profile"
+msgstr "मेरा सदस्य प्रोफ़ाइल"
+
+#: app/templates/auth/complete_profile.html:14
+msgid ""
+"Please confirm your personal details and mobile number so your contribution receipts and records "
+"stay accurate."
+msgstr "कृपया अपनी व्यक्तिगत जानकारी और मोबाइल नंबर की पुष्टि करें ताकि आपकी रसीदें और रिकॉर्ड सटीक रहें।"
+
+#: app/templates/auth/complete_profile.html:26 app/templates/auth/register.html:21
+#: app/templates/members/form.html:35 app/templates/members/list.html:86
+#: app/templates/members/registrations.html:41
+msgid "Father's Name"
+msgstr "पिता का नाम"
+
+#: app/templates/auth/complete_profile.html:30 app/templates/auth/register.html:25
+msgid "10-Digit Mobile Number"
+msgstr "10 अंकों का मोबाइल नंबर"
+
+#: app/templates/auth/complete_profile.html:34 app/templates/contributions/pending_dues.html:27
+#: app/templates/contributions/receipt.html:46 app/templates/members/list.html:51
+msgid "Ward / Area"
+msgstr "वार्ड / क्षेत्र"
+
+#: app/templates/auth/complete_profile.html:38
+msgid "Full Address"
+msgstr "पूरा पता"
+
+#: app/templates/auth/complete_profile.html:45
+msgid "Verify & Save Profile"
+msgstr "सत्यापित करें और प्रोफ़ाइल सहेजें"
+
+#: app/templates/auth/complete_profile.html:48
+msgid "Back to Dashboard"
+msgstr "डैशबोर्ड पर वापस जाएँ"
+
+#: app/templates/auth/first_login_guide.html:2 app/templates/auth/first_login_guide.html:9
+msgid "First-Time Member Login Guide"
+msgstr "पहली बार सदस्य लॉगिन गाइड"
+
+#: app/templates/auth/first_login_guide.html:8
+msgid "Member Onboarding"
+msgstr "सदस्य ऑनबोर्डिंग"
+
+#: app/templates/auth/first_login_guide.html:15
+msgid "Go to Member Login"
+msgstr "सदस्य लॉगिन पर जाएँ"
+
+#: app/templates/auth/first_login_guide.html:18
+msgid "New Member Self-Registration"
+msgstr "नए सदस्य का स्व-पंजीकरण"
+
+#: app/templates/auth/login.html:13
+msgid "Secure Administrator Login"
+msgstr "सुरक्षित एडमिनिस्ट्रेटर लॉगिन"
+
+#: app/templates/auth/login.html:23
+msgid "Admin ID"
+msgstr "एडमिन आईडी"
+
+#: app/templates/auth/login.html:35
+msgid "Enter your assigned SEG ID (for example, SEG-0001)."
+msgstr "अपना निर्धारित SEG आईडी दर्ज करें (जैसे SEG-0001)।"
+
+#: app/templates/auth/login.html:51
+msgid "Sign In as Admin"
+msgstr "एडमिन के रूप में साइन इन करें"
+
+#: app/templates/auth/login.html:51
 msgid "Sign In"
 msgstr "लॉग इन करें"
 
-#: app/templates/auth/login.html:53
-msgid "Forgot your password? Ask an SEG Admin in Gorhand to reset it."
-msgstr "पासवर्ड भूल गए? गोहरंद में किसी SEG एडमिन से रीसेट करवाएं।"
+#: app/templates/auth/login.html:58
+msgid "Go to Regular Member Login"
+msgstr "सामान्य सदस्य लॉगिन पर जाएँ"
+
+#: app/templates/auth/login.html:61
+msgid "First time logging in? Read our step-by-step guide"
+msgstr "पहली बार लॉग इन कर रहे हैं? चरण-दर-चरण गाइड पढ़ें"
+
+#: app/templates/auth/login.html:64
+msgid "Not registered yet? Submit Member Self-Registration"
+msgstr "अभी तक पंजीकृत नहीं हैं? सदस्य स्व-पंजीकरण सबमिट करें"
+
+#: app/templates/auth/login.html:67
+msgid "Administrator Login"
+msgstr "एडमिनिस्ट्रेटर लॉगिन"
+
+#: app/templates/auth/register.html:2
+msgid "Member Self-Registration"
+msgstr "सदस्य स्व-पंजीकरण"
+
+#: app/templates/auth/register.html:8
+msgid "Register as an SEG Member"
+msgstr "SEG सदस्य के रूप में पंजीकरण करें"
+
+#: app/templates/auth/register.html:10
+msgid ""
+"Submit your details below. Once an SEG Admin verifies and approves your request, you will receive"
+" your unique Member ID (SEG-XXXX) and temporary login password."
+msgstr ""
+"नीचे अपना विवरण सबमिट करें। SEG एडमिन द्वारा सत्यापित और स्वीकृत होने पर आपको आपका यूनिक सदस्य "
+"आईडी (SEG-XXXX) और अस्थायी पासवर्ड मिलेगा।"
+
+#: app/templates/auth/register.html:29 app/templates/members/form.html:56
+msgid "Registration Date"
+msgstr "पंजीकरण तिथि"
+
+#: app/templates/auth/register.html:33
+msgid "Ward / Area (Optional)"
+msgstr "वार्ड / क्षेत्र (वैकल्पिक)"
+
+#: app/templates/auth/register.html:37
+msgid "Full Address (Optional)"
+msgstr "पूरा पता (वैकल्पिक)"
+
+#: app/templates/auth/register.html:41 app/templates/expenses/record.html:98
+msgid "Notes (Optional)"
+msgstr "टिप्पणी (वैकल्पिक)"
+
+#: app/templates/auth/register.html:48
+msgid "Submit Registration Request"
+msgstr "पंजीकरण अनुरोध सबमिट करें"
+
+#: app/templates/auth/register.html:50
+msgid "Back to Login"
+msgstr "लॉगिन पर वापस जाएँ"
 
 #: app/templates/contributions/_reject_claim_modal.html:7
 msgid "Reject Payment Claim"
@@ -1253,9 +2451,9 @@ msgid "e.g., UTR not matched in bank statement; please re-check and resubmit"
 msgstr "जैसे: बैंक स्टेटमेंट में UTR नहीं मिला; कृपया जाँचकर फिर सबमिट करें"
 
 #: app/templates/contributions/_reject_claim_modal.html:18
-#: app/templates/contributions/_reverse_modal.html:23 app/templates/contributions/record.html:75
-#: app/templates/expenses/_reverse_modal.html:23 app/templates/expenses/record.html:110
-#: app/templates/members/form.html:71
+#: app/templates/contributions/_reverse_modal.html:23 app/templates/contributions/record.html:99
+#: app/templates/expenses/_reverse_modal.html:23 app/templates/expenses/record.html:137
+#: app/templates/members/form.html:76
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -1304,15 +2502,15 @@ msgstr "बैंक स्टेटमेंट से सदस्य का U
 msgid "Back to Contributions"
 msgstr "योगदान पर वापस जाएं"
 
-#: app/templates/contributions/claims.html:30 app/templates/contributions/index.html:98
-#: app/templates/contributions/record.html:26 app/templates/dashboard/index.html:195
+#: app/templates/contributions/claims.html:30 app/templates/contributions/index.html:109
+#: app/templates/contributions/record.html:31 app/templates/dashboard/index.html:195
 msgid "Member"
 msgstr "सदस्य"
 
-#: app/templates/contributions/claims.html:31 app/templates/contributions/index.html:100
-#: app/templates/contributions/member_history.html:51 app/templates/contributions/pay_upi.html:139
+#: app/templates/contributions/claims.html:31 app/templates/contributions/index.html:111
+#: app/templates/contributions/member_history.html:51 app/templates/contributions/pay_upi.html:165
 #: app/templates/dashboard/index.html:196 app/templates/expenses/index.html:41
-#: app/templates/reports/index.html:79 app/templates/reports/index.html:182
+#: app/templates/reports/index.html:99 app/templates/reports/index.html:210
 msgid "Month"
 msgstr "माह"
 
@@ -1320,7 +2518,7 @@ msgstr "माह"
 msgid "Contribution + Fine"
 msgstr "योगदान और विलंब शुल्क नियम"
 
-#: app/templates/contributions/claims.html:33 app/templates/contributions/index.html:103
+#: app/templates/contributions/claims.html:33 app/templates/contributions/index.html:114
 #: app/templates/contributions/member_history.html:54
 msgid "Paid On"
 msgstr "भुगतान तिथि"
@@ -1329,37 +2527,37 @@ msgstr "भुगतान तिथि"
 msgid "Method / UTR Ref"
 msgstr "माध्यम / रेफ़रेंस"
 
-#: app/templates/contributions/claims.html:35 app/templates/contributions/index.html:75
-#: app/templates/contributions/index.html:105 app/templates/contributions/member_history.html:56
-#: app/templates/contributions/pay_upi.html:143 app/templates/dashboard/index.html:198
-#: app/templates/dashboard/index.html:240 app/templates/expenses/categories.html:34
-#: app/templates/expenses/index.html:45 app/templates/expenses/index.html:72
-#: app/templates/members/list.html:43 app/templates/members/list.html:90
-#: app/templates/reports/index.html:187 app/templates/reports/index.html:232
-#: app/templates/reports/index.html:256
-msgid "Status"
-msgstr "स्थिति"
+#: app/templates/contributions/claims.html:46
+msgid "Batch:"
+msgstr "बैच:"
 
-#: app/templates/contributions/claims.html:50
+#: app/templates/contributions/claims.html:46 app/templates/contributions/pay_upi.html:179
+msgid "members"
+msgstr "सदस्य"
+
+#: app/templates/contributions/claims.html:56
 #, python-format
 msgid "Incl. ₹%(f)s fine"
 msgstr "₹%(f)s शुल्क सहित"
 
-#: app/templates/contributions/claims.html:82
+#: app/templates/contributions/claims.html:88
 msgid "Approve"
 msgstr "स्वीकृत करें"
 
-#: app/templates/contributions/claims.html:93
+#: app/templates/contributions/claims.html:99 app/templates/finance/external_donations.html:161
+#: app/templates/members/registrations.html:82
 msgid "Reject"
 msgstr "अस्वीकार करें"
 
-#: app/templates/contributions/claims.html:98 app/templates/contributions/index.html:151
-#: app/templates/contributions/member_history.html:80 app/templates/contributions/pay_upi.html:166
-#: app/templates/contributions/receipt.html:2 app/templates/expenses/index.html:71
+#: app/templates/contributions/claims.html:104 app/templates/contributions/index.html:168
+#: app/templates/contributions/member_history.html:80 app/templates/contributions/pay_upi.html:197
+#: app/templates/contributions/receipt.html:2 app/templates/contributions/transaction_detail.html:44
+#: app/templates/expenses/index.html:79 app/templates/finance/external_donations.html:123
+#: app/templates/reports/index.html:312
 msgid "Receipt"
 msgstr "रसीद"
 
-#: app/templates/contributions/claims.html:108
+#: app/templates/contributions/claims.html:114
 msgid "No payment claims in this status."
 msgstr "इस स्थिति में कोई भुगतान दावा नहीं है।"
 
@@ -1379,7 +2577,8 @@ msgstr "सामुदायिक शेष:"
 msgid "Collected:"
 msgstr "संकलित:"
 
-#: app/templates/contributions/index.html:12 app/templates/reports/index.html:31
+#: app/templates/contributions/index.html:12 app/templates/dashboard/index.html:73
+#: app/templates/reports/index.html:43
 msgid "Fines:"
 msgstr "विलंब शुल्क:"
 
@@ -1387,74 +2586,102 @@ msgstr "विलंब शुल्क:"
 msgid "Pay Online (UPI)"
 msgstr "ऑनलाइन भुगतान (UPI)"
 
-#: app/templates/contributions/index.html:20 app/templates/contributions/pending_dues.html:2
-#: app/templates/reports/index.html:51
-msgid "Pending Dues"
-msgstr "बकाया राशि"
+#: app/templates/contributions/index.html:24
+msgid "Claims"
+msgstr "दावे"
 
-#: app/templates/contributions/index.html:30 app/templates/contributions/member_history.html:17
+#: app/templates/contributions/index.html:30
+msgid "Multi-Member Pay"
+msgstr "बहु-सदस्य भुगतान"
+
+#: app/templates/contributions/index.html:33 app/templates/contributions/member_history.html:17
 msgid "Record Payment"
 msgstr "भुगतान दर्ज करें"
 
-#: app/templates/contributions/index.html:40
+#: app/templates/contributions/index.html:43
 msgid "Your Pending Dues"
 msgstr "आपका बकाया"
 
-#: app/templates/contributions/index.html:43 app/templates/contributions/member_history.html:32
+#: app/templates/contributions/index.html:46 app/templates/contributions/member_history.html:32
 #, python-format
 msgid "%(cnt)s month(s) pending — Total %(amt)s"
 msgstr "%(cnt)s माह बकाया — कुल %(amt)s"
 
-#: app/templates/contributions/index.html:52
+#: app/templates/contributions/index.html:55
 msgid "All monthly contributions are up to date!"
 msgstr "आपके सभी मासिक योगदान अद्यतन हैं!"
 
-#: app/templates/contributions/index.html:57
+#: app/templates/contributions/index.html:60
 msgid "Full Statement"
 msgstr "पूरा विवरण"
 
-#: app/templates/contributions/index.html:67
+#: app/templates/contributions/index.html:70
 msgid "Search Member / Reference"
 msgstr "सदस्य / रेफ़रेंस खोजें"
 
-#: app/templates/contributions/index.html:68
-msgid "SEG ID, member name, UPI/Bank ref..."
-msgstr "SEG आईडी, सदस्य नाम, UPI/बैंक रेफ़रेंस..."
+#: app/templates/contributions/index.html:71
+msgid "SEG ID, name, ref, TXN..."
+msgstr "SEG आईडी, नाम, रेफ़रेंस, TXN..."
 
-#: app/templates/contributions/index.html:71 app/templates/contributions/pay_upi.html:89
+#: app/templates/contributions/index.html:74 app/templates/contributions/pay_upi.html:115
+#: app/templates/contributions/transaction_detail.html:29
 msgid "For Month"
 msgstr "माह के लिए"
 
-#: app/templates/contributions/index.html:77 app/templates/expenses/index.html:47
-#: app/templates/members/list.html:45 app/templates/reports/index.html:236
+#: app/templates/contributions/index.html:80 app/templates/expenses/index.html:47
+#: app/templates/expenses/index.html:55 app/templates/members/list.html:45
+#: app/templates/reports/index.html:264
 msgid "All"
 msgstr "सभी"
 
-#: app/templates/contributions/index.html:84 app/templates/members/list.html:72
+#: app/templates/contributions/index.html:86 app/templates/expenses/index.html:53
+msgid "Record Type"
+msgstr "रिकॉर्ड प्रकार"
+
+#: app/templates/contributions/index.html:88
+msgid "All Records"
+msgstr "सभी रिकॉर्ड"
+
+#: app/templates/contributions/index.html:89
+msgid "Live Digital Records"
+msgstr "लाइव डिजिटल रिकॉर्ड"
+
+#: app/templates/contributions/index.html:90
+msgid "Verified Historical (2022+)"
+msgstr "सत्यापित पुराना रिकॉर्ड (2022+)"
+
+#: app/templates/contributions/index.html:95 app/templates/members/list.html:72
 msgid "Reset"
 msgstr "रीसेट"
 
-#: app/templates/contributions/index.html:101 app/templates/contributions/member_history.html:52
-#: app/templates/reports/index.html:183
+#: app/templates/contributions/index.html:112 app/templates/contributions/member_history.html:52
+#: app/templates/reports/index.html:211
 msgid "Contribution"
 msgstr "योगदान"
 
-#: app/templates/contributions/index.html:102 app/templates/contributions/member_history.html:53
-#: app/templates/reports/index.html:184
+#: app/templates/contributions/index.html:113 app/templates/contributions/member_history.html:53
+#: app/templates/reports/index.html:212
 msgid "Fine"
 msgstr "शुल्क"
 
-#: app/templates/contributions/index.html:104 app/templates/contributions/member_history.html:55
-#: app/templates/reports/index.html:186
+#: app/templates/contributions/index.html:115 app/templates/contributions/member_history.html:55
+#: app/templates/reports/index.html:214
 msgid "Method / Ref"
 msgstr "माध्यम / रेफ़रेंस"
 
-#: app/templates/contributions/index.html:162 app/templates/contributions/member_history.html:91
-#: app/templates/expenses/index.html:135
+#: app/templates/contributions/index.html:149 app/templates/contributions/transactions.html:46
+#: app/templates/expenses/index.html:93 app/templates/finance/external_donations.html:146
+#: app/templates/finance/income_records.html:111
+msgid "Historical"
+msgstr "पुराना रिकॉर्ड"
+
+#: app/templates/contributions/index.html:179 app/templates/contributions/member_history.html:91
+#: app/templates/expenses/index.html:147 app/templates/finance/external_donations.html:168
+#: app/templates/finance/income_records.html:119
 msgid "Reverse"
 msgstr "रिवर्स"
 
-#: app/templates/contributions/index.html:171
+#: app/templates/contributions/index.html:188
 msgid "No contribution records found yet."
 msgstr "अभी तक कोई योगदान रिकॉर्ड नहीं है।"
 
@@ -1462,16 +2689,17 @@ msgstr "अभी तक कोई योगदान रिकॉर्ड न�
 msgid "Payment History"
 msgstr "भुगतान इतिहास"
 
-#: app/templates/contributions/member_history.html:9 app/templates/reports/index.html:163
+#: app/templates/contributions/member_history.html:9 app/templates/reports/index.html:191
 msgid "Ward:"
 msgstr "वार्ड:"
 
-#: app/templates/contributions/member_history.html:10 app/templates/reports/index.html:164
+#: app/templates/contributions/member_history.html:10 app/templates/reports/index.html:192
 msgid "Joined:"
 msgstr "शामिल तिथि:"
 
-#: app/templates/contributions/member_history.html:21 app/templates/contributions/record.html:10
-#: app/templates/expenses/record.html:10
+#: app/templates/contributions/member_history.html:21 app/templates/contributions/multi_record.html:12
+#: app/templates/contributions/record.html:14 app/templates/contributions/transaction_detail.html:9
+#: app/templates/contributions/transactions.html:12 app/templates/expenses/record.html:10
 msgid "Back"
 msgstr "वापस"
 
@@ -1491,9 +2719,94 @@ msgstr "कोई बकाया नहीं है।"
 msgid "No payment history yet."
 msgstr "अभी तक कोई भुगतान इतिहास नहीं है।"
 
-#: app/templates/contributions/pay_upi.html:2
-msgid "Pay Online via UPI"
-msgstr "UPI से ऑनलाइन भुगतान"
+#: app/templates/contributions/multi_record.html:7
+msgid "Multi-Member Contribution Payment"
+msgstr "बहु-सदस्य योगदान भुगतान"
+
+#: app/templates/contributions/multi_record.html:9
+msgid ""
+"Record one combined payment made on behalf of multiple members (for example ₹150 for 3 members = "
+"₹50 each)."
+msgstr ""
+"कई सदस्यों की ओर से किया गया एक संयुक्त भुगतान दर्ज करें (जैसे 3 सदस्यों के लिए ₹150 = ₹50 "
+"प्रत्येक)।"
+
+#: app/templates/contributions/multi_record.html:19
+msgid "1. Payer & Payment Details"
+msgstr "1. भुगतानकर्ता और भुगतान विवरण"
+
+#: app/templates/contributions/multi_record.html:22
+msgid "Payer Member (Optional)"
+msgstr "भुगतानकर्ता सदस्य (वैकल्पिक)"
+
+#: app/templates/contributions/multi_record.html:24
+msgid "-- External / Non-Member Payer --"
+msgstr "-- बाहरी / गैर-सदस्य भुगतानकर्ता --"
+
+#: app/templates/contributions/multi_record.html:33
+msgid "Payer Name"
+msgstr "भुगतानकर्ता का नाम"
+
+#: app/templates/contributions/multi_record.html:37
+msgid "Payer Mobile (Optional)"
+msgstr "भुगतानकर्ता मोबाइल (वैकल्पिक)"
+
+#: app/templates/contributions/multi_record.html:41
+msgid "Default Month"
+msgstr "डिफ़ॉल्ट माह"
+
+#: app/templates/contributions/multi_record.html:45 app/templates/contributions/pay_upi.html:125
+#: app/templates/contributions/pay_upi.html:167 app/templates/contributions/receipt.html:54
+#: app/templates/contributions/record.html:49 app/templates/finance/income_records.html:53
+#: app/templates/reports/index.html:213
+msgid "Payment Date"
+msgstr "भुगतान तिथि"
+
+#: app/templates/contributions/multi_record.html:49 app/templates/finance/external_donations.html:53
+#: app/templates/finance/income_records.html:57
+msgid "Method"
+msgstr "माध्यम"
+
+#: app/templates/contributions/multi_record.html:57
+msgid "Reference / UTR ID"
+msgstr "रेफ़रेंस / UTR आईडी"
+
+#: app/templates/contributions/multi_record.html:65
+msgid "Verified Historical Batch Entry (2022 onwards with supporting record)"
+msgstr "सत्यापित पुरानी बैच प्रविष्टि (2022 से आगे सहायक रजिस्टर सहित)"
+
+#: app/templates/contributions/multi_record.html:70 app/templates/contributions/record.html:78
+msgid "Supporting Register / Receipt Source (required if historical)"
+msgstr "सहायक रजिस्टर / रसीद स्रोत (पुराने रिकॉर्ड हेतु अनिवार्य)"
+
+#: app/templates/contributions/multi_record.html:73 app/templates/contributions/record.html:81
+msgid "Remarks (optional)"
+msgstr "टिप्पणी (वैकल्पिक)"
+
+#: app/templates/contributions/multi_record.html:81
+#, python-format
+msgid "2. Member-wise Allocation (₹%(amt)s per member)"
+msgstr "2. सदस्य-वार आवंटन (₹%(amt)s प्रति सदस्य)"
+
+#: app/templates/contributions/multi_record.html:83
+msgid "Add Member Row"
+msgstr "सदस्य पंक्ति जोड़ें"
+
+#: app/templates/contributions/multi_record.html:93
+msgid "-- Select Member --"
+msgstr "-- सदस्य चुनें --"
+
+#: app/templates/contributions/multi_record.html:105
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: app/templates/contributions/multi_record.html:112
+msgid "Estimated Base Total (late fines auto-calculated on save):"
+msgstr "अनुमानित मूल कुल (सहेजते समय विलंब शुल्क स्वतः जुड़ेगा):"
+
+#: app/templates/contributions/multi_record.html:117
+msgid "Save Multi-Member Payment"
+msgstr "बहु-सदस्य भुगतान सहेजें"
 
 #: app/templates/contributions/pay_upi.html:7
 msgid "Pay Contribution via UPI"
@@ -1512,7 +2825,7 @@ msgstr "चरण 1: स्कैन करें या टैप करके 
 msgid "Amount to Pay"
 msgstr "देय राशि"
 
-#: app/templates/contributions/pay_upi.html:45
+#: app/templates/contributions/pay_upi.html:45 app/templates/site/donations.html:20
 msgid "Official SEG UPI ID"
 msgstr "आधिकारिक SEG UPI आईडी"
 
@@ -1548,70 +2861,84 @@ msgstr ""
 "भुगतान पूरा करने के बाद नीचे 12 अंकों का UPI UTR या बैंक ट्रांज़ैक्शन आईडी दर्ज करें। एडमिन 1 "
 "क्लिक में सत्यापित करेंगे।"
 
-#: app/templates/contributions/pay_upi.html:93
+#: app/templates/contributions/pay_upi.html:89
+msgid "Payment For"
+msgstr "भुगतान के लिए"
+
+#: app/templates/contributions/pay_upi.html:92
+msgid "Only Myself (1 Member)"
+msgstr "केवल मेरा (1 सदस्य)"
+
+#: app/templates/contributions/pay_upi.html:95
+msgid "Myself & Other Members (Multi-Member)"
+msgstr "मेरा और अन्य सदस्य (बहु-सदस्य)"
+
+#: app/templates/contributions/pay_upi.html:100
+msgid "Select Members Covered by This Payment"
+msgstr "इस भुगतान में शामिल सदस्य चुनें"
+
+#: app/templates/contributions/pay_upi.html:111
+msgid "Example: Select 3 members to pay ₹150 total (₹50 allocated to each selected member)."
+msgstr "उदाहरण: कुल ₹150 चुकाने के लिए 3 सदस्य चुनें (प्रत्येक चयनित सदस्य को ₹50 आवंटित होगा)।"
+
+#: app/templates/contributions/pay_upi.html:119
 msgid "Oldest pending:"
 msgstr "सबसे पुराना बकाया:"
 
-#: app/templates/contributions/pay_upi.html:99 app/templates/contributions/pay_upi.html:141
-#: app/templates/contributions/receipt.html:54 app/templates/contributions/record.html:44
-#: app/templates/reports/index.html:185
-msgid "Payment Date"
-msgstr "भुगतान तिथि"
-
-#: app/templates/contributions/pay_upi.html:104 app/templates/contributions/receipt.html:58
-#: app/templates/contributions/record.html:49
+#: app/templates/contributions/pay_upi.html:130 app/templates/contributions/receipt.html:58
+#: app/templates/contributions/record.html:54 app/templates/site/donations.html:67
 msgid "Payment Method"
 msgstr "भुगतान माध्यम"
 
-#: app/templates/contributions/pay_upi.html:112
+#: app/templates/contributions/pay_upi.html:138
 msgid "UPI UTR / Reference ID"
 msgstr "UPI UTR / रेफ़रेंस आईडी"
 
-#: app/templates/contributions/pay_upi.html:117
+#: app/templates/contributions/pay_upi.html:143
 msgid "Note (Optional)"
 msgstr "टिप्पणी (वैकल्पिक)"
 
-#: app/templates/contributions/pay_upi.html:118
+#: app/templates/contributions/pay_upi.html:144
 msgid "e.g., Paid via PhonePe"
 msgstr "जैसे: PhonePe द्वारा भुगतान किया"
 
-#: app/templates/contributions/pay_upi.html:123
+#: app/templates/contributions/pay_upi.html:149
 msgid "Submit Payment Claim"
 msgstr "भुगतान दावा सबमिट करें"
 
-#: app/templates/contributions/pay_upi.html:133
+#: app/templates/contributions/pay_upi.html:159
 msgid "Your Submitted Payment Claims"
 msgstr "आपके सबमिट किए गए भुगतान दावे"
 
-#: app/templates/contributions/pay_upi.html:140
+#: app/templates/contributions/pay_upi.html:166
 msgid "Amount + Fine"
 msgstr "राशि + शुल्क"
 
-#: app/templates/contributions/pay_upi.html:142 app/templates/contributions/receipt.html:63
+#: app/templates/contributions/pay_upi.html:168 app/templates/contributions/receipt.html:63
 msgid "Reference ID"
 msgstr "रेफ़रेंस आईडी"
 
-#: app/templates/contributions/pay_upi.html:144
+#: app/templates/contributions/pay_upi.html:170 app/templates/contributions/transactions.html:27
 msgid "Details"
 msgstr "विवरण"
 
-#: app/templates/contributions/pay_upi.html:156
+#: app/templates/contributions/pay_upi.html:187
 msgid "PENDING APPROVAL"
 msgstr "सत्यापन लंबित"
 
-#: app/templates/contributions/pay_upi.html:158
+#: app/templates/contributions/pay_upi.html:189 app/templates/members/registrations.html:66
 msgid "APPROVED"
 msgstr "स्वीकृत"
 
-#: app/templates/contributions/pay_upi.html:160
+#: app/templates/contributions/pay_upi.html:191 app/templates/members/registrations.html:68
 msgid "REJECTED"
 msgstr "अस्वीकृत"
 
-#: app/templates/contributions/pay_upi.html:171
+#: app/templates/contributions/pay_upi.html:202
 msgid "Awaiting Admin check"
 msgstr "एडमिन जाँच की प्रतीक्षा"
 
-#: app/templates/contributions/pay_upi.html:178
+#: app/templates/contributions/pay_upi.html:209
 msgid "You have not submitted any online payment claims yet."
 msgstr "आपने अभी तक कोई ऑनलाइन भुगतान दावा सबमिट नहीं किया है।"
 
@@ -1623,7 +2950,7 @@ msgstr "बकाया योगदान"
 msgid "Calculated live from registration / start month:"
 msgstr "पंजीकरण / प्रारंभ माह से लाइव गणना:"
 
-#: app/templates/contributions/pending_dues.html:10 app/templates/reports/index.html:281
+#: app/templates/contributions/pending_dues.html:10 app/templates/reports/index.html:373
 msgid "month(s)"
 msgstr "माह"
 
@@ -1635,25 +2962,20 @@ msgstr "सदस्य खोजें"
 msgid "SEG ID or name..."
 msgstr "SEG आईडी या नाम..."
 
-#: app/templates/contributions/pending_dues.html:27 app/templates/contributions/receipt.html:46
-#: app/templates/members/list.html:51
-msgid "Ward / Area"
-msgstr "वार्ड / क्षेत्र"
-
 #: app/templates/contributions/pending_dues.html:28
 msgid "e.g. Ward 1"
 msgstr "जैसे: Ward 1"
 
 #: app/templates/contributions/pending_dues.html:46 app/templates/members/list.html:88
-#: app/templates/reports/index.html:291
+#: app/templates/reports/index.html:383
 msgid "Ward"
 msgstr "वार्ड"
 
-#: app/templates/contributions/pending_dues.html:47 app/templates/reports/index.html:292
+#: app/templates/contributions/pending_dues.html:47 app/templates/reports/index.html:384
 msgid "Pending Months"
 msgstr "बकाया महीने"
 
-#: app/templates/contributions/pending_dues.html:48 app/templates/reports/index.html:293
+#: app/templates/contributions/pending_dues.html:48 app/templates/reports/index.html:385
 msgid "Amount Due"
 msgstr "बकाया राशि"
 
@@ -1682,7 +3004,7 @@ msgstr "अभी UPI से भुगतान करें"
 msgid "You have zero pending dues. Thank you for supporting SEG Gorhand!"
 msgstr "आपका कोई बकाया नहीं है। SEG गोहरंद का सहयोग करने के लिए धन्यवाद!"
 
-#: app/templates/contributions/receipt.html:12 app/templates/reports/index.html:20
+#: app/templates/contributions/receipt.html:12
 msgid "Print / Save PDF"
 msgstr "प्रिंट / PDF सहेजें"
 
@@ -1694,7 +3016,7 @@ msgstr "रसीद संख्या"
 msgid "REVERSED ENTRY:"
 msgstr "रिवर्स की गई प्रविष्टि:"
 
-#: app/templates/contributions/receipt.html:42
+#: app/templates/contributions/receipt.html:42 app/templates/contributions/transaction_detail.html:28
 msgid "Member Name"
 msgstr "सदस्य का नाम"
 
@@ -1710,11 +3032,11 @@ msgstr "योगदान माह"
 msgid "Monthly Contribution"
 msgstr "मासिक योगदान"
 
-#: app/templates/contributions/receipt.html:76
+#: app/templates/contributions/receipt.html:76 app/templates/contributions/transaction_detail.html:31
 msgid "Late Fine"
 msgstr "विलंब शुल्क"
 
-#: app/templates/contributions/receipt.html:80
+#: app/templates/contributions/receipt.html:80 app/templates/contributions/transactions.html:24
 msgid "Total Paid"
 msgstr "कुल भुगतान"
 
@@ -1734,37 +3056,133 @@ msgstr "योगदान दर्ज करें"
 msgid "Record Monthly Contribution"
 msgstr "मासिक योगदान दर्ज करें"
 
-#: app/templates/contributions/record.html:28
+#: app/templates/contributions/record.html:33
 msgid "-- Select Active Member --"
 msgstr "-- सक्रिय सदस्य चुनें --"
 
-#: app/templates/contributions/record.html:38
+#: app/templates/contributions/record.html:43
 msgid "For Month (Advance Allowed)"
 msgstr "माह (अग्रिम भुगतान मान्य)"
 
-#: app/templates/contributions/record.html:40
+#: app/templates/contributions/record.html:45
 msgid "Base monthly contribution:"
 msgstr "मूल मासिक योगदान:"
 
-#: app/templates/contributions/record.html:58
+#: app/templates/contributions/record.html:63
 msgid "Reference / Transaction ID"
 msgstr "रेफ़रेंस / ट्रांज़ैक्शन आईडी"
 
-#: app/templates/contributions/record.html:59
+#: app/templates/contributions/record.html:64
 msgid "Required for UPI / Bank"
 msgstr "UPI / बैंक के लिए अनिवार्य"
 
-#: app/templates/contributions/record.html:60
+#: app/templates/contributions/record.html:65
 msgid "Must be unique; left empty for Cash."
 msgstr "अद्वितीय होना चाहिए; नकद के लिए खाली छोड़ें।"
 
-#: app/templates/contributions/record.html:66
+#: app/templates/contributions/record.html:73
+msgid "Verified Historical Record (2022 onwards backlog with supporting proof)"
+msgstr "सत्यापित पुराना रिकॉर्ड (2022 से आगे प्रमाण सहित)"
+
+#: app/templates/contributions/record.html:90
 msgid "Calculating fine rule..."
 msgstr "विलंब शुल्क नियम जांचा जा रहा है..."
 
-#: app/templates/contributions/record.html:73
+#: app/templates/contributions/record.html:97
 msgid "Save Payment & Print Receipt"
 msgstr "भुगतान सहेजें व रसीद प्रिंट करें"
+
+#: app/templates/contributions/transaction_detail.html:6
+msgid "Multi-Member Payment Receipt:"
+msgstr "बहु-सदस्य भुगतान रसीद:"
+
+#: app/templates/contributions/transaction_detail.html:8 app/templates/reports/index.html:32
+msgid "Print"
+msgstr "प्रिंट करें"
+
+#: app/templates/contributions/transaction_detail.html:15
+msgid "Payer Name:"
+msgstr "भुगतानकर्ता नाम:"
+
+#: app/templates/contributions/transaction_detail.html:16
+msgid "Payment Date:"
+msgstr "भुगतान तिथि:"
+
+#: app/templates/contributions/transaction_detail.html:17
+msgid "Total Paid:"
+msgstr "कुल भुगतान:"
+
+#: app/templates/contributions/transaction_detail.html:18
+msgid "Method:"
+msgstr "माध्यम:"
+
+#: app/templates/contributions/transaction_detail.html:19
+msgid "Reference ID:"
+msgstr "रेफ़रेंस आईडी:"
+
+#: app/templates/contributions/transaction_detail.html:20
+msgid "Status:"
+msgstr "स्थिति:"
+
+#: app/templates/contributions/transaction_detail.html:30
+msgid "Allocated Amount"
+msgstr "आवंटित राशि"
+
+#: app/templates/contributions/transaction_detail.html:32
+msgid "Individual Receipt"
+msgstr "व्यक्तिगत रसीद"
+
+#: app/templates/contributions/transaction_detail.html:57
+msgid "Reverse Entire Multi-Member Transaction (Written Reason Required)"
+msgstr "पूरा बहु-सदस्य लेन-देन रिवर्स करें (लिखित कारण अनिवार्य)"
+
+#: app/templates/contributions/transaction_detail.html:58
+msgid "Reason for reversing this batch payment..."
+msgstr "इस बैच भुगतान को रिवर्स करने का कारण..."
+
+#: app/templates/contributions/transaction_detail.html:61
+msgid "Reverse Transaction"
+msgstr "लेन-देन रिवर्स करें"
+
+#: app/templates/contributions/transactions.html:2
+msgid "Batch Payment Transactions"
+msgstr "बैच भुगतान लेन-देन"
+
+#: app/templates/contributions/transactions.html:7
+msgid "Multi-Member Payment Transactions"
+msgstr "बहु-सदस्य भुगतान लेन-देन"
+
+#: app/templates/contributions/transactions.html:8
+msgid "Combined payments allocated across individual society members."
+msgstr "सदस्यों के बीच आवंटित संयुक्त भुगतान।"
+
+#: app/templates/contributions/transactions.html:11
+msgid "New Multi-Member Payment"
+msgstr "नया बहु-सदस्य भुगतान"
+
+#: app/templates/contributions/transactions.html:21
+msgid "Tx Code"
+msgstr "लेन-देन कोड"
+
+#: app/templates/contributions/transactions.html:22
+msgid "Payer"
+msgstr "भुगतानकर्ता"
+
+#: app/templates/contributions/transactions.html:25
+msgid "Date & Method"
+msgstr "तिथि और माध्यम"
+
+#: app/templates/contributions/transactions.html:38
+msgid "member(s)"
+msgstr "सदस्य"
+
+#: app/templates/contributions/transactions.html:50
+msgid "View Allocation"
+msgstr "आवंटन देखें"
+
+#: app/templates/contributions/transactions.html:55
+msgid "No multi-member transactions recorded yet."
+msgstr "अभी तक कोई बहु-सदस्य लेन-देन दर्ज नहीं है।"
 
 #: app/templates/dashboard/index.html:8
 msgid "Admin Dashboard"
@@ -1810,30 +3228,31 @@ msgid "View My History"
 msgstr "मेरा इतिहास देखें"
 
 #: app/templates/dashboard/index.html:64 app/templates/dashboard/index.html:138
+#: app/templates/site/transparency.html:34
 msgid "Available Balance"
 msgstr "उपलब्ध शेष राशि"
 
 #: app/templates/dashboard/index.html:66
-msgid "Contributions + Fines - Expenses"
-msgstr "योगदान + शुल्क - खर्च"
+msgid "Total Income - Total Expenses"
+msgstr "कुल आय - कुल खर्च"
 
-#: app/templates/dashboard/index.html:71
-msgid "Total Collected"
-msgstr "कुल संकलन"
+#: app/templates/dashboard/index.html:71 app/templates/site/home.html:56
+msgid "Member Contributions"
+msgstr "सदस्य योगदान"
 
 #: app/templates/dashboard/index.html:73
 msgid "Monthly Rate:"
 msgstr "मासिक दर:"
 
-#: app/templates/dashboard/index.html:78
-msgid "Total Late Fines"
-msgstr "कुल विलंब शुल्क"
+#: app/templates/dashboard/index.html:78 app/templates/site/transparency.html:22
+msgid "External & Other Income"
+msgstr "बाहरी दान और अन्य आय"
 
 #: app/templates/dashboard/index.html:80
-msgid "Active late fees"
-msgstr "सक्रिय विलंब शुल्क"
+msgid "External:"
+msgstr "बाहरी:"
 
-#: app/templates/dashboard/index.html:85
+#: app/templates/dashboard/index.html:85 app/templates/site/transparency.html:28
 msgid "Total Expenses"
 msgstr "कुल खर्च"
 
@@ -1926,16 +3345,19 @@ msgstr "हाल के सामुदायिक खर्च"
 msgid "Serial"
 msgstr "क्रमांक"
 
-#: app/templates/dashboard/index.html:238
+#: app/templates/dashboard/index.html:238 app/templates/finance/external_donations.html:125
+#: app/templates/reports/index.html:315
 msgid "Purpose"
 msgstr "उद्देश्य"
 
-#: app/templates/dashboard/index.html:239 app/templates/expenses/index.html:69
-#: app/templates/reports/index.html:254
+#: app/templates/dashboard/index.html:239 app/templates/expenses/index.html:77
+#: app/templates/finance/external_donations.html:126 app/templates/finance/income_records.html:95
+#: app/templates/reports/index.html:282 app/templates/reports/index.html:316
+#: app/templates/reports/index.html:348
 msgid "Amount"
 msgstr "राशि"
 
-#: app/templates/dashboard/index.html:258 app/templates/expenses/index.html:146
+#: app/templates/dashboard/index.html:258 app/templates/expenses/index.html:158
 msgid "No expenses recorded yet."
 msgstr "अभी तक कोई खर्च दर्ज नहीं है।"
 
@@ -1984,8 +3406,9 @@ msgid "Add Category"
 msgstr "श्रेणी जोड़ें"
 
 #: app/templates/expenses/categories.html:33 app/templates/expenses/index.html:32
-#: app/templates/expenses/record.html:46 app/templates/reports/index.html:223
-#: app/templates/reports/index.html:252
+#: app/templates/expenses/record.html:46 app/templates/finance/income_records.html:93
+#: app/templates/reports/index.html:251 app/templates/reports/index.html:280
+#: app/templates/reports/index.html:346 app/templates/site/transparency.html:47
 msgid "Category"
 msgstr "श्रेणी"
 
@@ -2030,39 +3453,47 @@ msgstr "खोजें"
 msgid "Serial, description, bill ref..."
 msgstr "क्रमांक, विवरण, बिल रेफ़रेंस..."
 
-#: app/templates/expenses/index.html:34 app/templates/reports/index.html:225
+#: app/templates/expenses/index.html:34 app/templates/reports/index.html:253
 msgid "All Categories"
 msgstr "सभी श्रेणियाँ"
 
-#: app/templates/expenses/index.html:66 app/templates/reports/index.html:250
+#: app/templates/expenses/index.html:56
+msgid "Live"
+msgstr "लाइव"
+
+#: app/templates/expenses/index.html:57
+msgid "Historical 2022+"
+msgstr "पुराना रिकॉर्ड 2022+"
+
+#: app/templates/expenses/index.html:74 app/templates/reports/index.html:278
 msgid "Serial No."
 msgstr "क्रमांक"
 
-#: app/templates/expenses/index.html:67 app/templates/reports/index.html:251
-msgid "Date"
-msgstr "तिथि"
-
-#: app/templates/expenses/index.html:68
+#: app/templates/expenses/index.html:76
 msgid "Category & Purpose"
 msgstr "श्रेणी व उद्देश्य"
 
-#: app/templates/expenses/index.html:70
+#: app/templates/expenses/index.html:78
 msgid "Recorded / Approved"
 msgstr "दर्जकर्ता / स्वीकृतकर्ता"
 
-#: app/templates/expenses/index.html:92
+#: app/templates/expenses/index.html:96
+msgid "Beneficiary:"
+msgstr "लाभार्थी:"
+
+#: app/templates/expenses/index.html:104
 msgid "By:"
 msgstr "द्वारा:"
 
-#: app/templates/expenses/index.html:95
+#: app/templates/expenses/index.html:107
 msgid "Approved:"
 msgstr "स्वीकृत:"
 
-#: app/templates/expenses/index.html:97
+#: app/templates/expenses/index.html:109
 msgid "Self-approved"
 msgstr "स्व-स्वीकृत"
 
-#: app/templates/expenses/index.html:108
+#: app/templates/expenses/index.html:120
 msgid "View File"
 msgstr "फ़ाइल देखें"
 
@@ -2082,7 +3513,8 @@ msgstr "विवरण / उद्देश्य"
 msgid "e.g., Urgent medical support for village family"
 msgstr "जैसे: गाँव के परिवार के लिए आपात चिकित्सा सहायता"
 
-#: app/templates/expenses/record.html:36
+#: app/templates/expenses/record.html:36 app/templates/finance/external_donations.html:45
+#: app/templates/finance/income_records.html:49
 msgid "Amount (₹)"
 msgstr "राशि (₹)"
 
@@ -2095,35 +3527,55 @@ msgid "-- Select Category --"
 msgstr "-- श्रेणी चुनें --"
 
 #: app/templates/expenses/record.html:58
+msgid "Recipient / Beneficiary Name (Optional)"
+msgstr "प्राप्तकर्ता / लाभार्थी का नाम (वैकल्पिक)"
+
+#: app/templates/expenses/record.html:59
+msgid "Person or family receiving support"
+msgstr "सहायता प्राप्त करने वाला व्यक्ति या परिवार"
+
+#: app/templates/expenses/record.html:63
+msgid "Beneficiary Category (Optional)"
+msgstr "लाभार्थी श्रेणी (वैकल्पिक)"
+
+#: app/templates/expenses/record.html:65 app/templates/finance/income_records.html:38
+msgid "-- Optional --"
+msgstr "-- वैकल्पिक --"
+
+#: app/templates/expenses/record.html:73
 msgid "Approved By (Admin)"
 msgstr "स्वीकृतकर्ता (एडमिन)"
 
-#: app/templates/expenses/record.html:67
+#: app/templates/expenses/record.html:82
 #, python-format
 msgid "Expenses of %(amt)s or more self-approved trigger a warning."
 msgstr "%(amt)s या उससे अधिक का स्व-स्वीकृत खर्च चेतावनी दिखाता है।"
 
-#: app/templates/expenses/record.html:72
+#: app/templates/expenses/record.html:87
 msgid "Bill / Receipt Reference (Optional)"
 msgstr "बिल / रसीद संदर्भ (वैकल्पिक)"
 
-#: app/templates/expenses/record.html:77
+#: app/templates/expenses/record.html:92
 msgid "Upload Bill / Receipt Photo or PDF (Optional)"
 msgstr "बिल / रसीद फ़ोटो या PDF अपलोड करें (वैकल्पिक)"
 
-#: app/templates/expenses/record.html:79
+#: app/templates/expenses/record.html:94
 msgid "Allowed: JPG, PNG, PDF up to 5 MB. Stored securely outside the web root."
 msgstr "मान्य: JPG, PNG, PDF (अधिकतम 5 MB)। वेब रूट के बाहर सुरक्षित संग्रहीत।"
 
-#: app/templates/expenses/record.html:83
-msgid "Notes (Optional)"
-msgstr "टिप्पणी (वैकल्पिक)"
+#: app/templates/expenses/record.html:107
+msgid "Verified Historical Expense (2022 onwards backlog with supporting bill/info)"
+msgstr "सत्यापित पुराना खर्च (2022 से आगे बिल/जानकारी सहित)"
 
-#: app/templates/expenses/record.html:92
+#: app/templates/expenses/record.html:110
+msgid "Supporting bill / register source (required if historical)"
+msgstr "सहायक बिल / रजिस्टर स्रोत (पुराने रिकॉर्ड हेतु अनिवार्य)"
+
+#: app/templates/expenses/record.html:119
 msgid "Large Expense Self-Approval Warning"
 msgstr "बड़े खर्च स्व-स्वीकृति चेतावनी"
 
-#: app/templates/expenses/record.html:95
+#: app/templates/expenses/record.html:122
 #, python-format
 msgid ""
 "You are recording and approving your own expense of %(amt)s or more. Ideally, another SEG Admin "
@@ -2134,20 +3586,251 @@ msgstr ""
 "एडमिन से लेना बेहतर है। यदि आप फिर भी आगे बढ़ना चाहते हैं, तो नीचे बॉक्स पर टिक करें और फिर से "
 "सहेजें।"
 
-#: app/templates/expenses/record.html:100
+#: app/templates/expenses/record.html:127
 msgid "I acknowledge this large expense self-approval and confirm it is genuine."
 msgstr ""
 "मैं इस बड़े खर्च की स्व-स्वीकृति को स्वीकार करता/करती हूँ और पुष्टि करता/करती हूँ कि यह वास्तविक "
 "है।"
 
-#: app/templates/expenses/record.html:108
+#: app/templates/expenses/record.html:135
 msgid "Save Expense"
 msgstr "खर्च सहेजें"
 
-#: app/templates/members/form.html:2 app/templates/members/form.html:68
-#: app/templates/members/list.html:15
-msgid "Register Member"
-msgstr "सदस्य पंजीकृत करें"
+#: app/templates/finance/external_donations.html:7
+msgid "External & Non-Member Donations"
+msgstr "बाहरी और गैर-सदस्य दान"
+
+#: app/templates/finance/external_donations.html:9
+msgid "Total Verified External Donations:"
+msgstr "कुल सत्यापित बाहरी दान:"
+
+#: app/templates/finance/external_donations.html:10
+msgid "Maintained separately from registered member monthly dues."
+msgstr "पंजीकृत सदस्यों के मासिक योगदान से अलग रखा जाता है।"
+
+#: app/templates/finance/external_donations.html:15 app/templates/finance/income_records.html:14
+msgid "Excel"
+msgstr "Excel"
+
+#: app/templates/finance/external_donations.html:18 app/templates/finance/income_records.html:17
+msgid "PDF"
+msgstr "PDF"
+
+#: app/templates/finance/external_donations.html:24
+msgid "Record New External Donation"
+msgstr "नया बाहरी दान दर्ज करें"
+
+#: app/templates/finance/external_donations.html:29 app/templates/site/donations.html:35
+msgid "Donor Name"
+msgstr "दाता का नाम"
+
+#: app/templates/finance/external_donations.html:33 app/templates/site/donations.html:39
+msgid "Donor Category"
+msgstr "दाता श्रेणी"
+
+#: app/templates/finance/external_donations.html:41
+msgid "Organization (Optional)"
+msgstr "संगठन (वैकल्पिक)"
+
+#: app/templates/finance/external_donations.html:62
+msgid "Reference / UTR / Cheque"
+msgstr "रेफ़रेंस / UTR / चेक"
+
+#: app/templates/finance/external_donations.html:66
+msgid "Purpose / Cause"
+msgstr "उद्देश्य / कारण"
+
+#: app/templates/finance/external_donations.html:70
+msgid "Phone (Optional)"
+msgstr "फ़ोन (वैकल्पिक)"
+
+#: app/templates/finance/external_donations.html:74 app/templates/finance/income_records.html:70
+msgid "Remarks (Optional)"
+msgstr "टिप्पणी (वैकल्पिक)"
+
+#: app/templates/finance/external_donations.html:81
+msgid "Verified Historical Entry (2022+)"
+msgstr "सत्यापित पुरानी प्रविष्टि (2022+)"
+
+#: app/templates/finance/external_donations.html:83
+msgid "Supporting register/receipt source if historical"
+msgstr "यदि पुराना रिकॉर्ड हो तो सहायक रजिस्टर/रसीद स्रोत"
+
+#: app/templates/finance/external_donations.html:87
+msgid "Save External Donation"
+msgstr "बाहरी दान सहेजें"
+
+#: app/templates/finance/external_donations.html:94
+msgid "Search receipt, donor, purpose, UTR..."
+msgstr "रसीद, दाता, उद्देश्य, UTR खोजें..."
+
+#: app/templates/finance/external_donations.html:98
+msgid "All Donor Types"
+msgstr "सभी दाता प्रकार"
+
+#: app/templates/finance/external_donations.html:106
+msgid "All Statuses"
+msgstr "सभी स्थितियाँ"
+
+#: app/templates/finance/external_donations.html:124 app/templates/reports/index.html:314
+msgid "Donor"
+msgstr "दाता"
+
+#: app/templates/finance/external_donations.html:127 app/templates/finance/income_records.html:96
+msgid "Date & Ref"
+msgstr "तिथि और रेफ़रेंस"
+
+#: app/templates/finance/external_donations.html:156
+msgid "Verify"
+msgstr "सत्यापित करें"
+
+#: app/templates/finance/external_donations.html:168
+msgid "Reverse this verified external donation?"
+msgstr "क्या इस सत्यापित बाहरी दान को रिवर्स करें?"
+
+#: app/templates/finance/external_donations.html:176
+msgid "No external donations recorded yet."
+msgstr "अभी तक कोई बाहरी दान दर्ज नहीं है।"
+
+#: app/templates/finance/income_records.html:2
+msgid "Other Income Management"
+msgstr "अन्य आय प्रबंधन"
+
+#: app/templates/finance/income_records.html:7
+msgid "Individual Donations & Special Income"
+msgstr "व्यक्तिगत दान और विशेष आय"
+
+#: app/templates/finance/income_records.html:9
+msgid "Total Other Recorded Income:"
+msgstr "कुल अन्य दर्ज आय:"
+
+#: app/templates/finance/income_records.html:23
+msgid "Record Income Entry"
+msgstr "आय प्रविष्टि दर्ज करें"
+
+#: app/templates/finance/income_records.html:28
+msgid "Income Category"
+msgstr "आय श्रेणी"
+
+#: app/templates/finance/income_records.html:36
+msgid "Linked Member (Optional)"
+msgstr "लिंक किया गया सदस्य (वैकल्पिक)"
+
+#: app/templates/finance/income_records.html:45
+msgid "Contributor Name"
+msgstr "योगदानकर्ता का नाम"
+
+#: app/templates/finance/income_records.html:66
+msgid "Reference / UTR"
+msgstr "रेफ़रेंस / UTR"
+
+#: app/templates/finance/income_records.html:74
+msgid "Verified Historical Source (If 2022+ Backlog)"
+msgstr "सत्यापित पुराना स्रोत (यदि 2022+ का पुराना रिकॉर्ड हो)"
+
+#: app/templates/finance/income_records.html:79
+msgid "Check box & enter supporting source if historical"
+msgstr "यदि पुराना रिकॉर्ड हो तो बॉक्स चुनें और स्रोत लिखें"
+
+#: app/templates/finance/income_records.html:83
+msgid "Save Income Record"
+msgstr "आय रिकॉर्ड सहेजें"
+
+#: app/templates/finance/income_records.html:92 app/templates/reports/index.html:344
+msgid "Tx No"
+msgstr "लेन-देन नं."
+
+#: app/templates/finance/income_records.html:94 app/templates/reports/index.html:347
+msgid "Contributor"
+msgstr "योगदानकर्ता"
+
+#: app/templates/finance/income_records.html:119
+msgid "Reverse this income record?"
+msgstr "क्या इस आय रिकॉर्ड को रिवर्स करें?"
+
+#: app/templates/finance/income_records.html:127
+msgid "No other income records yet."
+msgstr "अभी तक कोई अन्य आय रिकॉर्ड नहीं है।"
+
+#: app/templates/members/bulk_generate.html:2
+msgid "Bulk Generate Member Accounts"
+msgstr "थोक में सदस्य खाते बनाएँ"
+
+#: app/templates/members/bulk_generate.html:7
+msgid "Initial Member Accounts & Credentials Generator"
+msgstr "प्रारंभिक सदस्य खाते और पासवर्ड जनरेटर"
+
+#: app/templates/members/bulk_generate.html:9
+msgid ""
+"Generate 50, 60, or more unique Member IDs and secure temporary passwords for initial member "
+"onboarding."
+msgstr ""
+"प्रारंभिक सदस्यों को जोड़ने के लिए 50, 60 या अधिक यूनिक सदस्य आईडी और सुरक्षित अस्थायी पासवर्ड "
+"बनाएँ।"
+
+#: app/templates/members/bulk_generate.html:12 app/templates/members/form.html:12
+#: app/templates/members/import.html:10
+msgid "Back to Members"
+msgstr "सदस्यों पर वापस जाएं"
+
+#: app/templates/members/bulk_generate.html:17
+msgid "Next Member ID will start from:"
+msgstr "अगला सदस्य आईडी यहाँ से शुरू होगा:"
+
+#: app/templates/members/bulk_generate.html:19
+msgid "Passwords are stored securely hashed (PBKDF2) and shown only once right after generation."
+msgstr ""
+"पासवर्ड सुरक्षित रूप से हैश (PBKDF2) होकर सहेजे जाते हैं और बनने के तुरंत बाद केवल एक बार दिखते "
+"हैं।"
+
+#: app/templates/members/bulk_generate.html:25
+msgid "Number of Accounts"
+msgstr "खातों की संख्या"
+
+#: app/templates/members/bulk_generate.html:27
+msgid "Default 60 (minimum 50 recommended for initial batch)."
+msgstr "डिफ़ॉल्ट 60 (पहले बैच के लिए कम से कम 50 अनुशंसित)।"
+
+#: app/templates/members/bulk_generate.html:30
+msgid "Default Ward / Area (Optional)"
+msgstr "डिफ़ॉल्ट वार्ड / क्षेत्र (वैकल्पिक)"
+
+#: app/templates/members/bulk_generate.html:34
+msgid "Batch Label / Note"
+msgstr "बैच लेबल / टिप्पणी"
+
+#: app/templates/members/bulk_generate.html:39
+msgid "Generate"
+msgstr "बनाएँ"
+
+#: app/templates/members/bulk_generate.html:49
+#, python-format
+msgid "Generated %(n)s Accounts — Copy or Download Before Leaving!"
+msgstr "%(n)s खाते बनाए गए — पेज छोड़ने से पहले कॉपी या डाउनलोड कर लें!"
+
+#: app/templates/members/bulk_generate.html:53
+msgid "Download Credentials CSV"
+msgstr "पासवर्ड सूची CSV डाउनलोड करें"
+
+#: app/templates/members/bulk_generate.html:56
+msgid "Print Slips"
+msgstr "पर्चियाँ प्रिंट करें"
+
+#: app/templates/members/bulk_generate.html:66 app/templates/members/import.html:51
+msgid "Temporary Password"
+msgstr "अस्थायी पासवर्ड"
+
+#: app/templates/members/bulk_generate.html:67
+msgid "Assigned To (Write Member Name)"
+msgstr "किसे आवंटित (सदस्य का नाम लिखें)"
+
+#: app/templates/members/bulk_generate.html:68
+msgid "First-Login Steps"
+msgstr "पहली बार लॉगिन चरण"
+
+#: app/templates/members/bulk_generate.html:78
+msgid "Login → Change temp password → Verify profile"
+msgstr "लॉगिन → अस्थायी पासवर्ड बदलें → प्रोफ़ाइल सत्यापित करें"
 
 #: app/templates/members/form.html:2 app/templates/members/form.html:9
 msgid "Edit Member"
@@ -2157,10 +3840,6 @@ msgstr "सदस्य संपादित करें"
 msgid "Register New Member"
 msgstr "नया सदस्य पंजीकृत करें"
 
-#: app/templates/members/form.html:12 app/templates/members/import.html:10
-msgid "Back to Members"
-msgstr "सदस्यों पर वापस जाएं"
-
 #: app/templates/members/form.html:18
 msgid "Member ID:"
 msgstr "सदस्य आईडी:"
@@ -2169,16 +3848,7 @@ msgstr "सदस्य आईडी:"
 msgid "(Auto-assigned on save, along with a temporary login password)"
 msgstr "(सहेजने पर स्वतः आवंटित होगा, अस्थायी लॉगिन पासवर्ड सहित)"
 
-#: app/templates/members/form.html:30 app/templates/members/import.html:49
-#: app/templates/members/list.html:85
-msgid "Full Name"
-msgstr "पूरा नाम"
-
-#: app/templates/members/form.html:35 app/templates/members/list.html:86
-msgid "Father's Name"
-msgstr "पिता का नाम"
-
-#: app/templates/members/form.html:40
+#: app/templates/members/form.html:40 app/templates/site/contact.html:33
 msgid "Mobile Number (Optional)"
 msgstr "मोबाइल नंबर (वैकल्पिक)"
 
@@ -2191,14 +3861,14 @@ msgid "Ward / Tola (Optional)"
 msgstr "वार्ड / टोला (वैकल्पिक)"
 
 #: app/templates/members/form.html:51
-msgid "Registration Date"
-msgstr "पंजीकरण तिथि"
+msgid "Address (Optional)"
+msgstr "पता (वैकल्पिक)"
 
-#: app/templates/members/form.html:57
+#: app/templates/members/form.html:62
 msgid "Portal Role"
 msgstr "पोर्टल भूमिका"
 
-#: app/templates/members/form.html:68
+#: app/templates/members/form.html:73
 msgid "Save Changes"
 msgstr "बदलाव सहेजें"
 
@@ -2246,10 +3916,6 @@ msgstr "आयातित सदस्य और अस्थायी पा�
 msgid "Print or copy these temporary passwords now — they cannot be viewed again."
 msgstr "इन अस्थायी पासवर्ड को अभी प्रिंट या कॉपी कर लें — इन्हें दोबारा नहीं देखा जा सकेगा।"
 
-#: app/templates/members/import.html:51
-msgid "Temporary Password"
-msgstr "अस्थायी पासवर्ड"
-
 #: app/templates/members/list.html:7
 msgid "Members Directory"
 msgstr "सदस्य निर्देशिका"
@@ -2257,10 +3923,6 @@ msgstr "सदस्य निर्देशिका"
 #: app/templates/members/list.html:8
 msgid "Total matching members:"
 msgstr "कुल मिलते सदस्य:"
-
-#: app/templates/members/list.html:12
-msgid "Import CSV"
-msgstr "CSV आयात"
 
 #: app/templates/members/list.html:24
 #, python-format
@@ -2329,10 +3991,6 @@ msgstr "शामिल तिथि"
 msgid "Contribution History"
 msgstr "योगदान इतिहास"
 
-#: app/templates/members/list.html:123
-msgid "Edit"
-msgstr "संपादित करें"
-
 #: app/templates/members/list.html:127
 #, python-format
 msgid "Mark %(code)s as INACTIVE? Their history will remain safe."
@@ -2359,79 +4017,49 @@ msgstr "आपकी खोज या फ़िल्टर से कोई स
 msgid "Member pagination"
 msgstr "सदस्य पृष्ठ संख्या"
 
-#: app/templates/public/home.html:15
-msgid ""
-"Started by 20 youngsters of Gorhand village with one shared promise: no family in our community "
-"stands alone during an urgent financial crisis."
-msgstr ""
-"गोहरंद गाँव के 20 युवाओं द्वारा एक साझा संकल्प के साथ शुरू किया गया: आपात आर्थिक संकट में हमारे "
-"समुदाय का कोई भी परिवार अकेला नहीं रहेगा।"
+#: app/templates/members/registrations.html:2
+msgid "Member Self-Registrations"
+msgstr "सदस्य स्व-पंजीकरण"
 
-#: app/templates/public/home.html:24
-msgid "Member Login coming in Milestone 4"
-msgstr "सदस्य लॉगिन माइलस्टोन 4 में आएगा"
+#: app/templates/members/registrations.html:7
+msgid "Member Self-Registration Queue"
+msgstr "सदस्य स्व-पंजीकरण कतार"
 
-#: app/templates/public/home.html:28
-msgid "How SEG Works"
-msgstr "SEG कैसे काम करता है"
+#: app/templates/members/registrations.html:8
+msgid "Review and approve prospective members who registered online."
+msgstr "ऑनलाइन पंजीकरण करने वाले नए सदस्यों की जाँच करें और उन्हें स्वीकृत करें।"
 
-#: app/templates/public/home.html:35
-msgid "Our Core Promise"
-msgstr "हमारा मुख्य संकल्प"
+#: app/templates/members/registrations.html:18
+msgid "Approved Member:"
+msgstr "स्वीकृत सदस्य:"
 
-#: app/templates/public/home.html:38
-#, python-format
-msgid "₹%(amt)s monthly contribution per member"
-msgstr "प्रति सदस्य ₹%(amt)s मासिक योगदान"
+#: app/templates/members/registrations.html:21
+msgid "Temporary Password (share privately, shown once):"
+msgstr "अस्थायी पासवर्ड (निजी रूप से साझा करें, केवल एक बार दिखेगा):"
 
-#: app/templates/public/home.html:39
-#, python-format
-msgid "100%% transparent digital ledger"
-msgstr "100%% पारदर्शी डिजिटल खाता"
+#: app/templates/members/registrations.html:40
+msgid "Applicant"
+msgstr "आवेदक"
 
-#: app/templates/public/home.html:40
-msgid "Every rupee collected & spent accounted for"
-msgstr "संकलित और खर्च किए गए प्रत्येक रुपये का पूरा हिसाब"
+#: app/templates/members/registrations.html:42
+msgid "Mobile / Ward"
+msgstr "मोबाइल / वार्ड"
 
-#: app/templates/public/home.html:41
-msgid "Urgent help for families in need"
-msgstr "ज़रूरतमंद परिवारों की तुरंत सहायता"
+#: app/templates/members/registrations.html:43
+msgid "Requested Date"
+msgstr "अनुरोध तिथि"
 
-#: app/templates/public/home.html:52
-msgid "Emergency Family Support"
-msgstr "आपातकालीन पारिवारिक सहायता"
+#: app/templates/members/registrations.html:64
+msgid "PENDING"
+msgstr "लंबित"
 
-#: app/templates/public/home.html:55
-msgid ""
-"When a family faces sudden medical, emergency, or urgent hardship, SEG members stand together "
-"with timely community support."
-msgstr ""
-"जब किसी परिवार पर अचानक बीमारी या आर्थिक संकट आता है, तो SEG के सदस्य समय पर सामुदायिक मदद के लिए"
-" साथ खड़े होते हैं।"
+#: app/templates/members/registrations.html:77
+msgid "Approve & Generate ID"
+msgstr "स्वीकृत करें और आईडी बनाएँ"
 
-#: app/templates/public/home.html:62
-msgid "Notebook to Digital Trust"
-msgstr "रजिस्टर से डिजिटल विश्वास"
-
-#: app/templates/public/home.html:65
-msgid ""
-"Replacing our manual notebook with a tamper-proof system where records are never silently deleted"
-" or edited — only reversed with a written reason."
-msgstr ""
-"हाथ से लिखे रजिस्टर की जगह एक सुरक्षित प्रणाली, जहाँ रिकॉर्ड कभी चुपचाप हटाए या बदले नहीं जाते — "
-"केवल लिखित कारण के साथ रिवर्स होते हैं।"
-
-#: app/templates/public/home.html:72
-msgid "Want to Join SEG?"
-msgstr "क्या आप SEG से जुड़ना चाहते हैं?"
-
-#: app/templates/public/home.html:75
-msgid ""
-"Youth and residents of Gorhand excited to join can contact an SEG Admin in the village to receive"
-" their Member ID (like SEG-0001) and login password."
-msgstr ""
-"गोहरंद के जो युवा और निवासी जुड़ना चाहते हैं, वे गाँव के SEG एडमिन से संपर्क करके अपना सदस्य आईडी"
-" (जैसे SEG-0001) और लॉगिन पासवर्ड प्राप्त कर सकते हैं।"
+#: app/templates/members/registrations.html:91
+msgid "No registration requests in this view."
+msgstr "इस सूची में कोई पंजीकरण अनुरोध नहीं है।"
 
 #: app/templates/reports/index.html:7
 msgid "Financial & Community Reports"
@@ -2441,121 +4069,424 @@ msgstr "वित्तीय एवं सामुदायिक रिपो
 msgid "Export CSV"
 msgstr "CSV डाउनलोड करें"
 
+#: app/templates/reports/index.html:23
+msgid "Export Excel"
+msgstr "Excel डाउनलोड करें"
+
 #: app/templates/reports/index.html:29
+msgid "Download PDF"
+msgstr "PDF डाउनलोड करें"
+
+#: app/templates/reports/index.html:41
 msgid "Balance:"
 msgstr "शेष:"
 
-#: app/templates/reports/index.html:30
+#: app/templates/reports/index.html:42
 msgid "Contributions:"
 msgstr "योगदान:"
 
-#: app/templates/reports/index.html:32
+#: app/templates/reports/index.html:44
 msgid "Expenses:"
 msgstr "खर्च:"
 
-#: app/templates/reports/index.html:39
+#: app/templates/reports/index.html:51
 msgid "Monthly Summary"
 msgstr "मासिक सारांश"
 
-#: app/templates/reports/index.html:42
+#: app/templates/reports/index.html:54
 msgid "Yearly Summary"
 msgstr "वार्षिक सारांश"
 
-#: app/templates/reports/index.html:45
+#: app/templates/reports/index.html:57
 msgid "Member Statement"
 msgstr "सदस्य विवरण"
 
-#: app/templates/reports/index.html:48
+#: app/templates/reports/index.html:60
 msgid "Expense Register"
 msgstr "खर्च रजिस्टर"
 
-#: app/templates/reports/index.html:60
+#: app/templates/reports/index.html:80
 msgid "Filter by Year"
 msgstr "वर्ष के अनुसार फ़िल्टर"
 
-#: app/templates/reports/index.html:62 app/templates/reports/index.html:216
+#: app/templates/reports/index.html:82 app/templates/reports/index.html:244
 msgid "All Years"
 msgstr "सभी वर्ष"
 
-#: app/templates/reports/index.html:69
+#: app/templates/reports/index.html:89
 msgid "Apply"
 msgstr "लागू करें"
 
-#: app/templates/reports/index.html:80
+#: app/templates/reports/index.html:100
 msgid "Members Paid"
 msgstr "भुगतान करने वाले सदस्य"
 
-#: app/templates/reports/index.html:82 app/templates/reports/index.html:113
+#: app/templates/reports/index.html:102 app/templates/reports/index.html:137
 msgid "Fines"
 msgstr "शुल्क"
 
-#: app/templates/reports/index.html:84
+#: app/templates/reports/index.html:103 app/templates/reports/index.html:138
+msgid "Ext Donations"
+msgstr "बाहरी दान"
+
+#: app/templates/reports/index.html:106
 msgid "Net Flow"
 msgstr "शुद्ध प्रवाह"
 
-#: app/templates/reports/index.html:98
+#: app/templates/reports/index.html:122
 msgid "No monthly records yet."
 msgstr "अभी तक कोई मासिक रिकॉर्ड नहीं है।"
 
-#: app/templates/reports/index.html:111 app/templates/reports/index.html:214
+#: app/templates/reports/index.html:135 app/templates/reports/index.html:242
+#: app/templates/site/transparency.html:71
 msgid "Year"
 msgstr "वर्ष"
 
-#: app/templates/reports/index.html:115
+#: app/templates/reports/index.html:141
 msgid "Net Surplus"
 msgstr "शुद्ध अधिशेष"
 
-#: app/templates/reports/index.html:128
+#: app/templates/reports/index.html:156
 msgid "No yearly records yet."
 msgstr "अभी तक कोई वार्षिक रिकॉर्ड नहीं है।"
 
-#: app/templates/reports/index.html:141
+#: app/templates/reports/index.html:169
 msgid "Select Member"
 msgstr "सदस्य चुनें"
 
-#: app/templates/reports/index.html:151
+#: app/templates/reports/index.html:179
 msgid "View"
 msgstr "देखें"
 
-#: app/templates/reports/index.html:168
+#: app/templates/reports/index.html:196
 msgid "Total Contributions Paid:"
 msgstr "कुल भुगतान योगदान:"
 
-#: app/templates/reports/index.html:169
+#: app/templates/reports/index.html:197
 msgid "Total Fines Paid:"
 msgstr "कुल भुगतान शुल्क:"
 
-#: app/templates/reports/index.html:171
+#: app/templates/reports/index.html:199
 msgid "Pending Dues:"
 msgstr "बकाया राशि:"
 
-#: app/templates/reports/index.html:171
+#: app/templates/reports/index.html:199
 msgid "months"
 msgstr "महीने"
 
-#: app/templates/reports/index.html:201
+#: app/templates/reports/index.html:229
 msgid "No payments recorded for this member."
 msgstr "इस सदस्य के लिए कोई भुगतान दर्ज नहीं है।"
 
-#: app/templates/reports/index.html:253
-msgid "Description"
-msgstr "विवरण"
-
-#: app/templates/reports/index.html:255
+#: app/templates/reports/index.html:283
 msgid "Approved By"
 msgstr "स्वीकृतकर्ता"
 
-#: app/templates/reports/index.html:271
+#: app/templates/reports/index.html:299
 msgid "No matching expenses found."
 msgstr "कोई मिलता खर्च नहीं मिला।"
 
-#: app/templates/reports/index.html:280
+#: app/templates/reports/index.html:331
+msgid "No external donations found."
+msgstr "कोई बाहरी दान नहीं मिला।"
+
+#: app/templates/reports/index.html:363
+msgid "No other income records found."
+msgstr "कोई अन्य आय रिकॉर्ड नहीं मिला।"
+
+#: app/templates/reports/index.html:372
 msgid "Total Pending:"
 msgstr "कुल बकाया:"
 
-#: app/templates/reports/index.html:310
+#: app/templates/reports/index.html:402
 msgid "No pending dues!"
 msgstr "कोई बकाया नहीं है!"
+
+#: app/templates/site/about.html:6
+msgid "Established"
+msgstr "स्थापित"
+
+#: app/templates/site/about.html:7
+msgid "About"
+msgstr "परिचय"
+
+#: app/templates/site/about.html:8
+msgid "Our history, purpose, objectives, and long-term vision."
+msgstr "हमारा इतिहास, उद्देश्य, लक्ष्य और दीर्घकालिक दृष्टिकोण।"
+
+#: app/templates/site/activities.html:6
+msgid "Social Work & Impact Gallery"
+msgstr "सामाजिक कार्य और प्रभाव गैलरी"
+
+#: app/templates/site/activities.html:7
+msgid "Verified welfare activities supported by member contributions and well-wisher donations."
+msgstr "सदस्य योगदान और शुभचिंतकों के दान से समर्थित सत्यापित कल्याणकारी गतिविधियाँ।"
+
+#: app/templates/site/activities.html:33
+msgid "Amount Spent:"
+msgstr "खर्च राशि:"
+
+#: app/templates/site/activities.html:43
+msgid "Published social welfare activities and photographs will appear here."
+msgstr "प्रकाशित सामाजिक कल्याण गतिविधियाँ और फ़ोटो यहाँ दिखाई देंगे।"
+
+#: app/templates/site/contact.html:8
+msgid "Contact"
+msgstr "संपर्क"
+
+#: app/templates/site/contact.html:9
+msgid "Have a question about membership, emergency support, or external donations? Reach out to our team."
+msgstr "सदस्यता, आपातकालीन सहायता या बाहरी दान से जुड़ा कोई प्रश्न है? हमारी टीम से संपर्क करें।"
+
+#: app/templates/site/contact.html:11
+msgid "Address:"
+msgstr "पता:"
+
+#: app/templates/site/contact.html:13
+msgid "Phone:"
+msgstr "फ़ोन:"
+
+#: app/templates/site/contact.html:16
+msgid "Email:"
+msgstr "ईमेल:"
+
+#: app/templates/site/contact.html:24
+msgid "Send Us a Message"
+msgstr "हमें संदेश भेजें"
+
+#: app/templates/site/contact.html:29
+msgid "Your Name"
+msgstr "आपका नाम"
+
+#: app/templates/site/contact.html:37 app/templates/site/donations.html:55
+msgid "Email (Optional)"
+msgstr "ईमेल (वैकल्पिक)"
+
+#: app/templates/site/contact.html:41
+msgid "Subject"
+msgstr "विषय"
+
+#: app/templates/site/contact.html:50
+msgid "Send Message"
+msgstr "संदेश भेजें"
+
+#: app/templates/site/donations.html:8
+msgid "Non-Member Support"
+msgstr "गैर-सदस्य सहयोग"
+
+#: app/templates/site/donations.html:9
+msgid "Support SEG Social Work"
+msgstr "SEG के सामाजिक कार्य में सहयोग करें"
+
+#: app/templates/site/donations.html:11
+msgid ""
+"Social workers, organizations, civic/political groups, and well-wishers outside SEG can "
+"contribute directly to our welfare initiatives."
+msgstr ""
+"SEG से बाहर के समाजसेवी, संगठन, सामाजिक समूह और शुभचिंतक सीधे हमारी कल्याणकारी पहलों में योगदान "
+"कर सकते हैं।"
+
+#: app/templates/site/donations.html:15
+msgid ""
+"External donor records are maintained separately from registered member ₹50 monthly dues. "
+"Donating externally does not create a registered member account."
+msgstr ""
+"बाहरी दाताओं का रिकॉर्ड पंजीकृत सदस्यों के ₹50 मासिक शुल्क से अलग रखा जाता है। बाहरी दान करने से "
+"सदस्यता खाता नहीं बनता।"
+
+#: app/templates/site/donations.html:30
+msgid "Submit External Donation Details"
+msgstr "बाहरी दान का विवरण सबमिट करें"
+
+#: app/templates/site/donations.html:47
+msgid "Organization / Group (Optional)"
+msgstr "संगठन / समूह (वैकल्पिक)"
+
+#: app/templates/site/donations.html:51
+msgid "Phone / Mobile (Optional)"
+msgstr "फ़ोन / मोबाइल (वैकल्पिक)"
+
+#: app/templates/site/donations.html:59
+msgid "Donation Amount (₹)"
+msgstr "दान राशि (₹)"
+
+#: app/templates/site/donations.html:63
+msgid "Donation Date"
+msgstr "दान तिथि"
+
+#: app/templates/site/donations.html:76
+msgid "Transaction Reference / UTR"
+msgstr "ट्रांज़ैक्शन रेफ़रेंस / UTR"
+
+#: app/templates/site/donations.html:77
+msgid "Required for UPI/Bank/Cheque"
+msgstr "UPI / बैंक / चेक के लिए अनिवार्य"
+
+#: app/templates/site/donations.html:80
+msgid "Donation Purpose / Cause"
+msgstr "दान का उद्देश्य / कारण"
+
+#: app/templates/site/donations.html:81
+msgid "e.g., Medical relief, Orphan support"
+msgstr "उदा. चिकित्सा सहायता, अनाथ सहायता"
+
+#: app/templates/site/donations.html:84
+msgid "Address / Remarks (Optional)"
+msgstr "पता / टिप्पणी (वैकल्पिक)"
+
+#: app/templates/site/donations.html:89
+msgid "Submit Donation Record"
+msgstr "दान रिकॉर्ड सबमिट करें"
+
+#: app/templates/site/home.html:20
+msgid ""
+"Started with one shared promise: bringing people together through small monthly contributions to "
+"support families in urgent need."
+msgstr "एक साझा संकल्प से शुरुआत: ज़रूरतमंद परिवारों की तुरंत मदद के लिए छोटे मासिक योगदान से सबको जोड़ना।"
+
+#: app/templates/site/home.html:30
+msgid "Donate / Support"
+msgstr "दान / सहयोग करें"
+
+#: app/templates/site/home.html:37
+msgid "Our Core Promise"
+msgstr "हमारा मुख्य संकल्प"
+
+#: app/templates/site/home.html:40
+#, python-format
+msgid "₹%(amt)s monthly contribution per member"
+msgstr "प्रति सदस्य ₹%(amt)s मासिक योगदान"
+
+#: app/templates/site/home.html:41
+#, python-format
+msgid "100%% transparent digital ledger"
+msgstr "100%% पारदर्शी डिजिटल खाता"
+
+#: app/templates/site/home.html:42
+msgid "Separate tracking for external donors"
+msgstr "बाहरी दाताओं का अलग हिसाब"
+
+#: app/templates/site/home.html:43
+msgid "Urgent help for families in need"
+msgstr "ज़रूरतमंद परिवारों की तुरंत सहायता"
+
+#: app/templates/site/home.html:46
+msgid "View Public Financial Summary"
+msgstr "पब्लिक वित्तीय सारांश देखें"
+
+#: app/templates/site/home.html:68
+msgid "Total Social Expenses"
+msgstr "कुल सामाजिक खर्च"
+
+#: app/templates/site/home.html:74
+msgid "Available Fund Balance"
+msgstr "उपलब्ध कोष शेष"
+
+#: app/templates/site/home.html:84
+msgid "Emergency Family Support"
+msgstr "आपातकालीन पारिवारिक सहायता"
+
+#: app/templates/site/home.html:87
+msgid ""
+"Supporting medical emergencies, orphans, girls’ marriages, education, and families facing sudden "
+"hardship."
+msgstr "चिकित्सा आपातकाल, अनाथों, कन्या विवाह, शिक्षा और अचानक संकट से जूझ रहे परिवारों की सहायता।"
+
+#: app/templates/site/home.html:94
+msgid "Verified & Auditable Trust"
+msgstr "सत्यापित और ऑडिट-योग्य विश्वास"
+
+#: app/templates/site/home.html:97
+msgid ""
+"Every contribution, external donation, and expense is logged with receipts and audit trails—never"
+" silently deleted."
+msgstr "हर योगदान, बाहरी दान और खर्च रसीद और ऑडिट ट्रेल के साथ दर्ज होता है—कभी चुपचाप हटाया नहीं जाता।"
+
+#: app/templates/site/home.html:104
+msgid "First-Time Member?"
+msgstr "पहली बार सदस्य बने हैं?"
+
+#: app/templates/site/home.html:107
+msgid "Received an initial Member ID and temporary password, or want to register as a new member?"
+msgstr ""
+"क्या आपको प्रारंभिक सदस्य आईडी और अस्थायी पासवर्ड मिला है, या नए सदस्य के रूप में जुड़ना चाहते "
+"हैं?"
+
+#: app/templates/site/home.html:110
+msgid "Read First-Login Guide"
+msgstr "पहली बार लॉगिन गाइड पढ़ें"
+
+#: app/templates/site/home.html:119
+msgid "Recent Social Welfare Activities"
+msgstr "हाल की समाज कल्याण गतिविधियाँ"
+
+#: app/templates/site/home.html:120
+msgid "View All Activities"
+msgstr "सभी गतिविधियाँ देखें"
+
+#: app/templates/site/home.html:145
+msgid "Our Leadership Team"
+msgstr "हमारी नेतृत्व टीम"
+
+#: app/templates/site/home.html:146
+msgid "Meet Full Team"
+msgstr "पूरी टीम देखें"
+
+#: app/templates/site/team.html:6
+msgid "Society Leadership & Committee Team"
+msgstr "समिति नेतृत्व और कार्यकारिणी टीम"
+
+#: app/templates/site/team.html:7
+msgid "Dedicated office bearers and committee members guiding"
+msgstr "समर्पित पदाधिकारी और समिति सदस्य जो मार्गदर्शन करते हैं:"
+
+#: app/templates/site/team.html:32
+msgid "Responsibilities:"
+msgstr "जिम्मेदारियाँ:"
+
+#: app/templates/site/team.html:46
+msgid "Leadership profiles will appear here once added by an SEG Administrator."
+msgstr "SEG एडमिन द्वारा जोड़ने के बाद नेतृत्व प्रोफ़ाइल यहाँ दिखाई देंगे।"
+
+#: app/templates/site/transparency.html:6
+msgid "Public Financial Transparency"
+msgstr "पब्लिक वित्तीय पारदर्शिता"
+
+#: app/templates/site/transparency.html:8
+msgid "Aggregate financial totals of"
+msgstr "कुल वित्तीय सारांश:"
+
+#: app/templates/site/transparency.html:9
+msgid "Private member details are kept protected; only verified totals are shown publicly."
+msgstr "सदस्यों की निजी जानकारी सुरक्षित रखी जाती है; केवल सत्यापित कुल आँकड़े पब्लिक को दिखाए जाते हैं।"
+
+#: app/templates/site/transparency.html:16
+msgid "Member Contributions + Fines"
+msgstr "सदस्य योगदान + विलंब शुल्क"
+
+#: app/templates/site/transparency.html:43
+msgid "Category-wise Expenditure"
+msgstr "श्रेणी-वार खर्च"
+
+#: app/templates/site/transparency.html:47
+msgid "Count"
+msgstr "संख्या"
+
+#: app/templates/site/transparency.html:47
+msgid "Amount Spent"
+msgstr "खर्च राशि"
+
+#: app/templates/site/transparency.html:57
+msgid "No recorded expenses yet."
+msgstr "अभी तक कोई खर्च दर्ज नहीं है।"
+
+#: app/templates/site/transparency.html:67
+msgid "Year-wise Summary"
+msgstr "वर्ष-वार सारांश"
+
+#: app/templates/site/transparency.html:82
+msgid "No verified yearly records yet."
+msgstr "अभी तक कोई सत्यापित वार्षिक रिकॉर्ड नहीं है।"
 
 #~ msgid "Please pay via Cash, UPI, or Bank Transfer and ask an SEG Admin to record your payment."
 #~ msgstr "कृपया नकद, UPI या बैंक ट्रांसफ़र से भुगतान करें और SEG एडमिन से दर्ज करवाएं।"
@@ -2589,4 +4520,87 @@ msgstr "कोई बकाया नहीं है!"
 #~ "कमांड एक बार चलाएं: New-NetFirewallRule -DisplayName "
 #~ "\"SEG Phone Access\" -Direction Inbound -Protocol TCP "
 #~ "-LocalPort 5000 -Action Allow"
+
+#~ msgid "Only JPG, PNG, and PDF files are allowed for receipts."
+#~ msgstr "रसीद के लिए केवल JPG, PNG और PDF फ़ाइलें मान्य हैं।"
+
+#~ msgid "Uploaded receipt exceeds the 5 MB limit."
+#~ msgstr "अपलोड की गई रसीद 5 MB की सीमा से अधिक है।"
+
+#~ msgid "Transparent Village Community Fund"
+#~ msgstr "पारदर्शी ग्राम सामुदायिक कोष"
+
+#~ msgid "Forgot your password? Ask an SEG Admin in Gorhand to reset it."
+#~ msgstr "पासवर्ड भूल गए? गोहरंद में किसी SEG एडमिन से रीसेट करवाएं।"
+
+#~ msgid "SEG ID, member name, UPI/Bank ref..."
+#~ msgstr "SEG आईडी, सदस्य नाम, UPI/बैंक रेफ़रेंस..."
+
+#~ msgid "Contributions + Fines - Expenses"
+#~ msgstr "योगदान + शुल्क - खर्च"
+
+#~ msgid "Total Collected"
+#~ msgstr "कुल संकलन"
+
+#~ msgid "Total Late Fines"
+#~ msgstr "कुल विलंब शुल्क"
+
+#~ msgid "Active late fees"
+#~ msgstr "सक्रिय विलंब शुल्क"
+
+#~ msgid ""
+#~ "Started by 20 youngsters of Gorhand village with "
+#~ "one shared promise: no family in our community "
+#~ "stands alone during an urgent financial crisis."
+#~ msgstr ""
+#~ "गोहरंद गाँव के 20 युवाओं द्वारा एक साझा संकल्प"
+#~ " के साथ शुरू किया गया: आपात आर्थिक संकट में"
+#~ " हमारे समुदाय का कोई भी परिवार अकेला नहीं "
+#~ "रहेगा।"
+
+#~ msgid "Member Login coming in Milestone 4"
+#~ msgstr "सदस्य लॉगिन माइलस्टोन 4 में आएगा"
+
+#~ msgid "How SEG Works"
+#~ msgstr "SEG कैसे काम करता है"
+
+#~ msgid "Every rupee collected & spent accounted for"
+#~ msgstr "संकलित और खर्च किए गए प्रत्येक रुपये का पूरा हिसाब"
+
+#~ msgid ""
+#~ "When a family faces sudden medical, emergency, or"
+#~ " urgent hardship, SEG members stand together with "
+#~ "timely community support."
+#~ msgstr ""
+#~ "जब किसी परिवार पर अचानक बीमारी या आर्थिक संकट"
+#~ " आता है, तो SEG के सदस्य समय पर सामुदायिक"
+#~ " मदद के लिए साथ खड़े होते हैं।"
+
+#~ msgid "Notebook to Digital Trust"
+#~ msgstr "रजिस्टर से डिजिटल विश्वास"
+
+#~ msgid ""
+#~ "Replacing our manual notebook with a tamper-proof"
+#~ " system where records are never silently deleted "
+#~ "or edited — only reversed with a written "
+#~ "reason."
+#~ msgstr ""
+#~ "हाथ से लिखे रजिस्टर की जगह एक सुरक्षित "
+#~ "प्रणाली, जहाँ रिकॉर्ड कभी चुपचाप हटाए या बदले "
+#~ "नहीं जाते — केवल लिखित कारण के साथ रिवर्स "
+#~ "होते हैं।"
+
+#~ msgid "Want to Join SEG?"
+#~ msgstr "क्या आप SEG से जुड़ना चाहते हैं?"
+
+#~ msgid ""
+#~ "Youth and residents of Gorhand excited to join "
+#~ "can contact an SEG Admin in the village to "
+#~ "receive their Member ID (like SEG-0001) and login"
+#~ " password."
+#~ msgstr ""
+#~ "गोहरंद के जो युवा और निवासी जुड़ना चाहते हैं,"
+#~ " वे गाँव के SEG एडमिन से संपर्क करके अपना"
+#~ " सदस्य आईडी (जैसे SEG-0001) और लॉगिन पासवर्ड "
+#~ "प्राप्त कर सकते हैं।"
 

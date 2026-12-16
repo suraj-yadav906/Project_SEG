@@ -2,11 +2,34 @@
 
 from datetime import date, datetime
 import re
+import threading
+import time
+from flask import current_app
 from flask_babel import gettext as _
 
 from app.db import execute, query_all, query_one, transaction
 from app.services.audit_service import log_audit
 from app.services.upload_service import validate_and_save_upload
+
+_CONTENT_LOCK = threading.Lock()
+_CONTENT_CACHE = {}
+_CONTENT_TTL = 60.0
+
+
+def _content_cache_key(name):
+    try:
+        cfg = current_app.config
+        if cfg.get("TESTING"):
+            return None
+        return (name, id(current_app._get_current_object()), cfg.get("MYSQL_HOST"), cfg.get("MYSQL_DB"))
+    except RuntimeError:
+        return None
+
+
+def invalidate_public_content_cache():
+    """Clear cached public leadership, activities, and site_content after admin edits."""
+    with _CONTENT_LOCK:
+        _CONTENT_CACHE.clear()
 
 DESIGNATIONS = [
     "Founder",
@@ -40,9 +63,17 @@ BENEFICIARY_CATEGORIES = [
 
 
 def list_leadership(active_only=True):
-    """Return leadership profiles ordered by display_order then leader_id."""
+    """Return leadership profiles ordered by display_order then leader_id (cached 60s for active)."""
+    ck = _content_cache_key("leadership_active") if active_only else None
+    now = time.monotonic()
+    if ck is not None:
+        with _CONTENT_LOCK:
+            hit = _CONTENT_CACHE.get(ck)
+            if hit and (now - hit[0]) < _CONTENT_TTL:
+                return list(hit[1])
+
     where_sql = "WHERE is_active = TRUE" if active_only else ""
-    return query_all(
+    rows = query_all(
         f"""
         SELECT *
         FROM leadership
@@ -50,6 +81,10 @@ def list_leadership(active_only=True):
         ORDER BY display_order ASC, leader_id ASC
         """
     )
+    if ck is not None:
+        with _CONTENT_LOCK:
+            _CONTENT_CACHE[ck] = (now, list(rows))
+    return rows
 
 
 def get_leader(leader_id):
@@ -160,6 +195,7 @@ def save_leader(data, photo_file, upload_folder, allowed_exts, admin_user_id, le
                 new_value={"full_name": full_name, "designation": designation},
             )
 
+    invalidate_public_content_cache()
     return {"leader_id": saved_id, "full_name": full_name}, []
 
 
@@ -183,11 +219,20 @@ def toggle_leader_active(leader_id, admin_user_id):
             old_value={"is_active": old_active},
             new_value={"is_active": new_active},
         )
+    invalidate_public_content_cache()
     return None
 
 
 def list_activities(published_only=True, limit=100):
-    """Return social welfare activities with attached photos."""
+    """Return social welfare activities with attached photos (cached 60s for published)."""
+    ck = _content_cache_key(("activities_pub", limit)) if published_only else None
+    now = time.monotonic()
+    if ck is not None:
+        with _CONTENT_LOCK:
+            hit = _CONTENT_CACHE.get(ck)
+            if hit and (now - hit[0]) < _CONTENT_TTL:
+                return list(hit[1])
+
     where_sql = "WHERE a.is_published = TRUE" if published_only else ""
     activities = query_all(
         f"""
@@ -220,6 +265,9 @@ def list_activities(published_only=True, limit=100):
         photo_map.setdefault(p["activity_id"], []).append(p)
     for a in activities:
         a["photos"] = photo_map.get(a["activity_id"], [])
+    if ck is not None:
+        with _CONTENT_LOCK:
+            _CONTENT_CACHE[ck] = (now, list(activities))
     return activities
 
 
@@ -330,6 +378,7 @@ def create_activity(data, photo_files, upload_folder, allowed_exts, admin_user_i
             new_value={"title": title, "assistance_type": assistance_type, "photos": len(saved_photos)},
         )
 
+    invalidate_public_content_cache()
     return {"activity_id": activity_id, "title": title}, []
 
 
@@ -356,12 +405,25 @@ def toggle_activity_published(activity_id, admin_user_id):
             old_value={"is_published": old_pub},
             new_value={"is_published": new_pub},
         )
+    invalidate_public_content_cache()
     return None
 
 
 def get_all_site_content():
-    """Return ordered site_content sections as a list and dict."""
+    """Return ordered site_content sections as a list and dict (cached 60s)."""
+    ck = _content_cache_key("site_content")
+    now = time.monotonic()
+    if ck is not None:
+        with _CONTENT_LOCK:
+            hit = _CONTENT_CACHE.get(ck)
+            if hit and (now - hit[0]) < _CONTENT_TTL:
+                rows = hit[1]
+                return list(rows), {r["section_key"]: r for r in rows}
+
     rows = query_all("SELECT * FROM site_content ORDER BY sort_order ASC, section_key ASC")
+    if ck is not None:
+        with _CONTENT_LOCK:
+            _CONTENT_CACHE[ck] = (now, list(rows))
     return rows, {r["section_key"]: r for r in rows}
 
 
@@ -397,6 +459,7 @@ def update_site_content_bulk(updates, admin_user_id):
                 old_value={"section_key": section_key, "title": existing["title"]},
                 new_value={"section_key": section_key, "title": new_title},
             )
+    invalidate_public_content_cache()
 
 
 def submit_contact_inquiry(data):

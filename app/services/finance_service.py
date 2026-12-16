@@ -868,3 +868,152 @@ def reverse_payment_transaction(transaction_id, reason, admin_user_id):
             (transaction_id,),
         )
     return None
+
+
+def record_historical_member_months(data, recorded_by_user_id):
+    """
+    Record verified historical monthly contributions for one member across a month range
+    (e.g., Oct 2022 through Nov 2026) in one atomic transaction with zero late fines.
+    Skips months already marked PAID and records remaining months cleanly.
+    """
+    errors = []
+    try:
+        member_id = int(data.get("member_id") or 0)
+    except (TypeError, ValueError):
+        member_id = 0
+
+    member = query_one(
+        "SELECT member_id, member_code, full_name, status FROM members WHERE member_id = %s",
+        (member_id,),
+    )
+    if not member:
+        errors.append(_("Please select a valid member."))
+
+    start_month = parse_year_month(data.get("from_month"))
+    end_month = parse_year_month(data.get("to_month"))
+    if not start_month or not end_month:
+        errors.append(_("Please select valid From Month and To Month values."))
+    else:
+        if start_month < date(2022, 10, 1):
+            errors.append(_("Historical society collection start month cannot be before October 2022."))
+        if start_month > end_month:
+            errors.append(_("From Month must be earlier than or equal to To Month."))
+
+    raw_pay_date = (data.get("payment_date") or "").strip()
+    try:
+        payment_date = datetime.strptime(raw_pay_date, "%Y-%m-%d").date()
+        if payment_date < date(2022, 10, 1) or payment_date > date.today():
+            errors.append(_("Collection date must be between 2022-10-01 and today."))
+    except ValueError:
+        payment_date = None
+        errors.append(_("Please enter a valid collection record date."))
+
+    method = (data.get("payment_method") or "CASH").strip().upper()
+    if method not in ("CASH", "UPI", "BANK_TRANSFER"):
+        errors.append(_("Invalid payment method."))
+
+    ref_id = (data.get("reference_id") or "").strip() or None
+    if method == "CASH":
+        ref_id = None
+    elif method in ("UPI", "BANK_TRANSFER") and not ref_id:
+        errors.append(_("Reference / Transaction ID is required for UPI and Bank Transfer."))
+
+    historical_source = (data.get("historical_source") or "").strip()
+    if not historical_source:
+        errors.append(_("Please enter the supporting register or passbook source for this historical entry."))
+
+    if errors:
+        return None, errors
+
+    months_list = list(iter_months(start_month, end_month))
+    if len(months_list) > 120:
+        return None, [_("Please record up to 120 months per submission.")]
+
+    if ref_id:
+        dup_ref = query_one(
+            "SELECT contribution_id FROM contributions WHERE reference_id = %s AND status = 'PAID'",
+            (ref_id,),
+        )
+        dup_tx = query_one(
+            "SELECT transaction_id FROM payment_transactions WHERE reference_id = %s AND status = 'COMPLETED'",
+            (ref_id,),
+        )
+        if dup_ref or dup_tx:
+            return None, [_("Reference ID '%(ref)s' is already used by another active payment.", ref=ref_id)]
+
+    paid_rows = query_all(
+        "SELECT for_month FROM contributions WHERE member_id = %s AND status = 'PAID'",
+        (member_id,),
+    )
+    already_paid = {first_day_of_month(r["for_month"]) for r in paid_rows}
+    to_record = [m for m in months_list if m not in already_paid]
+    if not to_record:
+        return None, [_("All months in the selected range are already marked PAID for %(name)s.", name=member["full_name"])]
+
+    unit_amount = get_decimal_setting("monthly_contribution")
+    total_amount = unit_amount * len(to_record)
+
+    with transaction():
+        tx_code = _next_tx_code_locked(payment_date.year)
+        tx_res = execute(
+            """
+            INSERT INTO payment_transactions
+                (tx_code, payer_member_id, payer_name, total_amount, payment_date,
+                 payment_method, reference_id, is_historical, historical_source,
+                 notes, status, recorded_by)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, TRUE, %s, %s, 'COMPLETED', %s)
+            """,
+            (
+                tx_code,
+                member_id,
+                member["full_name"],
+                total_amount,
+                payment_date,
+                method,
+                ref_id,
+                historical_source[:150],
+                f"Historical Oct 2022+ range ({start_month.strftime('%b %Y')} - {end_month.strftime('%b %Y')})",
+                recorded_by_user_id,
+            ),
+        )
+        transaction_id = tx_res["lastrowid"]
+
+        for fm in to_record:
+            c_res = execute(
+                """
+                INSERT INTO contributions
+                    (member_id, for_month, amount, payment_date, payment_method, reference_id,
+                     payment_transaction_id, is_historical, historical_source, remarks, status, recorded_by)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, TRUE, %s, %s, 'PAID', %s)
+                """,
+                (
+                    member_id,
+                    fm,
+                    unit_amount,
+                    payment_date,
+                    method,
+                    ref_id,
+                    transaction_id,
+                    historical_source[:150],
+                    f"Historical collection ({tx_code})",
+                    recorded_by_user_id,
+                ),
+            )
+            execute(
+                """
+                INSERT INTO contribution_allocations
+                    (transaction_id, contribution_id, member_id, allocated_amount, fine_amount)
+                VALUES (%s, %s, %s, %s, 0.00)
+                """,
+                (transaction_id, c_res["lastrowid"], member_id, unit_amount),
+            )
+
+    return {
+        "transaction_id": transaction_id,
+        "tx_code": tx_code,
+        "member_code": member["member_code"],
+        "full_name": member["full_name"],
+        "months_recorded": len(to_record),
+        "skipped_months": len(months_list) - len(to_record),
+        "total_amount": total_amount,
+    }, []

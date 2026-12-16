@@ -18,6 +18,7 @@ from flask import (
 from flask_babel import gettext as _
 
 from app.db import query_all, query_one
+from app.services.auth_service import login_required
 from app.services.donation_service import DONOR_TYPES, submit_external_donation
 from app.services.finance_service import get_financial_summary
 from app.services.public_content_service import (
@@ -49,17 +50,15 @@ def _safe_same_host_referrer(fallback_endpoint="public.home"):
 
 @public_bp.route("/")
 def home():
-    """Public landing page telling SEG's story with team/activity highlights (never leaks private member data)."""
+    """Public landing page telling SEG's story without exposing financial fund totals."""
     if session.get("user_id") and "dashboard.index" in current_app.view_functions:
         return redirect(url_for("dashboard.index"))
 
-    summary = get_financial_summary()
     leaders = list_leadership(active_only=True)[:4]
     activities = list_activities(published_only=True, limit=3)
     _rows, content_map = get_all_site_content()
     return render_template(
-        "public/home.html",
-        summary=summary,
+        "site/home.html",
         leaders=leaders,
         activities=activities,
         content_map=content_map,
@@ -71,21 +70,21 @@ def about():
     """Public About Us page presenting SEG history (2022), objectives, vision, and future plans."""
     sections, content_map = get_all_site_content()
     about_sections = [s for s in sections if s["section_key"] != "first_login_guide"]
-    return render_template("public/about.html", about_sections=about_sections, content_map=content_map)
+    return render_template("site/about.html", about_sections=about_sections, content_map=content_map)
 
 
 @public_bp.route("/team")
 def team():
     """Public Our Team page displaying leadership profiles managed by Admin."""
     leaders = list_leadership(active_only=True)
-    return render_template("public/team.html", leaders=leaders)
+    return render_template("site/team.html", leaders=leaders)
 
 
 @public_bp.route("/activities")
 def activities():
     """Public Our Activities & Impact Gallery showcasing verified social welfare work."""
     activity_list = list_activities(published_only=True, limit=100)
-    return render_template("public/activities.html", activities=activity_list)
+    return render_template("site/activities.html", activities=activity_list)
 
 
 @public_bp.route("/donations", methods=["GET", "POST"])
@@ -127,7 +126,7 @@ def donations():
             return redirect(url_for("public.donations"))
 
     return render_template(
-        "public/donations.html",
+        "site/donations.html",
         settings=settings,
         donor_types=DONOR_TYPES,
         form_data=form_data,
@@ -135,8 +134,9 @@ def donations():
 
 
 @public_bp.route("/transparency")
+@login_required
 def transparency():
-    """Public Financial Transparency dashboard showing aggregate totals without private member PII."""
+    """Members-only Financial Transparency dashboard (hidden from public visitors)."""
     summary = get_financial_summary()
     yearly_rows = get_yearly_summary()
     monthly_rows = get_monthly_summary()[:12]
@@ -144,7 +144,7 @@ def transparency():
         "SELECT category_name, expense_count, total_spent FROM v_expense_by_category ORDER BY total_spent DESC"
     )
     return render_template(
-        "public/transparency.html",
+        "site/transparency.html",
         summary=summary,
         yearly_rows=yearly_rows,
         monthly_rows=monthly_rows,
@@ -173,7 +173,7 @@ def contact():
             flash(_("Thank you for reaching out! An SEG Admin will review your message shortly."), "success")
             return redirect(url_for("public.contact"))
 
-    return render_template("public/contact.html", settings=settings, form_data=form_data)
+    return render_template("site/contact.html", settings=settings, form_data=form_data)
 
 
 @public_bp.route("/media/<string:kind>/<string:filename>")

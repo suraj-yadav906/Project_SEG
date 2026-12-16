@@ -26,6 +26,9 @@
           <span class="badge bg-warning text-dark ms-1">{{ pending_claims_count }}</span>
         {% endif %}
       </a>
+      <a href="{{ url_for('donations.historical_funds') }}" class="btn btn-outline-seg">
+        <i class="bi bi-calendar-plus me-1"></i>{{ _('Add Oct 2022+ Funds') }}
+      </a>
       <a href="{{ url_for('contributions.multi_record') }}" class="btn btn-outline-seg">
         <i class="bi bi-people-fill me-1"></i>{{ _('Multi-Member Pay') }}
       </a>
