@@ -47,15 +47,21 @@ def _index_exists(cur, db_name, table_name, index_name):
     return cur.fetchone()[0] > 0
 
 
-def apply_migrations(host, port, user, password, db_name):
-    conn = pymysql.connect(
-        host=host,
-        port=port,
-        user=user,
-        password=password,
-        database=db_name,
-        charset="utf8mb4",
-    )
+from app.db import build_ssl_options
+
+
+def apply_migrations(host, port, user, password, db_name, ssl_opts=None):
+    kwargs = {
+        "host": host,
+        "port": port,
+        "user": user,
+        "password": password,
+        "database": db_name,
+        "charset": "utf8mb4",
+    }
+    if ssl_opts is not None:
+        kwargs["ssl"] = ssl_opts
+    conn = pymysql.connect(**kwargs)
     try:
         with conn.cursor() as cur:
             # 1. Settings
@@ -624,10 +630,10 @@ def apply_migrations(host, port, user, password, db_name):
                 ) AS t
                 """
             )
-            # Grant read-only mysqldump metadata privileges to app user if running as root
+            # Grant read-only mysqldump metadata privileges to local app user if running as root
             env_dev = dotenv_values(os.path.join(BASE_DIR, ".env"))
             app_user = env_dev.get("MYSQL_USER")
-            if app_user and app_user != user:
+            if host in ("127.0.0.1", "localhost") and app_user and app_user != user:
                 for host_scope in ("localhost", "127.0.0.1"):
                     cur.execute(
                         f"GRANT SHOW VIEW, TRIGGER ON `{db_name}`.* TO %s@%s",
@@ -644,8 +650,12 @@ if __name__ == "__main__":
     env_test = dotenv_values(os.path.join(BASE_DIR, ".env.test"))
     host = os.environ.get("MYSQL_HOST") or env_dev.get("MYSQL_HOST") or "127.0.0.1"
     port = int(os.environ.get("MYSQL_PORT") or env_dev.get("MYSQL_PORT") or "3306")
-    user = os.environ.get("MIGRATION_MYSQL_USER") or env_test.get("TEST_MYSQL_ADMIN_USER") or "root"
-    password = os.environ.get("MIGRATION_MYSQL_PASSWORD") or env_test.get("TEST_MYSQL_ADMIN_PASSWORD") or env_dev.get("MYSQL_PASSWORD") or ""
+    user = os.environ.get("MIGRATION_MYSQL_USER") or os.environ.get("MYSQL_USER") or env_test.get("TEST_MYSQL_ADMIN_USER") or "root"
+    password = os.environ.get("MIGRATION_MYSQL_PASSWORD") or os.environ.get("MYSQL_PASSWORD") or env_test.get("TEST_MYSQL_ADMIN_PASSWORD") or env_dev.get("MYSQL_PASSWORD") or ""
     db_name = os.environ.get("MYSQL_DB") or env_dev.get("MYSQL_DB") or "society_empowerment"
-    apply_migrations(host, port, user, password, db_name)
+    ca_path = os.environ.get("MYSQL_SSL_CA") or env_dev.get("MYSQL_SSL_CA") or ""
+    ca_pem = os.environ.get("MYSQL_SSL_CA_PEM") or env_dev.get("MYSQL_SSL_CA_PEM") or ""
+    ssl_flag = (os.environ.get("MYSQL_SSL_ENABLED") or env_dev.get("MYSQL_SSL_ENABLED") or "").lower() == "true" or bool(ca_path or ca_pem)
+    ssl_opts = build_ssl_options({"MYSQL_SSL_CA": ca_path, "MYSQL_SSL_CA_PEM": ca_pem, "MYSQL_SSL_ENABLED": ssl_flag})
+    apply_migrations(host, port, user, password, db_name, ssl_opts=ssl_opts)
     print(f"Migrations applied cleanly to {db_name} on {host}:{port}.")
