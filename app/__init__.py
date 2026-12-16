@@ -3,6 +3,8 @@
 import logging
 from logging.handlers import RotatingFileHandler
 import os
+import threading
+import time
 from flask import Flask, current_app, flash, redirect, render_template, request, session, url_for
 from flask_babel import Babel, gettext as _
 from flask_limiter import Limiter
@@ -90,10 +92,11 @@ def _register_security_headers(app):
             "form-action 'self';",
         )
         if request.endpoint == "static":
+            response.headers.pop("Vary", None)
             if "vendor/" in (request.path or ""):
-                response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+                response.headers["Cache-Control"] = "public, max-age=31536000, s-maxage=31536000, immutable"
             else:
-                response.headers["Cache-Control"] = "public, max-age=86400"
+                response.headers["Cache-Control"] = "public, max-age=86400, s-maxage=86400"
         elif session.get("user_id"):
             response.headers.setdefault(
                 "Cache-Control", "no-store, no-cache, must-revalidate, private"
@@ -103,6 +106,11 @@ def _register_security_headers(app):
                 "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
             )
         return response
+
+
+_GUARD_CACHE_LOCK = threading.Lock()
+_GUARD_CACHE = {}
+_BADGE_CACHE = {}
 
 
 def _register_session_guard(app):
@@ -139,23 +147,40 @@ def _register_session_guard(app):
         }:
             return None
 
-        row = query_one(
-            """
-            SELECT
-                u.role,
-                u.is_active,
-                u.must_change_password,
-                u.profile_verified,
-                m.member_code,
-                m.full_name,
-                m.status AS member_status
-            FROM users u
-            JOIN members m ON m.member_id = u.member_id
-            WHERE u.user_id = %s
-            """,
-            (user_id,),
-        )
+        row = None
+        use_cache = not app.config.get("TESTING") and request.method == "GET"
+        now = time.monotonic()
+        ck = (id(app), user_id)
+        if use_cache:
+            with _GUARD_CACHE_LOCK:
+                hit = _GUARD_CACHE.get(ck)
+                if hit and (now - hit[0]) < 10.0:
+                    row = hit[1]
+
+        if row is None:
+            row = query_one(
+                """
+                SELECT
+                    u.role,
+                    u.is_active,
+                    u.must_change_password,
+                    u.profile_verified,
+                    m.member_code,
+                    m.full_name,
+                    m.status AS member_status
+                FROM users u
+                JOIN members m ON m.member_id = u.member_id
+                WHERE u.user_id = %s
+                """,
+                (user_id,),
+            )
+            if use_cache and row:
+                with _GUARD_CACHE_LOCK:
+                    _GUARD_CACHE[ck] = (now, row)
+
         if not row or not row["is_active"] or row["member_status"] != "ACTIVE":
+            with _GUARD_CACHE_LOCK:
+                _GUARD_CACHE.pop(ck, None)
             lang_pref = session.get("lang")
             session.clear()
             if lang_pref:
@@ -296,23 +321,40 @@ def create_app(config_name=None):
         pending_donations = 0
         new_inquiries = 0
         if is_admin:
-            try:
-                counts = query_one(
-                    """
-                    SELECT
-                        (SELECT COUNT(*) FROM payment_claims WHERE status = 'PENDING') AS pending_claims,
-                        (SELECT COUNT(*) FROM member_registrations WHERE status = 'PENDING') AS pending_regs,
-                        (SELECT COUNT(*) FROM external_donations WHERE status = 'PENDING') AS pending_donations,
-                        (SELECT COUNT(*) FROM contact_inquiries WHERE status = 'NEW') AS new_inquiries
-                    """
-                )
-                if counts:
-                    pending_claims = int(counts["pending_claims"] or 0)
-                    pending_regs = int(counts["pending_regs"] or 0)
-                    pending_donations = int(counts["pending_donations"] or 0)
-                    new_inquiries = int(counts["new_inquiries"] or 0)
-            except Exception:
-                pass
+            now = time.monotonic()
+            bkey = id(app)
+            cached_badges = None
+            if not app.config.get("TESTING") and request.method == "GET":
+                with _GUARD_CACHE_LOCK:
+                    hit = _BADGE_CACHE.get(bkey)
+                    if hit and (now - hit[0]) < 10.0:
+                        cached_badges = hit[1]
+            if cached_badges is not None:
+                pending_claims, pending_regs, pending_donations, new_inquiries = cached_badges
+            else:
+                try:
+                    counts = query_one(
+                        """
+                        SELECT
+                            (SELECT COUNT(*) FROM payment_claims WHERE status = 'PENDING') AS pending_claims,
+                            (SELECT COUNT(*) FROM member_registrations WHERE status = 'PENDING') AS pending_regs,
+                            (SELECT COUNT(*) FROM external_donations WHERE status = 'PENDING') AS pending_donations,
+                            (SELECT COUNT(*) FROM contact_inquiries WHERE status = 'NEW') AS new_inquiries
+                        """
+                    )
+                    if counts:
+                        pending_claims = int(counts["pending_claims"] or 0)
+                        pending_regs = int(counts["pending_regs"] or 0)
+                        pending_donations = int(counts["pending_donations"] or 0)
+                        new_inquiries = int(counts["new_inquiries"] or 0)
+                        if not app.config.get("TESTING"):
+                            with _GUARD_CACHE_LOCK:
+                                _BADGE_CACHE[bkey] = (
+                                    now,
+                                    (pending_claims, pending_regs, pending_donations, new_inquiries),
+                                )
+                except Exception:
+                    pass
         return {
             "app_settings": get_all_settings(),
             "current_lang": select_locale(),

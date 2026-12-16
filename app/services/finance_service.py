@@ -156,24 +156,38 @@ def get_all_pending_dues(q="", ward="", as_of_date=None):
         where_parts.append("m.area_or_ward = %s")
         params.append(ward.strip())
 
-    members = query_all(
+    joined = query_all(
         f"""
-        SELECT member_id, member_code, full_name, area_or_ward, registration_date, status
+        SELECT
+            m.member_id,
+            m.member_code,
+            m.full_name,
+            m.area_or_ward,
+            m.registration_date,
+            m.status,
+            c.for_month AS paid_month
         FROM members m
+        LEFT JOIN contributions c
+            ON c.member_id = m.member_id
+           AND c.status = 'PAID'
         WHERE {' AND '.join(where_parts)}
         ORDER BY m.member_code ASC
         """,
         tuple(params),
     )
 
-    paid_rows = query_all(
-        "SELECT member_id, for_month FROM contributions WHERE status = 'PAID'"
-    )
+    members = []
+    seen_members = {}
     paid_by_member = {}
-    for row in paid_rows:
-        paid_by_member.setdefault(row["member_id"], set()).add(
-            first_day_of_month(row["for_month"])
-        )
+    for row in joined:
+        mid = row["member_id"]
+        if mid not in seen_members:
+            seen_members[mid] = row
+            members.append(row)
+        if row["paid_month"] is not None:
+            paid_by_member.setdefault(mid, set()).add(
+                first_day_of_month(row["paid_month"])
+            )
 
     dues_list = []
     total_pending_months = 0

@@ -123,8 +123,38 @@ def get_chart_datasets():
 
 def get_dashboard_data(role, member_id):
     """Assemble role-appropriate summary KPIs, charts, and recent activity."""
-    summary = get_financial_summary()
-    counts = get_member_counts()
+    combined = query_one(
+        """
+        SELECT
+            s.total_contributions,
+            s.total_fines,
+            s.total_external_donations,
+            s.total_other_income,
+            s.total_income,
+            s.total_expenses,
+            s.available_balance,
+            (SELECT COUNT(*) FROM members) AS total_members,
+            (SELECT COUNT(*) FROM members WHERE status = 'ACTIVE') AS active_members
+        FROM v_financial_summary s
+        """
+    )
+    if combined:
+        summary = {
+            "total_contributions": combined["total_contributions"],
+            "total_fines": combined["total_fines"],
+            "total_external_donations": combined["total_external_donations"],
+            "total_other_income": combined["total_other_income"],
+            "total_income": combined["total_income"],
+            "total_expenses": combined["total_expenses"],
+            "available_balance": combined["available_balance"],
+        }
+        counts = {
+            "total_members": int(combined["total_members"] or 0),
+            "active_members": int(combined["active_members"] or 0),
+        }
+    else:
+        summary = get_financial_summary()
+        counts = get_member_counts()
     monthly_rate = get_decimal_setting("monthly_contribution")
     charts = get_chart_datasets()
 
