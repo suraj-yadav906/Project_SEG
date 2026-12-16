@@ -136,15 +136,15 @@ def _register_session_guard(app):
 
     @app.before_request
     def enforce_session_guard():
-        user_id = session.get("user_id")
-        if not user_id:
-            return None
         if request.endpoint in {
             "static",
             "public.set_language",
             "public.health",
             "public.media_file",
         }:
+            return None
+        user_id = session.get("user_id")
+        if not user_id:
             return None
 
         row = None
